@@ -30,6 +30,7 @@ func main() {
         panic(err)
     }
     defer api_func.DTWAIN_SysDestroy()
+    api_func.DTWAIN_EnableMsgNotify(1)
 
     // Select a source
     twain_source := api_func.DTWAIN_SelectSource()

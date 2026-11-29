@@ -266,6 +266,7 @@
     D_ENABLEPRINTERFUNC                           DYNDTWAIN_API::DTWAIN_EnablePrinter = nullptr;
     D_ENABLETHUMBNAILFUNC                         DYNDTWAIN_API::DTWAIN_EnableThumbnail = nullptr;
     D_ENABLETRIPLETSNOTIFYFUNC                    DYNDTWAIN_API::DTWAIN_EnableTripletsNotify = nullptr;
+    D_ENABLEWINDOWMSGNOTIFYFUNC                   DYNDTWAIN_API::DTWAIN_EnableWindowMsgNotify = nullptr;
     D_ENDTHREADFUNC                               DYNDTWAIN_API::DTWAIN_EndThread = nullptr;
     D_ENDTWAINSESSIONFUNC                         DYNDTWAIN_API::DTWAIN_EndTwainSession = nullptr;
     D_ENUMALARMVOLUMESFUNC                        DYNDTWAIN_API::DTWAIN_EnumAlarmVolumes = nullptr;
@@ -890,6 +891,7 @@
     D_ISUICONTROLLABLEFUNC                        DYNDTWAIN_API::DTWAIN_IsUIControllable = nullptr;
     D_ISUIENABLEDFUNC                             DYNDTWAIN_API::DTWAIN_IsUIEnabled = nullptr;
     D_ISUIONLYSUPPORTEDFUNC                       DYNDTWAIN_API::DTWAIN_IsUIOnlySupported = nullptr;
+    D_ISWINDOWMSGNOTIFYENABLEDFUNC                DYNDTWAIN_API::DTWAIN_IsWindowMsgNotifyEnabled = nullptr;
     D_LOADCUSTOMSTRINGRESOURCESFUNC               DYNDTWAIN_API::DTWAIN_LoadCustomStringResources = nullptr;
     D_LOADCUSTOMSTRINGRESOURCESAFUNC              DYNDTWAIN_API::DTWAIN_LoadCustomStringResourcesA = nullptr;
     D_LOADCUSTOMSTRINGRESOURCESEXFUNC             DYNDTWAIN_API::DTWAIN_LoadCustomStringResourcesEx = nullptr;
@@ -1542,6 +1544,7 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnablePrinter, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnableThumbnail, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnableTripletsNotify, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_EnableWindowMsgNotify, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EndThread, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EndTwainSession, hModule)
           LOADFUNCTIONIMPL(DTWAIN_EnumAlarmVolumes, hModule)
@@ -2166,6 +2169,7 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsUIControllable, hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsUIEnabled, hModule)
           LOADFUNCTIONIMPL(DTWAIN_IsUIOnlySupported, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_IsWindowMsgNotifyEnabled, hModule)
           LOADFUNCTIONIMPL(DTWAIN_LoadCustomStringResources, hModule)
           LOADFUNCTIONIMPL(DTWAIN_LoadCustomStringResourcesA, hModule)
           LOADFUNCTIONIMPL(DTWAIN_LoadCustomStringResourcesEx, hModule)

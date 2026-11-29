@@ -9,9 +9,9 @@ local dtwain_lib = {}
 local ffi = require("ffi")
 local ptr_size = ffi.sizeof("void*")
 if ptr_size == 8  then
-  dtwain_lib = load_dtwaindll("dtwain64.dll") 
+  dtwain_lib = load_dtwaindll("dtwain64u.dll") 
 else
-  dtwain_lib = load_dtwaindll("dtwain32.dll") 
+  dtwain_lib = load_dtwaindll("dtwain32u.dll") 
 end
 
 if dtwain_lib == nil then
@@ -27,7 +27,9 @@ if dtwain_libinit == nil then
 end
 
 -- Select a TWAIN source
-local twain_source = dtwain_lib.DTWAIN_SelectSource2A(nil,nil,0,0,dconstants.DTWAIN_DLG_CENTER_CURRENT_MONITOR)
+local bit = require("bit")
+local flags = bit.bor(dconstants.DTWAIN_DLG_CENTER_CURRENT_MONITOR, dconstants.DTWAIN_DLG_SORTNAMES, dconstants.DTWAIN_DLG_HIGHLIGHTFIRST)
+local twain_source = dtwain_lib.DTWAIN_SelectSource2A(nil,nil,0,0,flags)
 if twain_source == nil then
     print("No Source was selected")
     dtwain_lib.DTWAIN_SysDestroy()
@@ -73,7 +75,7 @@ end
 dtwain_lib.DTWAIN_ArrayDestroy(supported_caps)
 
 -- Now Acquire to a BMP file
-dtwain_lib.DTWAIN_AcquireFileA(twain_source, "TEST.BMP", dconstants.DTWAIN_BMP, dconstants.DTWAIN_USELONGNAME, dconstants.DTWAIN_PT_DEFAULT, 1, 1, 1, nil)
+dtwain_lib.DTWAIN_AcquireFileA(twain_source, "LUATEST.BMP", dconstants.DTWAIN_BMP, dconstants.DTWAIN_USELONGNAME, dconstants.DTWAIN_PT_DEFAULT, 1, 1, 1, nil)
 
 -- Close down DTWAIN                                      
 dtwain_lib.DTWAIN_SysDestroy()

@@ -1011,6 +1011,7 @@ class DTWAIN_DynamicDLL
     public static const int DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094);
     public static const int DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
     public static const int DTWAIN_ERR_INVALID_PATH = (-1096);
+    public static const int DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
     public static const int TWAIN_ERR_LOW_MEMORY = (-1100);
     public static const int TWAIN_ERR_FALSE_ALARM = (-1101);
     public static const int TWAIN_ERR_BUMMER = (-1102);
@@ -2176,6 +2177,7 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, DTWAIN_BOOL) DTWAIN_EnablePrinter;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, DTWAIN_BOOL) DTWAIN_EnableThumbnail;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_BOOL) DTWAIN_EnableTripletsNotify;
+    extern(Windows) DTWAIN_BOOL function(DTWAIN_BOOL) DTWAIN_EnableWindowMsgNotify;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_HANDLE) DTWAIN_EndThread;
     extern(Windows) DTWAIN_BOOL function() DTWAIN_EndTwainSession;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPDTWAIN_ARRAY, DTWAIN_BOOL) DTWAIN_EnumAlarmVolumes;
@@ -2793,6 +2795,7 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsUIControllable;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsUIEnabled;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsUIOnlySupported;
+    extern(Windows) DTWAIN_BOOL function() DTWAIN_IsWindowMsgNotifyEnabled;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_CCHARPTRTYPE) DTWAIN_LoadCustomStringResources;
     extern(Windows) DTWAIN_BOOL function(LPCSTR) DTWAIN_LoadCustomStringResourcesA;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_CCHARPTRTYPE, DTWAIN_BOOL) DTWAIN_LoadCustomStringResourcesEx;
@@ -3360,6 +3363,7 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_EnablePrinter, "DTWAIN_EnablePrinter");
         bindFunction(cast(void**)&DTWAIN_EnableThumbnail, "DTWAIN_EnableThumbnail");
         bindFunction(cast(void**)&DTWAIN_EnableTripletsNotify, "DTWAIN_EnableTripletsNotify");
+        bindFunction(cast(void**)&DTWAIN_EnableWindowMsgNotify, "DTWAIN_EnableWindowMsgNotify");
         bindFunction(cast(void**)&DTWAIN_EndThread, "DTWAIN_EndThread");
         bindFunction(cast(void**)&DTWAIN_EndTwainSession, "DTWAIN_EndTwainSession");
         bindFunction(cast(void**)&DTWAIN_EnumAlarmVolumes, "DTWAIN_EnumAlarmVolumes");
@@ -3977,6 +3981,7 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_IsUIControllable, "DTWAIN_IsUIControllable");
         bindFunction(cast(void**)&DTWAIN_IsUIEnabled, "DTWAIN_IsUIEnabled");
         bindFunction(cast(void**)&DTWAIN_IsUIOnlySupported, "DTWAIN_IsUIOnlySupported");
+        bindFunction(cast(void**)&DTWAIN_IsWindowMsgNotifyEnabled, "DTWAIN_IsWindowMsgNotifyEnabled");
         bindFunction(cast(void**)&DTWAIN_LoadCustomStringResources, "DTWAIN_LoadCustomStringResources");
         bindFunction(cast(void**)&DTWAIN_LoadCustomStringResourcesA, "DTWAIN_LoadCustomStringResourcesA");
         bindFunction(cast(void**)&DTWAIN_LoadCustomStringResourcesEx, "DTWAIN_LoadCustomStringResourcesEx");

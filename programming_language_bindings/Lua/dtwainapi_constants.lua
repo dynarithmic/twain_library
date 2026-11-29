@@ -765,6 +765,7 @@ local dtwain_constants = {}
    dtwain_constants.DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094)
    dtwain_constants.DTWAIN_ERR_JXL_ALREADYLOADED = (-1095)
    dtwain_constants.DTWAIN_ERR_INVALID_PATH = (-1096)
+   dtwain_constants.DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097)
    dtwain_constants.TWAIN_ERR_LOW_MEMORY = (-1100)
    dtwain_constants.TWAIN_ERR_FALSE_ALARM = (-1101)
    dtwain_constants.TWAIN_ERR_BUMMER = (-1102)

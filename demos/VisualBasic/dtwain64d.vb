@@ -838,6 +838,7 @@ Class DTWAINAPI
     Public Const DTWAIN_ERR_JXL_NOTAVAILABLE As Integer = (-1094)
     Public Const DTWAIN_ERR_JXL_ALREADYLOADED As Integer = (-1095)
     Public Const DTWAIN_ERR_INVALID_PATH As Integer = (-1096)
+    Public Const DTWAIN_ERR_REGISTERWINDOWMESSAGE As Integer = (-1097)
     Public Const TWAIN_ERR_LOW_MEMORY As Integer = (-1100)
     Public Const TWAIN_ERR_FALSE_ALARM As Integer = (-1101)
     Public Const TWAIN_ERR_BUMMER As Integer = (-1102)
@@ -1967,6 +1968,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_EnablePrinter Lib "dtwain64d.dll" (Source As System.IntPtr, bEnable As Integer) As Integer
     Public Declare Function DTWAIN_EnableThumbnail Lib "dtwain64d.dll" (Source As System.IntPtr, bEnable As Integer) As Integer
     Public Declare Function DTWAIN_EnableTripletsNotify Lib "dtwain64d.dll" (bSet As Integer) As Integer
+    Public Declare Function DTWAIN_EnableWindowMsgNotify Lib "dtwain64d.dll" (bSet As Integer) As Integer
     Public Declare Function DTWAIN_EndThread Lib "dtwain64d.dll" (DLLHandle As System.IntPtr) As Integer
     Public Declare Function DTWAIN_EndTwainSession Lib "dtwain64d.dll" () As Integer
     Public Declare Function DTWAIN_EnumAlarmVolumes Lib "dtwain64d.dll" (Source As System.IntPtr, ByRef pArray As System.IntPtr, expandIfRange As Integer) As Integer
@@ -2439,6 +2441,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_IsUIControllable Lib "dtwain64d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsUIEnabled Lib "dtwain64d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsUIOnlySupported Lib "dtwain64d.dll" (Source As System.IntPtr) As Integer
+    Public Declare Function DTWAIN_IsWindowMsgNotifyEnabled Lib "dtwain64d.dll" () As Integer
     Public Declare Ansi Function DTWAIN_LoadCustomStringResources Lib "dtwain64d.dll" (sLangDLL As String) As Integer
     Public Declare Ansi Function DTWAIN_LoadCustomStringResourcesEx Lib "dtwain64d.dll" (sLangDLL As String, bClear As Integer) As Integer
     Public Declare Function DTWAIN_LoadLanguageResource Lib "dtwain64d.dll" (nLanguage As Integer) As Integer

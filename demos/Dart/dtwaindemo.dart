@@ -1,5 +1,3 @@
-// Dart translation of dtwaindemo.d for the 64-bit Unicode DTWAIN library.
-// Requires dtwain_funcdefs_alternate(5).dart and dtwain_constants.dart.
 import 'dart:ffi';
 import 'package:ffi/ffi.dart';
 
@@ -8,7 +6,7 @@ import 'dtwainapi.dart';
 const int bufferLength = 256;
 
 void main() {
-  final dtwain = DTWAIN(dllName: 'dtwain64ud.dll');
+  final dtwain = DTWAIN(dllName: 'dtwain64u.dll');
   NativeCallable<DTWAIN_CALLBACK_NATIVE>? notificationCallback;
   var initialized = false;
 
@@ -24,10 +22,12 @@ void main() {
       'This is a test',
       0,
       0,
-      DTWAIN_DLG_CENTER_SCREEN,
+      DTWAIN_DLG_CENTER_CURRENT_MONITOR  | DTWAIN_DLG_SORTNAMES |
+      DTWAIN_DLG_HIGHLIGHTFIRST,
     );
     if (source == nullptr) {
       print('No source was selected');
+      dtwain.sysDestroy();
       return;
     }
 

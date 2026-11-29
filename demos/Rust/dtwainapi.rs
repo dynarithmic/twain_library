@@ -303,6 +303,7 @@ type DtwainenablepeekmessageloopFunc = unsafe extern "C" fn(*mut c_void,i32) -> 
 type DtwainenableprinterFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
 type DtwainenablethumbnailFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
 type DtwainenabletripletsnotifyFunc = unsafe extern "C" fn(i32) -> i32;
+type DtwainenablewindowmsgnotifyFunc = unsafe extern "C" fn(i32) -> i32;
 type DtwainendthreadFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainendtwainsessionFunc = unsafe extern "C" fn() -> i32;
 type DtwainenumalarmvolumesFunc = unsafe extern "C" fn(*mut c_void,*mut *mut c_void,i32) -> i32;
@@ -925,6 +926,7 @@ type DtwainistwainavailableexwFunc = unsafe extern "C" fn(*mut u16,i32) -> i32;
 type DtwainisuicontrollableFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainisuienabledFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainisuionlysupportedFunc = unsafe extern "C" fn(*mut c_void) -> i32;
+type DtwainiswindowmsgnotifyenabledFunc = unsafe extern "C" fn() -> i32;
 type DtwainloadcustomstringresourcesFunc = unsafe extern "C" fn(*const u16) -> i32;
 type DtwainloadcustomstringresourcesaFunc = unsafe extern "C" fn(*const c_char) -> i32;
 type DtwainloadcustomstringresourcesexFunc = unsafe extern "C" fn(*const u16,i32) -> i32;
@@ -1494,6 +1496,7 @@ pub struct DTwainAPI<'a>
     DTWAIN_EnablePrinterFunc: Symbol<'a, DtwainenableprinterFunc>,
     DTWAIN_EnableThumbnailFunc: Symbol<'a, DtwainenablethumbnailFunc>,
     DTWAIN_EnableTripletsNotifyFunc: Symbol<'a, DtwainenabletripletsnotifyFunc>,
+    DTWAIN_EnableWindowMsgNotifyFunc: Symbol<'a, DtwainenablewindowmsgnotifyFunc>,
     DTWAIN_EndThreadFunc: Symbol<'a, DtwainendthreadFunc>,
     DTWAIN_EndTwainSessionFunc: Symbol<'a, DtwainendtwainsessionFunc>,
     DTWAIN_EnumAlarmVolumesFunc: Symbol<'a, DtwainenumalarmvolumesFunc>,
@@ -2116,6 +2119,7 @@ pub struct DTwainAPI<'a>
     DTWAIN_IsUIControllableFunc: Symbol<'a, DtwainisuicontrollableFunc>,
     DTWAIN_IsUIEnabledFunc: Symbol<'a, DtwainisuienabledFunc>,
     DTWAIN_IsUIOnlySupportedFunc: Symbol<'a, DtwainisuionlysupportedFunc>,
+    DTWAIN_IsWindowMsgNotifyEnabledFunc: Symbol<'a, DtwainiswindowmsgnotifyenabledFunc>,
     DTWAIN_LoadCustomStringResourcesFunc: Symbol<'a, DtwainloadcustomstringresourcesFunc>,
     DTWAIN_LoadCustomStringResourcesAFunc: Symbol<'a, DtwainloadcustomstringresourcesaFunc>,
     DTWAIN_LoadCustomStringResourcesExFunc: Symbol<'a, DtwainloadcustomstringresourcesexFunc>,
@@ -3213,6 +3217,7 @@ impl<'a> DTwainAPI<'a>
     pub const DTWAIN_ERR_JXL_NOTAVAILABLE: i32 = -1094;
     pub const DTWAIN_ERR_JXL_ALREADYLOADED: i32 = -1095;
     pub const DTWAIN_ERR_INVALID_PATH: i32 = -1096;
+    pub const DTWAIN_ERR_REGISTERWINDOWMESSAGE: i32 = -1097;
     pub const TWAIN_ERR_LOW_MEMORY: i32 = -1100;
     pub const TWAIN_ERR_FALSE_ALARM: i32 = -1101;
     pub const TWAIN_ERR_BUMMER: i32 = -1102;
@@ -4379,6 +4384,7 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_EnablePrinter: Symbol<DtwainenableprinterFunc> = unsafe { library.get(b"DTWAIN_EnablePrinter")? };
         let DTWAIN_EnableThumbnail: Symbol<DtwainenablethumbnailFunc> = unsafe { library.get(b"DTWAIN_EnableThumbnail")? };
         let DTWAIN_EnableTripletsNotify: Symbol<DtwainenabletripletsnotifyFunc> = unsafe { library.get(b"DTWAIN_EnableTripletsNotify")? };
+        let DTWAIN_EnableWindowMsgNotify: Symbol<DtwainenablewindowmsgnotifyFunc> = unsafe { library.get(b"DTWAIN_EnableWindowMsgNotify")? };
         let DTWAIN_EndThread: Symbol<DtwainendthreadFunc> = unsafe { library.get(b"DTWAIN_EndThread")? };
         let DTWAIN_EndTwainSession: Symbol<DtwainendtwainsessionFunc> = unsafe { library.get(b"DTWAIN_EndTwainSession")? };
         let DTWAIN_EnumAlarmVolumes: Symbol<DtwainenumalarmvolumesFunc> = unsafe { library.get(b"DTWAIN_EnumAlarmVolumes")? };
@@ -5001,6 +5007,7 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_IsUIControllable: Symbol<DtwainisuicontrollableFunc> = unsafe { library.get(b"DTWAIN_IsUIControllable")? };
         let DTWAIN_IsUIEnabled: Symbol<DtwainisuienabledFunc> = unsafe { library.get(b"DTWAIN_IsUIEnabled")? };
         let DTWAIN_IsUIOnlySupported: Symbol<DtwainisuionlysupportedFunc> = unsafe { library.get(b"DTWAIN_IsUIOnlySupported")? };
+        let DTWAIN_IsWindowMsgNotifyEnabled: Symbol<DtwainiswindowmsgnotifyenabledFunc> = unsafe { library.get(b"DTWAIN_IsWindowMsgNotifyEnabled")? };
         let DTWAIN_LoadCustomStringResources: Symbol<DtwainloadcustomstringresourcesFunc> = unsafe { library.get(b"DTWAIN_LoadCustomStringResources")? };
         let DTWAIN_LoadCustomStringResourcesA: Symbol<DtwainloadcustomstringresourcesaFunc> = unsafe { library.get(b"DTWAIN_LoadCustomStringResourcesA")? };
         let DTWAIN_LoadCustomStringResourcesEx: Symbol<DtwainloadcustomstringresourcesexFunc> = unsafe { library.get(b"DTWAIN_LoadCustomStringResourcesEx")? };
@@ -5569,6 +5576,7 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_EnablePrinterFunc: DTWAIN_EnablePrinter,
             DTWAIN_EnableThumbnailFunc: DTWAIN_EnableThumbnail,
             DTWAIN_EnableTripletsNotifyFunc: DTWAIN_EnableTripletsNotify,
+            DTWAIN_EnableWindowMsgNotifyFunc: DTWAIN_EnableWindowMsgNotify,
             DTWAIN_EndThreadFunc: DTWAIN_EndThread,
             DTWAIN_EndTwainSessionFunc: DTWAIN_EndTwainSession,
             DTWAIN_EnumAlarmVolumesFunc: DTWAIN_EnumAlarmVolumes,
@@ -6191,6 +6199,7 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_IsUIControllableFunc: DTWAIN_IsUIControllable,
             DTWAIN_IsUIEnabledFunc: DTWAIN_IsUIEnabled,
             DTWAIN_IsUIOnlySupportedFunc: DTWAIN_IsUIOnlySupported,
+            DTWAIN_IsWindowMsgNotifyEnabledFunc: DTWAIN_IsWindowMsgNotifyEnabled,
             DTWAIN_LoadCustomStringResourcesFunc: DTWAIN_LoadCustomStringResources,
             DTWAIN_LoadCustomStringResourcesAFunc: DTWAIN_LoadCustomStringResourcesA,
             DTWAIN_LoadCustomStringResourcesExFunc: DTWAIN_LoadCustomStringResourcesEx,
@@ -7414,6 +7423,10 @@ impl<'a> DTwainAPI<'a>
 
     pub fn DTWAIN_EnableTripletsNotify(&self, bSet: i32) -> i32 {
         unsafe { return (self.DTWAIN_EnableTripletsNotifyFunc)(bSet);  }
+    }
+
+    pub fn DTWAIN_EnableWindowMsgNotify(&self, bSet: i32) -> i32 {
+        unsafe { return (self.DTWAIN_EnableWindowMsgNotifyFunc)(bSet);  }
     }
 
     pub fn DTWAIN_EndThread(&self, DLLHandle: *mut c_void) -> i32 {
@@ -9902,6 +9915,10 @@ impl<'a> DTwainAPI<'a>
 
     pub fn DTWAIN_IsUIOnlySupported(&self, Source: *mut c_void) -> i32 {
         unsafe { return (self.DTWAIN_IsUIOnlySupportedFunc)(Source);  }
+    }
+
+    pub fn DTWAIN_IsWindowMsgNotifyEnabled(&self) -> i32 {
+        unsafe { return (self.DTWAIN_IsWindowMsgNotifyEnabledFunc)();  }
     }
 
     pub fn DTWAIN_LoadCustomStringResources(&self, sLangDLL: *const u16) -> i32 {

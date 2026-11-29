@@ -4,26 +4,31 @@ use warnings;
 $|++;
 use Win32::API;
 
-# DTWAIN Constants.  See DTWAIN.PL file for these values
+# DTWAIN Constants.  See dtwainapi.pl file for these values
 use constant DTWAIN_USENATIVE => 1;
 use constant DTWAIN_BMP => 100;
 use constant DTWAIN_USELONGNAME => 64;
 use constant DTWAIN_PT_DEFAULT => 1000;
+use constant DTWAIN_DLG_SORTNAMES => 1;
+use constant DTWAIN_DLG_CENTER => 2;
+use constant DTWAIN_DLG_CENTER_SCREEN => 4;
+use constant DTWAIN_DLG_HIGHLIGHTFIRST => 8192;
+use constant DTWAIN_DLG_CENTER_CURRENT_MONITOR => 32768;
 
 # DTWAIN Functions the app will use.  See DTWAINAPI.PL file for these values
-my $dtwain_dllName = 'DTWAIN64.DLL';  # This is for 64-bit Perl.  Change this to 'DTWAIN32.DLL' for 32-bit Perl
+my $dtwain_dllName = 'dtwain64.dll';  # This is for 64-bit Perl.  Change this to 'dtwain32.dll' for 32-bit Perl
 
 # Get these function definitions from DTWAIN.PL
-my $DTWAIN_AcquireFile = new Win32::API($dtwain_dllName, 'DTWAIN_AcquireFile', 'NPiiiiIIP', 'I');
-my $DTWAIN_ArrayDestroy = new Win32::API($dtwain_dllName, 'DTWAIN_ArrayDestroy', 'N', 'I');
-my $DTWAIN_ArrayGetAtLong = new Win32::API($dtwain_dllName, 'DTWAIN_ArrayGetAtLong', 'NiP', 'I');
+my $DTWAIN_AcquireFile = new Win32::API($dtwain_dllName, 'DTWAIN_AcquireFile', 'NPiiiiiiP', 'i');
+my $DTWAIN_ArrayDestroy = new Win32::API($dtwain_dllName, 'DTWAIN_ArrayDestroy', 'N', 'i');
+my $DTWAIN_ArrayGetAtLong = new Win32::API($dtwain_dllName, 'DTWAIN_ArrayGetAtLong', 'NiP', 'i');
 my $DTWAIN_ArrayGetCount = new Win32::API($dtwain_dllName, 'DTWAIN_ArrayGetCount', 'N', 'i');
 my $DTWAIN_EnumSupportedCapsEx = new Win32::API($dtwain_dllName, 'DTWAIN_EnumSupportedCapsEx', 'N', 'N');
 my $DTWAIN_GetNameFromCapA = new Win32::API($dtwain_dllName, 'DTWAIN_GetNameFromCapA', 'iPi', 'i');
 my $DTWAIN_GetSourceProductNameA = new Win32::API($dtwain_dllName, 'DTWAIN_GetSourceProductNameA', 'NPi', 'i');
-my $DTWAIN_IsTwainAvailable = new Win32::API($dtwain_dllName, 'DTWAIN_IsTwainAvailable', '', 'I');
-my $DTWAIN_SelectSource = new Win32::API($dtwain_dllName, 'DTWAIN_SelectSource', '', 'N');
-my $DTWAIN_SysDestroy = new Win32::API($dtwain_dllName, 'DTWAIN_SysDestroy', '', 'I');
+my $DTWAIN_IsTwainAvailable = new Win32::API($dtwain_dllName, 'DTWAIN_IsTwainAvailable', '', 'i');
+my $DTWAIN_SelectSource2 = new Win32::API($dtwain_dllName, 'DTWAIN_SelectSource2', 'NPiii', 'N');
+my $DTWAIN_SysDestroy = new Win32::API($dtwain_dllName, 'DTWAIN_SysDestroy', '', 'i');
 my $DTWAIN_SysInitialize = new Win32::API($dtwain_dllName, 'DTWAIN_SysInitialize', '', 'N');
 
 # Start to use the DTWAIN functions
@@ -34,7 +39,11 @@ if ( $isAvail == 1 )
     my $return = $DTWAIN_SysInitialize->Call();
     if ( $return)
     {
-       my $TwainSource = $DTWAIN_SelectSource->Call();
+       my $flags = DTWAIN_DLG_CENTER_CURRENT_MONITOR | DTWAIN_DLG_SORTNAMES | DTWAIN_DLG_HIGHLIGHTFIRST;
+       my $TwainSource = $DTWAIN_SelectSource2->Call(0,                  # NULL parent HWND
+                                                     "Select Source\0",  # ANSI title
+                                                      0, 0,               # x, y (ignored when centering)
+                                                      $flags);
        if ( $TwainSource != 0 )
        {
             # Display the product name of the Source

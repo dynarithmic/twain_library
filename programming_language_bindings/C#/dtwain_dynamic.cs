@@ -909,6 +909,7 @@
         public const int DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094);
         public const int DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
         public const int DTWAIN_ERR_INVALID_PATH = (-1096);
+        public const int DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
         public const int TWAIN_ERR_LOW_MEMORY = (-1100);
         public const int TWAIN_ERR_FALSE_ALARM = (-1101);
         public const int TWAIN_ERR_BUMMER = (-1102);
@@ -2129,6 +2130,7 @@
         public delegate int DTWAIN_EnablePrinterDelegate(DTWAIN_SOURCE Source, int bEnable);
         public delegate int DTWAIN_EnableThumbnailDelegate(DTWAIN_SOURCE Source, int bEnable);
         public delegate int DTWAIN_EnableTripletsNotifyDelegate(int bSet);
+        public delegate int DTWAIN_EnableWindowMsgNotifyDelegate(int bSet);
         public delegate int DTWAIN_EndThreadDelegate(DTWAIN_HANDLE DLLHandle);
         public delegate int DTWAIN_EndTwainSessionDelegate();
         public delegate int DTWAIN_EnumAlarmVolumesDelegate(DTWAIN_SOURCE Source, ref DTWAIN_ARRAY pArray, int expandIfRange);
@@ -2668,6 +2670,7 @@
         public delegate int DTWAIN_IsUIControllableDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_IsUIEnabledDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_IsUIOnlySupportedDelegate(DTWAIN_SOURCE Source);
+        public delegate int DTWAIN_IsWindowMsgNotifyEnabledDelegate();
         public delegate int DTWAIN_LoadCustomStringResourcesDelegate([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL);
         public delegate int DTWAIN_LoadCustomStringResourcesExDelegate([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL, int bClear);
         public delegate int DTWAIN_LoadLanguageResourceDelegate(int nLanguage);
@@ -3446,6 +3449,9 @@
 
         [DTWAINNativeFunction("DTWAIN_EnableTripletsNotify")]
         private readonly DTWAIN_EnableTripletsNotifyDelegate  _DTWAIN_EnableTripletsNotify;
+
+        [DTWAINNativeFunction("DTWAIN_EnableWindowMsgNotify")]
+        private readonly DTWAIN_EnableWindowMsgNotifyDelegate  _DTWAIN_EnableWindowMsgNotify;
 
         [DTWAINNativeFunction("DTWAIN_EndThread")]
         private readonly DTWAIN_EndThreadDelegate  _DTWAIN_EndThread;
@@ -5064,6 +5070,9 @@
         [DTWAINNativeFunction("DTWAIN_IsUIOnlySupported")]
         private readonly DTWAIN_IsUIOnlySupportedDelegate  _DTWAIN_IsUIOnlySupported;
 
+        [DTWAINNativeFunction("DTWAIN_IsWindowMsgNotifyEnabled")]
+        private readonly DTWAIN_IsWindowMsgNotifyEnabledDelegate  _DTWAIN_IsWindowMsgNotifyEnabled;
+
         [DTWAINNativeFunction("DTWAIN_LoadCustomStringResources")]
         private readonly DTWAIN_LoadCustomStringResourcesDelegate  _DTWAIN_LoadCustomStringResources;
 
@@ -6289,6 +6298,9 @@
 
         public  int DTWAIN_EnableTripletsNotify(int bSet)
         { return _DTWAIN_EnableTripletsNotify(bSet); }
+
+        public  int DTWAIN_EnableWindowMsgNotify(int bSet)
+        { return _DTWAIN_EnableWindowMsgNotify(bSet); }
 
         public  int DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle)
         { return _DTWAIN_EndThread(DLLHandle); }
@@ -7906,6 +7918,9 @@
 
         public  int DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source)
         { return _DTWAIN_IsUIOnlySupported(Source); }
+
+        public  int DTWAIN_IsWindowMsgNotifyEnabled()
+        { return _DTWAIN_IsWindowMsgNotifyEnabled(); }
 
         public  int DTWAIN_LoadCustomStringResources([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL)
         { return _DTWAIN_LoadCustomStringResources(sLangDLL); }

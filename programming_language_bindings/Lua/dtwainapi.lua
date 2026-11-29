@@ -295,6 +295,7 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_EnablePrinter(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableThumbnail(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableTripletsNotify(DTWAIN_BOOL bSet);
+        DTWAIN_BOOL DTWAIN_EnableWindowMsgNotify(DTWAIN_BOOL bSet);
         DTWAIN_BOOL DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle);
         DTWAIN_BOOL DTWAIN_EndTwainSession();
         DTWAIN_BOOL DTWAIN_EnumAlarmVolumes(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray, DTWAIN_BOOL expandIfRange);
@@ -914,6 +915,7 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIControllable(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
@@ -1541,6 +1543,7 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_EnablePrinter(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableThumbnail(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableTripletsNotify(DTWAIN_BOOL bSet);
+        DTWAIN_BOOL DTWAIN_EnableWindowMsgNotify(DTWAIN_BOOL bSet);
         DTWAIN_BOOL DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle);
         DTWAIN_BOOL DTWAIN_EndTwainSession();
         DTWAIN_BOOL DTWAIN_EnumAlarmVolumes(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray, DTWAIN_BOOL expandIfRange);
@@ -2160,6 +2163,7 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIControllable(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
@@ -2787,6 +2791,7 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_EnablePrinter(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableThumbnail(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableTripletsNotify(DTWAIN_BOOL bSet);
+        DTWAIN_BOOL DTWAIN_EnableWindowMsgNotify(DTWAIN_BOOL bSet);
         DTWAIN_BOOL DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle);
         DTWAIN_BOOL DTWAIN_EndTwainSession();
         DTWAIN_BOOL DTWAIN_EnumAlarmVolumes(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray, DTWAIN_BOOL expandIfRange);
@@ -3406,6 +3411,7 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIControllable(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
@@ -4033,6 +4039,7 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_EnablePrinter(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableThumbnail(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableTripletsNotify(DTWAIN_BOOL bSet);
+        DTWAIN_BOOL DTWAIN_EnableWindowMsgNotify(DTWAIN_BOOL bSet);
         DTWAIN_BOOL DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle);
         DTWAIN_BOOL DTWAIN_EndTwainSession();
         DTWAIN_BOOL DTWAIN_EnumAlarmVolumes(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray, DTWAIN_BOOL expandIfRange);
@@ -4652,6 +4659,7 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIControllable(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);

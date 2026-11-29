@@ -768,6 +768,7 @@ const int DTWAIN_ERR_TWENUMERATOR_NOTUSED = (-1093);
 const int DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094);
 const int DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
 const int DTWAIN_ERR_INVALID_PATH = (-1096);
+const int DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
 const int TWAIN_ERR_LOW_MEMORY = (-1100);
 const int TWAIN_ERR_FALSE_ALARM = (-1101);
 const int TWAIN_ERR_BUMMER = (-1102);
@@ -1725,6 +1726,7 @@ typedef DTWAIN_CHARPTRTYPE = Pointer<Utf16>;
 typedef DTWAIN_HANDLE = Pointer<Void>;
 typedef NULL_HANDLE = Pointer<Void>;
 typedef DTWAIN_IDENTITY = Pointer<Void>;
+typedef TWAIN_IDENTITY = Pointer<Void>;
 typedef DTWAIN_OCRENGINE = Pointer<Void>;
 typedef DTWAIN_OCRTEXTINFOHANDLE = Pointer<Void>;
 typedef DTWAIN_MEMORY_PTR = Pointer<Void>;
@@ -2264,6 +2266,9 @@ typedef _EnableThumbnailDart = int Function(DTWAIN_SOURCE, int);
 
 typedef _EnableTripletsNotifyNative = DTWAIN_BOOL Function(DTWAIN_BOOL);
 typedef _EnableTripletsNotifyDart = int Function(int);
+
+typedef _EnableWindowMsgNotifyNative = DTWAIN_BOOL Function(DTWAIN_BOOL);
+typedef _EnableWindowMsgNotifyDart = int Function(int);
 
 typedef _EndThreadNative = DTWAIN_BOOL Function(DTWAIN_HANDLE);
 typedef _EndThreadDart = int Function(DTWAIN_HANDLE);
@@ -3660,6 +3665,9 @@ typedef _IsUIEnabledDart = int Function(DTWAIN_SOURCE);
 typedef _IsUIOnlySupportedNative = DTWAIN_BOOL Function(DTWAIN_SOURCE);
 typedef _IsUIOnlySupportedDart = int Function(DTWAIN_SOURCE);
 
+typedef _IsWindowMsgNotifyEnabledNative = DTWAIN_BOOL Function();
+typedef _IsWindowMsgNotifyEnabledDart = int Function();
+
 typedef _LoadCustomStringResourcesNative = DTWAIN_BOOL Function(DTWAIN_CCHARPTRTYPE);
 typedef _LoadCustomStringResourcesDart = int Function(DTWAIN_CCHARPTRTYPE);
 
@@ -4493,6 +4501,7 @@ class DTWAIN {
   late final _EnablePrinterDart _enablePrinter;
   late final _EnableThumbnailDart _enableThumbnail;
   late final _EnableTripletsNotifyDart _enableTripletsNotify;
+  late final _EnableWindowMsgNotifyDart _enableWindowMsgNotify;
   late final _EndThreadDart _endThread;
   late final _EndTwainSessionDart _endTwainSession;
   late final _EnumAlarmVolumesDart _enumAlarmVolumes;
@@ -4958,6 +4967,7 @@ class DTWAIN {
   late final _IsUIControllableDart _isUIControllable;
   late final _IsUIEnabledDart _isUIEnabled;
   late final _IsUIOnlySupportedDart _isUIOnlySupported;
+  late final _IsWindowMsgNotifyEnabledDart _isWindowMsgNotifyEnabled;
   late final _LoadCustomStringResourcesDart _loadCustomStringResources;
   late final _LoadCustomStringResourcesExDart _loadCustomStringResourcesEx;
   late final _LoadLanguageResourceDart _loadLanguageResource;
@@ -5371,6 +5381,7 @@ class DTWAIN {
   _enablePrinter = _dll.lookupFunction<_EnablePrinterNative, _EnablePrinterDart>('DTWAIN_EnablePrinter');
   _enableThumbnail = _dll.lookupFunction<_EnableThumbnailNative, _EnableThumbnailDart>('DTWAIN_EnableThumbnail');
   _enableTripletsNotify = _dll.lookupFunction<_EnableTripletsNotifyNative, _EnableTripletsNotifyDart>('DTWAIN_EnableTripletsNotify');
+  _enableWindowMsgNotify = _dll.lookupFunction<_EnableWindowMsgNotifyNative, _EnableWindowMsgNotifyDart>('DTWAIN_EnableWindowMsgNotify');
   _endThread = _dll.lookupFunction<_EndThreadNative, _EndThreadDart>('DTWAIN_EndThread');
   _endTwainSession = _dll.lookupFunction<_EndTwainSessionNative, _EndTwainSessionDart>('DTWAIN_EndTwainSession');
   _enumAlarmVolumes = _dll.lookupFunction<_EnumAlarmVolumesNative, _EnumAlarmVolumesDart>('DTWAIN_EnumAlarmVolumes');
@@ -5836,6 +5847,7 @@ class DTWAIN {
   _isUIControllable = _dll.lookupFunction<_IsUIControllableNative, _IsUIControllableDart>('DTWAIN_IsUIControllable');
   _isUIEnabled = _dll.lookupFunction<_IsUIEnabledNative, _IsUIEnabledDart>('DTWAIN_IsUIEnabled');
   _isUIOnlySupported = _dll.lookupFunction<_IsUIOnlySupportedNative, _IsUIOnlySupportedDart>('DTWAIN_IsUIOnlySupported');
+  _isWindowMsgNotifyEnabled = _dll.lookupFunction<_IsWindowMsgNotifyEnabledNative, _IsWindowMsgNotifyEnabledDart>('DTWAIN_IsWindowMsgNotifyEnabled');
   _loadCustomStringResources = _dll.lookupFunction<_LoadCustomStringResourcesNative, _LoadCustomStringResourcesDart>('DTWAIN_LoadCustomStringResources');
   _loadCustomStringResourcesEx = _dll.lookupFunction<_LoadCustomStringResourcesExNative, _LoadCustomStringResourcesExDart>('DTWAIN_LoadCustomStringResourcesEx');
   _loadLanguageResource = _dll.lookupFunction<_LoadLanguageResourceNative, _LoadLanguageResourceDart>('DTWAIN_LoadLanguageResource');
@@ -7044,6 +7056,11 @@ class DTWAIN {
   int enableTripletsNotify(int bSet)  
   {  
     return _enableTripletsNotify(bSet);  
+  }  
+  
+  int enableWindowMsgNotify(int bSet)  
+  {  
+    return _enableWindowMsgNotify(bSet);  
   }  
   
   int endThread(DTWAIN_HANDLE DLLHandle)  
@@ -9463,6 +9480,11 @@ class DTWAIN {
   int isUIOnlySupported(DTWAIN_SOURCE Source)  
   {  
     return _isUIOnlySupported(Source);  
+  }  
+  
+  int isWindowMsgNotifyEnabled()  
+  {  
+    return _isWindowMsgNotifyEnabled();  
   }  
   
   int loadCustomStringResources(String? sLangDLL)  

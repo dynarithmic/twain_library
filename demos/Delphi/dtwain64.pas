@@ -942,6 +942,7 @@ const
   DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094);
   DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
   DTWAIN_ERR_INVALID_PATH = (-1096);
+  DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
   TWAIN_ERR_LOW_MEMORY = (-1100);
   TWAIN_ERR_FALSE_ALARM = (-1101);
   TWAIN_ERR_BUMMER = (-1102);
@@ -2108,6 +2109,7 @@ function DTWAIN_EnablePeekMessageLoop(Source:DTWAIN_SOURCE; bSet:BOOL) : BOOL; e
 function DTWAIN_EnablePrinter(Source:DTWAIN_SOURCE; bEnable:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_EnablePrinter';
 function DTWAIN_EnableThumbnail(Source:DTWAIN_SOURCE; bEnable:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_EnableThumbnail';
 function DTWAIN_EnableTripletsNotify(bSet:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_EnableTripletsNotify';
+function DTWAIN_EnableWindowMsgNotify(bSet:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_EnableWindowMsgNotify';
 function DTWAIN_EndThread(DLLHandle:DTWAIN_HANDLE) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_EndThread';
 function DTWAIN_EndTwainSession : BOOL; external 'dtwain64.dll'  name 'DTWAIN_EndTwainSession';
 function DTWAIN_EnumAlarmVolumes(Source:DTWAIN_SOURCE; pArray:LPDTWAIN_ARRAY; expandIfRange:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_EnumAlarmVolumes';
@@ -2732,6 +2734,7 @@ function DTWAIN_IsTwainMsg : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsTwain
 function DTWAIN_IsUIControllable(Source:DTWAIN_SOURCE) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsUIControllable';
 function DTWAIN_IsUIEnabled(Source:DTWAIN_SOURCE) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsUIEnabled';
 function DTWAIN_IsUIOnlySupported(Source:DTWAIN_SOURCE) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsUIOnlySupported';
+function DTWAIN_IsWindowMsgNotifyEnabled : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsWindowMsgNotifyEnabled';
 function DTWAIN_LoadCustomStringResources(sLangDLL:LPCTSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResources';
 function DTWAIN_LoadCustomStringResourcesA(sLangDLL:LPCSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesA';
 function DTWAIN_LoadCustomStringResourcesEx(sLangDLL:LPCTSTR; bClear:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesEx';

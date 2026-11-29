@@ -804,6 +804,7 @@ DTWAIN_ERR_TWENUMERATOR_NOTUSED = (-1093)
 DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094)
 DTWAIN_ERR_JXL_ALREADYLOADED = (-1095)
 DTWAIN_ERR_INVALID_PATH = (-1096)
+DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097)
 TWAIN_ERR_LOW_MEMORY = (-1100)
 TWAIN_ERR_FALSE_ALARM = (-1101)
 TWAIN_ERR_BUMMER = (-1102)
@@ -2067,6 +2068,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_EnablePrinter.restype = ct.c_long
      theDLL.DTWAIN_EnableThumbnail.restype = ct.c_long
      theDLL.DTWAIN_EnableTripletsNotify.restype = ct.c_long
+     theDLL.DTWAIN_EnableWindowMsgNotify.restype = ct.c_long
      theDLL.DTWAIN_EndThread.restype = ct.c_long
      theDLL.DTWAIN_EndTwainSession.restype = ct.c_long
      theDLL.DTWAIN_EnumAlarmVolumes.restype = ct.c_long
@@ -2689,6 +2691,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_IsUIControllable.restype = ct.c_long
      theDLL.DTWAIN_IsUIEnabled.restype = ct.c_long
      theDLL.DTWAIN_IsUIOnlySupported.restype = ct.c_long
+     theDLL.DTWAIN_IsWindowMsgNotifyEnabled.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResources.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResourcesA.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResourcesEx.restype = ct.c_long
@@ -3253,6 +3256,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_EnablePrinter.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnableThumbnail.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnableTripletsNotify.argtypes = [ct.c_long]
+     theDLL.DTWAIN_EnableWindowMsgNotify.argtypes = [ct.c_long]
      theDLL.DTWAIN_EndThread.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_EnumAlarmVolumes.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p), ct.c_long]
      theDLL.DTWAIN_EnumAlarmVolumesEx.argtypes = [ct.c_void_p, ct.c_long]
@@ -4415,6 +4419,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_EnablePrinter.restype = ct.c_long
      theDLL.DTWAIN_EnableThumbnail.restype = ct.c_long
      theDLL.DTWAIN_EnableTripletsNotify.restype = ct.c_long
+     theDLL.DTWAIN_EnableWindowMsgNotify.restype = ct.c_long
      theDLL.DTWAIN_EndThread.restype = ct.c_long
      theDLL.DTWAIN_EndTwainSession.restype = ct.c_long
      theDLL.DTWAIN_EnumAlarmVolumes.restype = ct.c_long
@@ -5037,6 +5042,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_IsUIControllable.restype = ct.c_long
      theDLL.DTWAIN_IsUIEnabled.restype = ct.c_long
      theDLL.DTWAIN_IsUIOnlySupported.restype = ct.c_long
+     theDLL.DTWAIN_IsWindowMsgNotifyEnabled.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResources.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResourcesA.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResourcesEx.restype = ct.c_long
@@ -5601,6 +5607,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_EnablePrinter.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnableThumbnail.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnableTripletsNotify.argtypes = [ct.c_long]
+     theDLL.DTWAIN_EnableWindowMsgNotify.argtypes = [ct.c_long]
      theDLL.DTWAIN_EndThread.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_EnumAlarmVolumes.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p), ct.c_long]
      theDLL.DTWAIN_EnumAlarmVolumesEx.argtypes = [ct.c_void_p, ct.c_long]

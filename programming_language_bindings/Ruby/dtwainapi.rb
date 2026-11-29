@@ -353,6 +353,7 @@ class DTWAINAPI
    attr_reader :DTWAIN_EnablePrinter
    attr_reader :DTWAIN_EnableThumbnail
    attr_reader :DTWAIN_EnableTripletsNotify
+   attr_reader :DTWAIN_EnableWindowMsgNotify
    attr_reader :DTWAIN_EndThread
    attr_reader :DTWAIN_EndTwainSession
    attr_reader :DTWAIN_EnumAlarmVolumes
@@ -975,6 +976,7 @@ class DTWAINAPI
    attr_reader :DTWAIN_IsUIControllable
    attr_reader :DTWAIN_IsUIEnabled
    attr_reader :DTWAIN_IsUIOnlySupported
+   attr_reader :DTWAIN_IsWindowMsgNotifyEnabled
    attr_reader :DTWAIN_LoadCustomStringResources
    attr_reader :DTWAIN_LoadCustomStringResourcesA
    attr_reader :DTWAIN_LoadCustomStringResourcesEx
@@ -2069,6 +2071,7 @@ class DTWAINAPI
    DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094)
    DTWAIN_ERR_JXL_ALREADYLOADED = (-1095)
    DTWAIN_ERR_INVALID_PATH = (-1096)
+   DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097)
    TWAIN_ERR_LOW_MEMORY = (-1100)
    TWAIN_ERR_FALSE_ALARM = (-1101)
    TWAIN_ERR_BUMMER = (-1102)
@@ -3298,6 +3301,7 @@ class DTWAINAPI
        @DTWAIN_EnablePrinter = Fiddle::Function::new(dtwain_dll['DTWAIN_EnablePrinter'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_EnableThumbnail = Fiddle::Function::new(dtwain_dll['DTWAIN_EnableThumbnail'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_EnableTripletsNotify = Fiddle::Function::new(dtwain_dll['DTWAIN_EnableTripletsNotify'],[Fiddle::TYPE_INT],Fiddle::TYPE_INT)
+       @DTWAIN_EnableWindowMsgNotify = Fiddle::Function::new(dtwain_dll['DTWAIN_EnableWindowMsgNotify'],[Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_EndThread = Fiddle::Function::new(dtwain_dll['DTWAIN_EndThread'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_EndTwainSession = Fiddle::Function::new(dtwain_dll['DTWAIN_EndTwainSession'],[],Fiddle::TYPE_INT)
        @DTWAIN_EnumAlarmVolumes = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumAlarmVolumes'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
@@ -3920,6 +3924,7 @@ class DTWAINAPI
        @DTWAIN_IsUIControllable = Fiddle::Function::new(dtwain_dll['DTWAIN_IsUIControllable'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_IsUIEnabled = Fiddle::Function::new(dtwain_dll['DTWAIN_IsUIEnabled'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_IsUIOnlySupported = Fiddle::Function::new(dtwain_dll['DTWAIN_IsUIOnlySupported'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_IsWindowMsgNotifyEnabled = Fiddle::Function::new(dtwain_dll['DTWAIN_IsWindowMsgNotifyEnabled'],[],Fiddle::TYPE_INT)
        @DTWAIN_LoadCustomStringResources = Fiddle::Function::new(dtwain_dll['DTWAIN_LoadCustomStringResources'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_LoadCustomStringResourcesA = Fiddle::Function::new(dtwain_dll['DTWAIN_LoadCustomStringResourcesA'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_LoadCustomStringResourcesEx = Fiddle::Function::new(dtwain_dll['DTWAIN_LoadCustomStringResourcesEx'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)

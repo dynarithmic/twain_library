@@ -894,6 +894,7 @@ module TwainAPI =
     let public DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094)
     let public DTWAIN_ERR_JXL_ALREADYLOADED = (-1095)
     let public DTWAIN_ERR_INVALID_PATH = (-1096)
+    let public DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097)
     let public TWAIN_ERR_LOW_MEMORY = (-1100)
     let public TWAIN_ERR_FALSE_ALARM = (-1101)
     let public TWAIN_ERR_BUMMER = (-1102)
@@ -2425,6 +2426,9 @@ module TwainAPI =
     type DTWAIN_EnableTripletsNotifyDelegate = delegate of DTWAIN_BOOL -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_EnableWindowMsgNotifyDelegate = delegate of DTWAIN_BOOL -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_EndThreadDelegate = delegate of DTWAIN_HANDLE -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
@@ -3846,6 +3850,9 @@ module TwainAPI =
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_IsUIOnlySupportedDelegate = delegate of DTWAIN_SOURCE -> DTWAIN_BOOL
 
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_IsWindowMsgNotifyEnabledDelegate = delegate of unit -> DTWAIN_BOOL
+
     [<UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet = CharSet.Unicode)>]
     type DTWAIN_LoadCustomStringResourcesDelegate = delegate of string -> DTWAIN_BOOL
 
@@ -4682,6 +4689,7 @@ module TwainAPI =
     let private EnablePrinter = lazy (DynamicDll.Bind "DTWAIN_EnablePrinter" : DTWAIN_EnablePrinterDelegate)
     let private EnableThumbnail = lazy (DynamicDll.Bind "DTWAIN_EnableThumbnail" : DTWAIN_EnableThumbnailDelegate)
     let private EnableTripletsNotify = lazy (DynamicDll.Bind "DTWAIN_EnableTripletsNotify" : DTWAIN_EnableTripletsNotifyDelegate)
+    let private EnableWindowMsgNotify = lazy (DynamicDll.Bind "DTWAIN_EnableWindowMsgNotify" : DTWAIN_EnableWindowMsgNotifyDelegate)
     let private EndThread = lazy (DynamicDll.Bind "DTWAIN_EndThread" : DTWAIN_EndThreadDelegate)
     let private EndTwainSession = lazy (DynamicDll.Bind "DTWAIN_EndTwainSession" : DTWAIN_EndTwainSessionDelegate)
     let private EnumAlarmVolumes = lazy (DynamicDll.Bind "DTWAIN_EnumAlarmVolumes" : DTWAIN_EnumAlarmVolumesDelegate)
@@ -5156,6 +5164,7 @@ module TwainAPI =
     let private IsUIControllable = lazy (DynamicDll.Bind "DTWAIN_IsUIControllable" : DTWAIN_IsUIControllableDelegate)
     let private IsUIEnabled = lazy (DynamicDll.Bind "DTWAIN_IsUIEnabled" : DTWAIN_IsUIEnabledDelegate)
     let private IsUIOnlySupported = lazy (DynamicDll.Bind "DTWAIN_IsUIOnlySupported" : DTWAIN_IsUIOnlySupportedDelegate)
+    let private IsWindowMsgNotifyEnabled = lazy (DynamicDll.Bind "DTWAIN_IsWindowMsgNotifyEnabled" : DTWAIN_IsWindowMsgNotifyEnabledDelegate)
     let private LoadCustomStringResources = lazy (DynamicDll.Bind "DTWAIN_LoadCustomStringResources" : DTWAIN_LoadCustomStringResourcesDelegate)
     let private LoadCustomStringResourcesEx = lazy (DynamicDll.Bind "DTWAIN_LoadCustomStringResourcesEx" : DTWAIN_LoadCustomStringResourcesExDelegate)
     let private LoadLanguageResource = lazy (DynamicDll.Bind "DTWAIN_LoadLanguageResource" : DTWAIN_LoadLanguageResourceDelegate)
@@ -6092,6 +6101,10 @@ module TwainAPI =
     let DTWAIN_EnableTripletsNotify (bset: DTWAIN_BOOL) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         EnableTripletsNotify.Value.Invoke(bset)
+
+    let DTWAIN_EnableWindowMsgNotify (bset: DTWAIN_BOOL) : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        EnableWindowMsgNotify.Value.Invoke(bset)
 
     let DTWAIN_EndThread (dllhandle: DTWAIN_HANDLE) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
@@ -7988,6 +8001,10 @@ module TwainAPI =
     let DTWAIN_IsUIOnlySupported (source: DTWAIN_SOURCE) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         IsUIOnlySupported.Value.Invoke(source)
+
+    let DTWAIN_IsWindowMsgNotifyEnabled() : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        IsWindowMsgNotifyEnabled.Value.Invoke()
 
     let DTWAIN_LoadCustomStringResources (slangdll: string) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"

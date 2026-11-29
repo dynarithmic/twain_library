@@ -1009,6 +1009,7 @@ Namespace Dynarithmic
         Public Const DTWAIN_ERR_JXL_NOTAVAILABLE As Integer = (-1094)
         Public Const DTWAIN_ERR_JXL_ALREADYLOADED As Integer = (-1095)
         Public Const DTWAIN_ERR_INVALID_PATH As Integer = (-1096)
+        Public Const DTWAIN_ERR_REGISTERWINDOWMESSAGE As Integer = (-1097)
         Public Const TWAIN_ERR_LOW_MEMORY As Integer = (-1100)
         Public Const TWAIN_ERR_FALSE_ALARM As Integer = (-1101)
         Public Const TWAIN_ERR_BUMMER As Integer = (-1102)
@@ -2488,6 +2489,9 @@ Namespace Dynarithmic
         Private Delegate Function DTWAIN_EnableTripletsNotifyDelegate(bSet As Integer) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_EnableWindowMsgNotifyDelegate(bSet As Integer) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_EndThreadDelegate(DLLHandle As System.IntPtr) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
@@ -3903,6 +3907,9 @@ Namespace Dynarithmic
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_IsUIOnlySupportedDelegate(Source As System.IntPtr) As Integer
         
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_IsWindowMsgNotifyEnabledDelegate() As Integer
+        
         <UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet:=CharSet.Unicode)>
         Private Delegate Function DTWAIN_LoadCustomStringResourcesDelegate(sLangDLL As String) As Integer
         
@@ -5277,6 +5284,10 @@ Namespace Dynarithmic
         
         Public Function DTWAIN_EnableTripletsNotify(bSet As Integer) As Integer
         Return api.DTWAIN_EnableTripletsNotify(bSet)
+        End Function
+        
+        Public Function DTWAIN_EnableWindowMsgNotify(bSet As Integer) As Integer
+        Return api.DTWAIN_EnableWindowMsgNotify(bSet)
         End Function
         
         Public Function DTWAIN_EndThread(DLLHandle As System.IntPtr) As Integer
@@ -7167,6 +7178,10 @@ Namespace Dynarithmic
         Return api.DTWAIN_IsUIOnlySupported(Source)
         End Function
         
+        Public Function DTWAIN_IsWindowMsgNotifyEnabled() As Integer
+        Return api.DTWAIN_IsWindowMsgNotifyEnabled()
+        End Function
+        
         Public Function DTWAIN_LoadCustomStringResources(sLangDLL As String) As Integer
         Return api.DTWAIN_LoadCustomStringResources(sLangDLL)
         End Function
@@ -8249,6 +8264,7 @@ Namespace Dynarithmic
             Public DTWAIN_EnablePrinter As DTWAIN_EnablePrinterDelegate
             Public DTWAIN_EnableThumbnail As DTWAIN_EnableThumbnailDelegate
             Public DTWAIN_EnableTripletsNotify As DTWAIN_EnableTripletsNotifyDelegate
+            Public DTWAIN_EnableWindowMsgNotify As DTWAIN_EnableWindowMsgNotifyDelegate
             Public DTWAIN_EndThread As DTWAIN_EndThreadDelegate
             Public DTWAIN_EndTwainSession As DTWAIN_EndTwainSessionDelegate
             Public DTWAIN_EnumAlarmVolumes As DTWAIN_EnumAlarmVolumesDelegate
@@ -8721,6 +8737,7 @@ Namespace Dynarithmic
             Public DTWAIN_IsUIControllable As DTWAIN_IsUIControllableDelegate
             Public DTWAIN_IsUIEnabled As DTWAIN_IsUIEnabledDelegate
             Public DTWAIN_IsUIOnlySupported As DTWAIN_IsUIOnlySupportedDelegate
+            Public DTWAIN_IsWindowMsgNotifyEnabled As DTWAIN_IsWindowMsgNotifyEnabledDelegate
             Public DTWAIN_LoadCustomStringResources As DTWAIN_LoadCustomStringResourcesDelegate
             Public DTWAIN_LoadCustomStringResourcesEx As DTWAIN_LoadCustomStringResourcesExDelegate
             Public DTWAIN_LoadLanguageResource As DTWAIN_LoadLanguageResourceDelegate
