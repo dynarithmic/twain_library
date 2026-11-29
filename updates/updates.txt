@@ -2,6 +2,26 @@ DTWAIN Version changes
 
 5.10.1
 
+Overview:
+
+- Buffered Memory Transfer Improvements
+- Changes to Windows Message Notifications
+- New: JPEG XL (JXL) Image Format Support
+- New JPEG XL Library Path Functions
+- New API: DTWAIN_IsFileTypeAvailable()
+- TWAIN Message Loop Detection Change
+- Miscellaneous additions and bug fixes:
+  - New Dart language binding
+  - DTWAIN_TN_FILENAMESAVING notification change
+  - Transym TOCR DLL loading / unloading fixes
+  - Updated lipng library
+  - Setting JPEG-XL library path in the DTWDEMO32U.exe and DTWDEMO64U.exe demo programs.  
+ 
+------------------------------------------------------------------------------------------------------------- 
+-------------------------------------------------------------------------------------------------------------
+
+Details:
+
 - Buffered Memory Transfer Improvements
 
   DTWAIN 5.10.1 includes important fixes to buffered memory image transfers, particularly for TWAIN drivers 
@@ -11,6 +31,29 @@ DTWAIN Version changes
   DTWAIN_AcquireBuffered() or DTWAIN_AcquireBufferedEx() are encouraged to retry these functions using the 
   latest version of DTWAIN.
 
+-------------------------------------------------------------------------------------------------------------
+
+- Changes to Windows Message Notifications
+
+  Two new API functions have been introduced:
+
+  - DTWAIN_EnableWindowMsgNotify()
+  - DTWAIN_IsWindowMsgNotifyEnabled()
+
+  Starting with DTWAIN 5.10.1, the sending of DTWAIN notification messages to an application's Windows window procedure is disabled by default.
+
+  Applications that process DTWAIN notifications directly in a window procedure must now explicitly enable this behavior by calling:
+  
+  DTWAIN_EnableMsgNotify(TRUE);
+  DTWAIN_EnableWindowMsgNotify(TRUE);
+  
+  The DTWAIN_IsWindowMsgNotifyEnabled() function can be used to determine whether Windows message notifications are currently enabled.
+
+  This change prevents unintended processing of DTWAIN notification messages by window procedures that are not designed to handle them.
+  **Applications that use DTWAIN callback functions to process notifications are unaffected by this change and do not require modification.**
+  Applications that process DTWAIN notifications in a window procedure must continue to return 1 for any DTWAIN notification message they do not explicitly handle.
+
+-------------------------------------------------------------------------------------------------------------
 
 - New: JPEG XL (JXL) Image Format Support
 
@@ -28,6 +71,7 @@ DTWAIN Version changes
   save to a JPEG-XL file using DTWAIN_AcquireFile() or similar functions.  Note:  Applications can correct missing JPEG XL 
   dependencies and retry without restarting the DTWAIN application.
 
+-------------------------------------------------------------------------------------------------------------
 
 - New JPEG XL Library Path Functions
 
@@ -96,6 +140,8 @@ DTWAIN Version changes
   **Note:** JPEG XL libraries are loaded dynamically when required. Configuring the directory does not itself load the libraries. Applications 
   that do not specify a directory can continue using JPEG XL through the standard Windows DLL search mechanism.
 
+-------------------------------------------------------------------------------------------------------------
+
 - New API: DTWAIN_IsFileTypeAvailable()
 
   The new DTWAIN_IsFileTypeAvailable() function determines whether a specified DTWAIN image file format is currently available for saving.
@@ -121,15 +167,7 @@ DTWAIN Version changes
     Applications can also call this function during acquisition notifications, such as `DTWAIN_TN_QUERYDISCARDPAGE`, to check JPEG XL 
     availability before saving an acquired image.
 
-
-- The DTWDEMO32U.exe and DTWDEMO64U.exe full demo programs allows setting the path to the JPEG-XL library (libjxl components).  
-
-  From the main menu, choose:
-      Help -> Options...
-
-  If testing the acquisition of images to JPEG-XL, ensure that the path to the libjxl components is valid and contains 
-  all the libjxl DLL files.
-
+-------------------------------------------------------------------------------------------------------------
 
 - TWAIN Message Loop Detection Change:
 
@@ -150,19 +188,27 @@ DTWAIN Version changes
 
      The INI files should then reside in the same directory as the DTWAIN DLL's.
 
+-------------------------------------------------------------------------------------------------------------
+Miscellaneous additions and bug fixes:
 
 - The Dart programming language binding, dtwainapi.dart, has been added to access the DTWAIN API functions from Dart.  
 
-
 - Returning 0 from DTWAIN_TN_FILEPAGESAVING notification when acquiring to image files will now stop the file page being saved.
 
-
 - Fixed issue when unloading the Transym TOCR DLL on DTWAIN shutdown.
-
 
 - Upgraded following internal image related libraries:
 
       libpng --> 1.6.59
+
+- The DTWDEMO32U.exe and DTWDEMO64U.exe full demo programs allows setting the path to the JPEG-XL library (libjxl components).  
+
+  From the main menu, choose:
+      Help -> Options...
+
+  If testing the acquisition of images to JPEG-XL, ensure that the path to the libjxl components is valid and contains 
+  all the libjxl DLL files.
+
 
 
 
