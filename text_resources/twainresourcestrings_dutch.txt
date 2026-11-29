@@ -111,6 +111,7 @@
 1094 Een JPEG XL-DLL of een afhankelijkheid ontbreekt, heeft een ongeldig formaat of een incompatibele architectuur.
 1095 De JPEG XL-bibliotheek is al geladen in de procesruimte van de DTWAIN-DLL.
 1096 Er is een ongeldig bestandspad opgegeven.
+1097 DTWAIN kon het interne Windows-meldingsbericht niet registreren. De TWAIN-sessie kon niet worden gestart.
 
 1100 TWAIN-conditiecode: Kan de bewerking niet voltooien. Onvoldoende geheugen.
 1101 TWAIN-conditiecode: Geen fout

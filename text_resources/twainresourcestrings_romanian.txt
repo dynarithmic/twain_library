@@ -111,6 +111,7 @@
 1094 Un DLL JPEG XL sau o dependență a acestuia lipsește, are un format invalid sau o arhitectură incompatibilă.
 1095 Biblioteca JPEG XL este deja încărcată în spațiul de adrese al procesului în care este încărcat DLL-ul DTWAIN.
 1096 A fost specificată o cale de fișier nevalidă.
+1097 DTWAIN nu a putut înregistra mesajul său intern de notificare Windows. Sesiunea TWAIN nu a putut fi inițiată.
 
 1100 Cod de condiție TWAIN: Nu s-a putut finaliza operațiunea. Memorie insuficientă.
 1101 Cod de condiție TWAIN: Nicio eroare

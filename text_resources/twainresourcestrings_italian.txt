@@ -111,6 +111,7 @@
 1094 Una DLL o dipendenza JPEG XL è mancante, ha un formato non valido o un'architettura incompatibile.
 1095 La libreria JPEG XL è già caricata nello spazio di indirizzamento del processo della DLL DTWAIN.
 1096 È stato specificato un percorso di file non valido.
+1097 DTWAIN non è riuscito a registrare il proprio messaggio di notifica interno di Windows. Non è stato possibile avviare la sessione TWAIN.
 1100 Codice di condizione TWAIN: Impossibile completare l'operazione. Memoria insufficiente.
 1101 Codice di condizione TWAIN: Nessun errore
 1102 Codice di condizione TWAIN: Causa dell'errore sconosciuta
