@@ -45,11 +45,15 @@ void main()
 
     // Select a TWAIN source by using the enhanced 
     // TWAIN Select Source dialog (we can center it on the screen)
-    auto TwainSource = dll.DTWAIN_SelectSource2W(null, "This is a test", 0, 0, dll.DTWAIN_DLG_CENTER_SCREEN);
+    auto TwainSource = dll.DTWAIN_SelectSource2W(null, "This is a test", 0, 0, 
+                                                        dll.DTWAIN_DLG_CENTER_SCREEN | 
+                                                        dll.DTWAIN_DLG_SORTNAMES |
+                                                        dll.DTWAIN_DLG_HIGHLIGHTFIRST);
 
     if ( !TwainSource )
     {
         writeln("No source was selected");
+        dll.DTWAIN_SysDestroy();
         return;
     }
 
@@ -92,7 +96,7 @@ void main()
     // Now let's acquire a page from the device and save to a BMP file
     dll.DTWAIN_AcquireFileA(TwainSource, "testd.bmp", 
                             dll.DTWAIN_BMP, dll.DTWAIN_USELONGNAME,
-                           dll.DTWAIN_PT_DEFAULT, 1,1,1, null);
+                            dll.DTWAIN_PT_DEFAULT, 1,1,1, null);
 
     // Now close down DTWAIN.  You *must* do this when done using DTWAIN, so that resources are freed, and that
     // any callbacks you have set do not fire when DTWAIN is closed.
