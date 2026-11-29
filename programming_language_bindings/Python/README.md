@@ -21,20 +21,24 @@ def test_dtwain():
     dtwain_dll.DTWAIN_SysInitialize()
     
     # Select a TWAIN source
-    TwainSource = dtwain_dll.DTWAIN_SelectSource()
+    TwainSource = dtwain_dll.DTWAIN_SelectSource2(ct.c_void_p(0), "Python Select Source", 0, 0, 
+                                                  dtwain.DTWAIN_DLG_CENTER_CURRENT_MONITOR | 
+                                                  dtwain.DTWAIN_DLG_TOPMOSTWINDOW |
+                                                  dtwain.DTWAIN_DLG_SORTNAMES)
+
     if TwainSource:
 
         # Display the product name of the Source
         # Create a char buffer to allow calling DTWAIN_GetSourceProductNameA
         #
         # If instead you wanted to call DTWAIN_GetSourceProductName, you will need a Unicode
-        # buffer, i.e. ct.create_unicode_buffer(100), as python loaded the Unicode versions
+        # buffer, i.e. ct.create_unicode_buffer(100), since python loaded the Unicode version
         # of the DTWAIN DLL
         #
         mystrbuf = ct.create_string_buffer(100)
         dtwain_dll.DTWAIN_GetSourceProductNameA(TwainSource, mystrbuf, len(mystrbuf))
         print (mystrbuf.value)
-        
+
         # Example usage of DTWAIN_ARRAY:
         # Get the device capabilities supported by the device
         #
@@ -67,4 +71,3 @@ def test_dtwain():
 
 if __name__ == '__main__':
     test_dtwain()
-```
