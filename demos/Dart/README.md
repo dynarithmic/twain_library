@@ -25,7 +25,6 @@ void main() {
   NativeCallable<DTWAIN_CALLBACK_NATIVE>? notificationCallback;
   var initialized = false;
 
-  // Initialize DTWAIN
   try {
     if (dtwain.sysInitialize() == nullptr) {
       print('DTWAIN failed initialization');
@@ -33,10 +32,17 @@ void main() {
     }
     initialized = true;
 
-   // Select a TWAIN source
-    final source = dtwain.selectSource2(nullptr,'Dart test', 0, 0, DTWAIN_DLG_CENTER_SCREEN,);
+    final source = dtwain.selectSource2(
+      nullptr,
+      'This is a test',
+      0,
+      0,
+      DTWAIN_DLG_CENTER_CURRENT_MONITOR  | DTWAIN_DLG_SORTNAMES |
+      DTWAIN_DLG_HIGHLIGHTFIRST,
+    );
     if (source == nullptr) {
       print('No source was selected');
+      dtwain.sysDestroy();
       return;
     }
 
@@ -45,11 +51,9 @@ void main() {
     final capArrayOut = calloc<Pointer<Void>>();
 
     try {
-      // Display product name
       dtwain.getSourceProductName(source, nameBuffer, bufferLength);
       final productName = nameBuffer.toDartString();
 
-      // Get and display all of the capability values supported by the device
       if (dtwain.enumSupportedCaps(source, capArrayOut) == 0 ||
           capArrayOut.value == nullptr) {
         print('Could not enumerate capabilities for $productName');
@@ -90,9 +94,6 @@ void main() {
       calloc.free(nameBuffer);
     }
 
-    // Set up DTWAIN notifications that get invoked while the device is
-    // acquiring images
-
     // Native-to-Dart notifications must execute on this isolate's thread.
     int onNotification(int wParam, int lParam, int userData) {
       final notificationBuffer = calloc<Uint16>(bufferLength).cast<Utf16>();
@@ -118,11 +119,9 @@ void main() {
       exceptionalReturn: 1,
     );
 
-    // Enable the message notification and assign the callbacks to DTWAIN
     dtwain.enableMsgNotify(1);
     dtwain.setCallback(notificationCallback.nativeFunction, 0);
 
-    // Acquire to a BMP file
     final acquired = dtwain.acquireFile(
       source,
       'testdart.bmp',
