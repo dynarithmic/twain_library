@@ -48,7 +48,7 @@ DTWAIN supports acquiring images to the following single-page file formats. **Al
 - **WBMP (Wireless Bitmap)** — `DTWAIN_WBMP`
 - **TEXT (Plain Text via OCR)** — `DTWAIN_TEXT`
   - Recognizes text from a single acquired page using an available OCR engine and saves the result as a text file.
-  - Unlike image formats, TEXT output requires [OCR support to be configured and available](https://github.com/dynarithmic/twain_library/OCRLibrary_Installation.md).
+  - Unlike image formats, TEXT output requires [OCR support to be configured and available](https://github.com/dynarithmic/twain_library/blob/master/OCRLibrary_Installation.md).
 
 ### Additional Notes
 
@@ -95,7 +95,7 @@ The following multipage formats are supported for all TWAIN devices, regardless 
 
 - **TEXT (Multipage Plain Text via OCR)** — `DTWAIN_TEXTMULTI`
   - Recognizes text from multiple acquired pages and writes the results into a single text file.
-  - Requires an [available OCR engine](https://github.com/dynarithmic/twain_library/OCRLibrary_Installation.md); the scanner itself does not need to support text output.
+  - Requires an [available OCR engine](https://github.com/dynarithmic/twain_library/blob/master/OCRLibrary_Installation.md); the scanner itself does not need to support text output.
 
 - **DCX (Multipage PCX)** — `DTWAIN_DCX`
   - Supports storing multiple PCX images within a single DCX file.
