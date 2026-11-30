@@ -17,7 +17,10 @@ def test_dtwain():
     dtwain_dll.DTWAIN_SysInitialize()
     
     # Select a TWAIN source
-    TwainSource = dtwain_dll.DTWAIN_SelectSource2(ct.c_void_p(0), "Python Select Source", 0, 0, dtwain.DTWAIN_DLG_CENTER_CURRENT_MONITOR | dtwain.DTWAIN_DLG_TOPMOSTWINDOW)
+    TwainSource = dtwain_dll.DTWAIN_SelectSource2(ct.c_void_p(0), "Python Select Source", 0, 0, 
+                                                  dtwain.DTWAIN_DLG_CENTER_CURRENT_MONITOR | 
+                                                  dtwain.DTWAIN_DLG_TOPMOSTWINDOW |
+                                                  dtwain.DTWAIN_DLG_SORTNAMES)
 
     if TwainSource:
 
@@ -31,7 +34,7 @@ def test_dtwain():
         mystrbuf = ct.create_string_buffer(100)
         dtwain_dll.DTWAIN_GetSourceProductNameA(TwainSource, mystrbuf, len(mystrbuf))
         print (mystrbuf.value)
-        
+
         # Example usage of DTWAIN_ARRAY:
         # Get the device capabilities supported by the device
         #

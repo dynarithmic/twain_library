@@ -29,19 +29,23 @@ if __FILE__ == $0
   # If you are running in a 32-bit environment, then the DLL should be dtwain32.dll, dtwain32u.dll, etc.
 
   dtwain_dll = DTWAINAPI.new('dtwain64u.dll') # replace with the absolute path to the dll here
-  if !dtwain_dll.isInitialized()
-      puts "Not initialized: #{dtwain_dll.isInitialized}" 
+  if !dtwain_dll.isInitialized
+      puts "Not initialized: #{dtwain_dll.isInitialized}"
       return
   end
 
   #dll found and loaded, so start the initialization
-  dtwain_dll.DTWAIN_SysInitialize.call()
+  dtwain_dll.DTWAIN_SysInitialize.call
 
-  # Select a TWAIN souce
-  twainSource = dtwain_dll.DTWAIN_SelectSource.call()
+  # Select a TWAIN source
+  twainSource = dtwain_dll.DTWAIN_SelectSource2A.call(nil, "Test From Ruby", 0, 0,
+                                                      DTWAINAPI::DTWAIN_DLG_CENTER_SCREEN |
+                                                      DTWAINAPI::DTWAIN_DLG_SORTNAMES |
+                                                      DTWAINAPI::DTWAIN_DLG_HIGHLIGHTFIRST)
 
   if twainSource.null?
       puts "No TWAIN source was selected"
+      dtwain_dll.DTWAIN_SysDestroy.call
       return
   end
 
@@ -88,12 +92,12 @@ if __FILE__ == $0
       dtwain_dll.DTWAIN_GetNameFromCapA.call(modified_value, buffer, 256)
       result_string = buffer.to_s
       puts "Capability #{i+1}: #{result_string}  Value: #{modified_value}"
-    end
+  end
 
-  # Now Acquire to a BMP file
-  dtwain_dll.DTWAIN_AcquireFileA.call(twainSource, "TEST.BMP", DTWAINAPI::DTWAIN_BMP, DTWAINAPI::DTWAIN_USELONGNAME,
+    # Now Acquire to a BMP file
+  dtwain_dll.DTWAIN_AcquireFileA.call(twainSource, "ruby.BMP", DTWAINAPI::DTWAIN_BMP, DTWAINAPI::DTWAIN_USELONGNAME,
                              DTWAINAPI::DTWAIN_PT_DEFAULT, 1, 1, 1, Fiddle::Pointer.new(0))
 
-  dtwain_dll.DTWAIN_SysDestroy.call()
+  dtwain_dll.DTWAIN_SysDestroy.call
 end
 

@@ -250,6 +250,7 @@ Class DTWAINAPI
     Public Const DTWAIN_JPEGXR As Integer = 12000
     Public Const DTWAIN_SVG As Integer = 13000
     Public Const DTWAIN_SVGZ As Integer = 13001
+    Public Const DTWAIN_JPEGXL As Integer = 14000
     Public Const DTWAIN_INCHES As Integer = 0
     Public Const DTWAIN_CENTIMETERS As Integer = 1
     Public Const DTWAIN_PICAS As Integer = 2
@@ -471,6 +472,7 @@ Class DTWAINAPI
     Public Const DTWAIN_TN_QUERYUPDATEDIBORIG As Integer = 1308
     Public Const DTWAIN_TN_QUERYUPDATEDIBRESAMPLED As Integer = 1309
     Public Const DTWAIN_TN_PENDINGXFERSRETRIEVED As Integer = 1310
+    Public Const DTWAIN_TN_STRIPALIGNMENTFAILURE As Integer = 1311
     Public Const DTWAIN_PDFOCR_CLEANTEXT1 As Integer = 1
     Public Const DTWAIN_PDFOCR_CLEANTEXT2 As Integer = 2
     Public Const DTWAIN_MODAL As Integer = 0
@@ -833,6 +835,10 @@ Class DTWAINAPI
     Public Const DTWAIN_ERR_ACTIVE_TWAINSESSION As Integer = (-1091)
     Public Const DTWAIN_ERR_DSMVERSION_NOTSUPPORTED As Integer = (-1092)
     Public Const DTWAIN_ERR_TWENUMERATOR_NOTUSED As Integer = (-1093)
+    Public Const DTWAIN_ERR_JXL_NOTAVAILABLE As Integer = (-1094)
+    Public Const DTWAIN_ERR_JXL_ALREADYLOADED As Integer = (-1095)
+    Public Const DTWAIN_ERR_INVALID_PATH As Integer = (-1096)
+    Public Const DTWAIN_ERR_REGISTERWINDOWMESSAGE As Integer = (-1097)
     Public Const TWAIN_ERR_LOW_MEMORY As Integer = (-1100)
     Public Const TWAIN_ERR_FALSE_ALARM As Integer = (-1101)
     Public Const TWAIN_ERR_BUMMER As Integer = (-1102)
@@ -962,7 +968,9 @@ Class DTWAINAPI
     Public Const DTWAIN_ERR_OCR_INVALIDPIXELTYPE As Integer = (-2105)
     Public Const DTWAIN_ERR_OCR_INVALIDBITDEPTH As Integer = (-2106)
     Public Const DTWAIN_ERR_OCR_RECOGNITIONERROR As Integer = (-2107)
-    Public Const DTWAIN_ERR_OCR_LAST As Integer = (-2108)
+    Public Const DTWAIN_ERR_OCR_SHUTDOWNFAILURE As Integer = (-2108)
+    Public Const DTWAIN_ERR_OCR_INITFAILURE As Integer = (-2109)
+    Public Const DTWAIN_ERR_OCR_LAST As Integer = (-2110)
     Public Const DTWAIN_ERR_LAST As Integer = DTWAIN_ERR_OCR_LAST
     Public Const DTWAIN_ERR_SOURCE_COULD_NOT_OPEN As Integer = (-2500)
     Public Const DTWAIN_ERR_SOURCE_COULD_NOT_CLOSE As Integer = (-2501)
@@ -1773,6 +1781,9 @@ Class DTWAINAPI
     Public Const DTWAIN_CHECKDLLVERLESSEQ As Integer = 3
     Public Const DTWAIN_CHECKDLLVERGREATEREQ As Integer = 4
     Public Const DTWAIN_RESOURCE_COPYRIGHT As Integer = 9700
+    Public Const DTWAIN_COMPONENT_JPEGXL As Integer = 1
+    Public Const DTWAIN_COMPONENT_RESOURCES As Integer = 2
+    Public Const DTWAIN_COMPONENT_TRANSYMOCR As Integer = 3
 
     Public Delegate Function DTwainCallback(WParam As IntPtr, LParam As IntPtr, UserData As IntPtr) As IntPtr
     Public Delegate Function DTwainCallback64(WParam As IntPtr, LParam As IntPtr, UserData As IntPtr) As IntPtr
@@ -1922,6 +1933,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_ClearErrorBuffer Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_ClearPDFTextElements Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_ClearPage Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
+    Public Declare Function DTWAIN_CloseOCRInterface Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_CloseSource Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_CloseSourceUI Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_ConvertDIBToBitmap Lib "dtwain32d.dll" (hDib As System.IntPtr, hPalette As System.IntPtr) As System.IntPtr
@@ -1956,6 +1968,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_EnablePrinter Lib "dtwain32d.dll" (Source As System.IntPtr, bEnable As Integer) As Integer
     Public Declare Function DTWAIN_EnableThumbnail Lib "dtwain32d.dll" (Source As System.IntPtr, bEnable As Integer) As Integer
     Public Declare Function DTWAIN_EnableTripletsNotify Lib "dtwain32d.dll" (bSet As Integer) As Integer
+    Public Declare Function DTWAIN_EnableWindowMsgNotify Lib "dtwain32d.dll" (bSet As Integer) As Integer
     Public Declare Function DTWAIN_EndThread Lib "dtwain32d.dll" (DLLHandle As System.IntPtr) As Integer
     Public Declare Function DTWAIN_EndTwainSession Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_EnumAlarmVolumes Lib "dtwain32d.dll" (Source As System.IntPtr, ByRef pArray As System.IntPtr, expandIfRange As Integer) As Integer
@@ -2026,6 +2039,8 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_EnumMaxBuffersEx Lib "dtwain32d.dll" (Source As System.IntPtr, bExpandRange As Integer) As System.IntPtr
     Public Declare Function DTWAIN_EnumNoiseFilters Lib "dtwain32d.dll" (Source As System.IntPtr, ByRef pArray As System.IntPtr) As Integer
     Public Declare Function DTWAIN_EnumNoiseFiltersEx Lib "dtwain32d.dll" (Source As System.IntPtr) As System.IntPtr
+    Public Declare Function DTWAIN_EnumOCREngines Lib "dtwain32d.dll" (ByRef OCRInterfaces As System.IntPtr) As Integer
+    Public Declare Function DTWAIN_EnumOCREnginesEx Lib "dtwain32d.dll" () As System.IntPtr
     Public Declare Function DTWAIN_EnumOCRInterfaces Lib "dtwain32d.dll" (ByRef OCRInterfaces As System.IntPtr) As Integer
     Public Declare Function DTWAIN_EnumOCRInterfacesEx Lib "dtwain32d.dll" () As System.IntPtr
     Public Declare Function DTWAIN_EnumOCRSupportedCaps Lib "dtwain32d.dll" (Engine As System.IntPtr, ByRef SupportedCaps As System.IntPtr) As Integer
@@ -2147,6 +2162,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_GetCapValuesEx Lib "dtwain32d.dll" (Source As System.IntPtr, lCap As Integer, lGetType As Integer, lContainerType As Integer, ByRef pArray As System.IntPtr) As Integer
     Public Declare Function DTWAIN_GetCapValuesEx2 Lib "dtwain32d.dll" (Source As System.IntPtr, lCap As Integer, lGetType As Integer, lContainerType As Integer, nDataType As Integer, ByRef pArray As System.IntPtr) As Integer
     Public Declare Ansi Function DTWAIN_GetCaption Lib "dtwain32d.dll" (Source As System.IntPtr, <MarshalAs(UnmanagedType.LPStr)> Caption As StringBuilder) As Integer
+    Public Declare Ansi Function DTWAIN_GetComponentPath Lib "dtwain32d.dll" (nComponent As Integer, <MarshalAs(UnmanagedType.LPStr)> lpszOut As StringBuilder, nSize As Integer) As Integer
     Public Declare Function DTWAIN_GetCompressionSize Lib "dtwain32d.dll" (Source As System.IntPtr, ByRef lBytes As UInteger) As Integer
     Public Declare Function DTWAIN_GetCompressionType Lib "dtwain32d.dll" (Source As System.IntPtr, ByRef lpCompression As Integer, bCurrent As Integer) As Integer
     Public Declare Function DTWAIN_GetCompressionTypeEx Lib "dtwain32d.dll" (Source As System.IntPtr, bCurrent As Integer) As Integer
@@ -2162,6 +2178,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_GetCurrentPageNum Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_GetCurrentRetryCount Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_GetCurrentTwainTriplet Lib "dtwain32d.dll" (ByRef pAppID As TW_IDENTITY, ByRef pSourceID As TW_IDENTITY, ByRef lpDG As Integer, ByRef lpDAT As Integer, ByRef lpMsg As Integer, ByRef lpMemRef As System.Int64) As Integer
+    Public Declare Function DTWAIN_GetCurrentTwainTripletEx Lib "dtwain32d.dll" (pAppID As System.IntPtr, pSourceID As System.IntPtr, ByRef lpDG As Integer, ByRef lpDAT As Integer, ByRef lpMsg As Integer, ByRef lpMemRef As System.Int64) As Integer
     Public Declare Function DTWAIN_GetCustomDSData Lib "dtwain32d.dll" (Source As System.IntPtr, Data As Byte(), dSize As UInteger, ByRef pActualSize As UInteger, nFlags As Integer) As System.IntPtr
     Public Declare Ansi Function DTWAIN_GetDSMFullName Lib "dtwain32d.dll" (DSMType As Integer, <MarshalAs(UnmanagedType.LPStr)> szDLLName As StringBuilder, nMaxLen As Integer, ByRef pWhichSearch As Integer) As Integer
     Public Declare Function DTWAIN_GetDSMSearchOrder Lib "dtwain32d.dll" () As Integer
@@ -2204,6 +2221,8 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_GetJobControl Lib "dtwain32d.dll" (Source As System.IntPtr, ByRef pJobControl As Integer, bCurrent As Integer) As Integer
     Public Declare Function DTWAIN_GetJobControlEx Lib "dtwain32d.dll" (Source As System.IntPtr, bGetCurrent As Integer) As Integer
     Public Declare Function DTWAIN_GetJpegValues Lib "dtwain32d.dll" (Source As System.IntPtr, ByRef pQuality As Integer, ByRef Progressive As Integer) As Integer
+    Public Declare Function DTWAIN_GetJpegXLQuality Lib "dtwain32d.dll" (Source As System.IntPtr, ByRef pQuality As Integer) As Integer
+    Public Declare Function DTWAIN_GetJpegXLThreadCount Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_GetJpegXRValues Lib "dtwain32d.dll" (Source As System.IntPtr, ByRef pQuality As Integer, ByRef Progressive As Integer) As Integer
     Public Declare Function DTWAIN_GetLanguage Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_GetLastCapEnumIndices Lib "dtwain32d.dll" (Source As System.IntPtr, ByRef pCurrentIndex As Integer, ByRef pDefaultIndex As Integer) As Integer
@@ -2354,6 +2373,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_IsFeederSensitive Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsFeederSupported Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsFileSystemSupported Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
+    Public Declare Function DTWAIN_IsFileTypeSupported Lib "dtwain32d.dll" (fileType As Integer) As Integer
     Public Declare Function DTWAIN_IsFileXferSupported Lib "dtwain32d.dll" (Source As System.IntPtr, lFileType As Integer) As Integer
     Public Declare Function DTWAIN_IsGetMessageLoopDetectionOn Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_IsGetMessageLoopEnabled Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
@@ -2391,6 +2411,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_IsMsgNotifyEnabled Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_IsNotifyTripletsEnabled Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_IsOCREngineActivated Lib "dtwain32d.dll" (OCREngine As System.IntPtr) As Integer
+    Public Declare Function DTWAIN_IsOCRInterfaceInitialized Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_IsOpenSourcesOnSelect Lib "dtwain32d.dll" () As Integer
     Public Declare Function DTWAIN_IsOrientationSupported Lib "dtwain32d.dll" (Source As System.IntPtr, Orientation As Integer) As Integer
     Public Declare Function DTWAIN_IsOverscanSupported Lib "dtwain32d.dll" (Source As System.IntPtr, SupportValue As Integer) As Integer
@@ -2420,6 +2441,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_IsUIControllable Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsUIEnabled Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsUIOnlySupported Lib "dtwain32d.dll" (Source As System.IntPtr) As Integer
+    Public Declare Function DTWAIN_IsWindowMsgNotifyEnabled Lib "dtwain32d.dll" () As Integer
     Public Declare Ansi Function DTWAIN_LoadCustomStringResources Lib "dtwain32d.dll" (sLangDLL As String) As Integer
     Public Declare Ansi Function DTWAIN_LoadCustomStringResourcesEx Lib "dtwain32d.dll" (sLangDLL As String, bClear As Integer) As Integer
     Public Declare Function DTWAIN_LoadLanguageResource Lib "dtwain32d.dll" (nLanguage As Integer) As Integer
@@ -2517,6 +2539,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_SetCapValuesEx Lib "dtwain32d.dll" (Source As System.IntPtr, lCap As Integer, lSetType As Integer, lContainerType As Integer, pArray As System.IntPtr) As Integer
     Public Declare Function DTWAIN_SetCapValuesEx2 Lib "dtwain32d.dll" (Source As System.IntPtr, lCap As Integer, lSetType As Integer, lContainerType As Integer, nDataType As Integer, pArray As System.IntPtr) As Integer
     Public Declare Ansi Function DTWAIN_SetCaption Lib "dtwain32d.dll" (Source As System.IntPtr, Caption As String) As Integer
+    Public Declare Ansi Function DTWAIN_SetComponentPath Lib "dtwain32d.dll" (nComponent As Integer, sFilePath As String) As Integer
     Public Declare Function DTWAIN_SetCompressionType Lib "dtwain32d.dll" (Source As System.IntPtr, lCompression As Integer, bSetCurrent As Integer) As Integer
     Public Declare Function DTWAIN_SetContrast Lib "dtwain32d.dll" (Source As System.IntPtr, Contrast As System.Double) As Integer
     Public Declare Ansi Function DTWAIN_SetContrastString Lib "dtwain32d.dll" (Source As System.IntPtr, Contrast As String) As Integer
@@ -2548,6 +2571,8 @@ Class DTWAINAPI
     Public Declare Ansi Function DTWAIN_SetHighlightString Lib "dtwain32d.dll" (Source As System.IntPtr, Highlight As String) As Integer
     Public Declare Function DTWAIN_SetJobControl Lib "dtwain32d.dll" (Source As System.IntPtr, JobControl As Integer, bSetCurrent As Integer) As Integer
     Public Declare Function DTWAIN_SetJpegValues Lib "dtwain32d.dll" (Source As System.IntPtr, Quality As Integer, Progressive As Integer) As Integer
+    Public Declare Function DTWAIN_SetJpegXLQuality Lib "dtwain32d.dll" (Source As System.IntPtr, Quality As Integer) As Integer
+    Public Declare Function DTWAIN_SetJpegXLThreadCount Lib "dtwain32d.dll" (ThreadCount As Integer) As Integer
     Public Declare Function DTWAIN_SetJpegXRValues Lib "dtwain32d.dll" (Source As System.IntPtr, Quality As Integer, Progressive As Integer) As Integer
     Public Declare Function DTWAIN_SetLanguage Lib "dtwain32d.dll" (nLanguage As Integer) As Integer
     Public Declare Function DTWAIN_SetLastError Lib "dtwain32d.dll" (nError As Integer) As Integer

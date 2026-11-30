@@ -7,7 +7,6 @@ using DTWAIN_ARRAY = System.IntPtr;
 
 namespace TWAINDemo
 {
-
     public partial class SourcePropsDlg : Form
     {
         public SourcePropsDlg()
@@ -132,6 +131,12 @@ namespace TWAINDemo
         private void chkResetCapsOnExit_CheckedChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnListBadCaps_Click(object sender, EventArgs e)
+        {
+            BadCapabilitiesDlg dlg = new BadCapabilitiesDlg(m_Source);
+            dlg.ShowDialog(this);
         }
     }
 }

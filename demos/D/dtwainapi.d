@@ -423,6 +423,7 @@ class DTWAIN_DynamicDLL
     public static const int DTWAIN_JPEGXR = 12000;
     public static const int DTWAIN_SVG = 13000;
     public static const int DTWAIN_SVGZ = 13001;
+    public static const int DTWAIN_JPEGXL = 14000;
     public static const int DTWAIN_INCHES = 0;
     public static const int DTWAIN_CENTIMETERS = 1;
     public static const int DTWAIN_PICAS = 2;
@@ -644,6 +645,7 @@ class DTWAIN_DynamicDLL
     public static const int DTWAIN_TN_QUERYUPDATEDIBORIG = 1308;
     public static const int DTWAIN_TN_QUERYUPDATEDIBRESAMPLED = 1309;
     public static const int DTWAIN_TN_PENDINGXFERSRETRIEVED = 1310;
+    public static const int DTWAIN_TN_STRIPALIGNMENTFAILURE = 1311;
     public static const int DTWAIN_PDFOCR_CLEANTEXT1 = 1;
     public static const int DTWAIN_PDFOCR_CLEANTEXT2 = 2;
     public static const int DTWAIN_MODAL = 0;
@@ -1006,6 +1008,10 @@ class DTWAIN_DynamicDLL
     public static const int DTWAIN_ERR_ACTIVE_TWAINSESSION = (-1091);
     public static const int DTWAIN_ERR_DSMVERSION_NOTSUPPORTED = (-1092);
     public static const int DTWAIN_ERR_TWENUMERATOR_NOTUSED = (-1093);
+    public static const int DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094);
+    public static const int DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
+    public static const int DTWAIN_ERR_INVALID_PATH = (-1096);
+    public static const int DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
     public static const int TWAIN_ERR_LOW_MEMORY = (-1100);
     public static const int TWAIN_ERR_FALSE_ALARM = (-1101);
     public static const int TWAIN_ERR_BUMMER = (-1102);
@@ -1135,7 +1141,9 @@ class DTWAIN_DynamicDLL
     public static const int DTWAIN_ERR_OCR_INVALIDPIXELTYPE = (-2105);
     public static const int DTWAIN_ERR_OCR_INVALIDBITDEPTH = (-2106);
     public static const int DTWAIN_ERR_OCR_RECOGNITIONERROR = (-2107);
-    public static const int DTWAIN_ERR_OCR_LAST = (-2108);
+    public static const int DTWAIN_ERR_OCR_SHUTDOWNFAILURE = (-2108);
+    public static const int DTWAIN_ERR_OCR_INITFAILURE = (-2109);
+    public static const int DTWAIN_ERR_OCR_LAST = (-2110);
     public static const int DTWAIN_ERR_LAST = DTWAIN_ERR_OCR_LAST;
     public static const int DTWAIN_ERR_SOURCE_COULD_NOT_OPEN = (-2500);
     public static const int DTWAIN_ERR_SOURCE_COULD_NOT_CLOSE = (-2501);
@@ -1946,6 +1954,9 @@ class DTWAIN_DynamicDLL
     public static const int DTWAIN_CHECKDLLVERLESSEQ = 3;
     public static const int DTWAIN_CHECKDLLVERGREATEREQ = 4;
     public static const int DTWAIN_RESOURCE_COPYRIGHT = 9700;
+    public static const int DTWAIN_COMPONENT_JPEGXL = 1;
+    public static const int DTWAIN_COMPONENT_RESOURCES = 2;
+    public static const int DTWAIN_COMPONENT_TRANSYMOCR = 3;
 
     /************ Core API ************/
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, DTWAIN_CCHARPTRTYPE, LONG, LONG, DTWAIN_BOOL, DTWAIN_BOOL, LPLONG) DTWAIN_AcquireAudioFile;
@@ -2127,6 +2138,7 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function() DTWAIN_ClearErrorBuffer;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_ClearPDFTextElements;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_ClearPage;
+    extern(Windows) DTWAIN_BOOL function() DTWAIN_CloseOCRInterface;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_CloseSource;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_CloseSourceUI;
     extern(Windows) HANDLE function(HANDLE, HANDLE) DTWAIN_ConvertDIBToBitmap;
@@ -2165,6 +2177,7 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, DTWAIN_BOOL) DTWAIN_EnablePrinter;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, DTWAIN_BOOL) DTWAIN_EnableThumbnail;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_BOOL) DTWAIN_EnableTripletsNotify;
+    extern(Windows) DTWAIN_BOOL function(DTWAIN_BOOL) DTWAIN_EnableWindowMsgNotify;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_HANDLE) DTWAIN_EndThread;
     extern(Windows) DTWAIN_BOOL function() DTWAIN_EndTwainSession;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPDTWAIN_ARRAY, DTWAIN_BOOL) DTWAIN_EnumAlarmVolumes;
@@ -2235,6 +2248,8 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_ARRAY function(DTWAIN_SOURCE, DTWAIN_BOOL) DTWAIN_EnumMaxBuffersEx;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPDTWAIN_ARRAY) DTWAIN_EnumNoiseFilters;
     extern(Windows) DTWAIN_ARRAY function(DTWAIN_SOURCE) DTWAIN_EnumNoiseFiltersEx;
+    extern(Windows) DTWAIN_BOOL function(LPDTWAIN_ARRAY) DTWAIN_EnumOCREngines;
+    extern(Windows) DTWAIN_ARRAY function() DTWAIN_EnumOCREnginesEx;
     extern(Windows) DTWAIN_BOOL function(LPDTWAIN_ARRAY) DTWAIN_EnumOCRInterfaces;
     extern(Windows) DTWAIN_ARRAY function() DTWAIN_EnumOCRInterfacesEx;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_OCRENGINE, LPDTWAIN_ARRAY) DTWAIN_EnumOCRSupportedCaps;
@@ -2392,6 +2407,9 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, DTWAIN_CHARPTRTYPE) DTWAIN_GetCaption;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPSTR) DTWAIN_GetCaptionA;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPWSTR) DTWAIN_GetCaptionW;
+    extern(Windows) LONG function(LONG, DTWAIN_CHARPTRTYPE, LONG) DTWAIN_GetComponentPath;
+    extern(Windows) LONG function(LONG, LPSTR, LONG) DTWAIN_GetComponentPathA;
+    extern(Windows) LONG function(LONG, LPWSTR, LONG) DTWAIN_GetComponentPathW;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPDWORD) DTWAIN_GetCompressionSize;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPLONG, DTWAIN_BOOL) DTWAIN_GetCompressionType;
     extern(Windows) LONG function(DTWAIN_SOURCE, DTWAIN_BOOL) DTWAIN_GetCompressionTypeEx;
@@ -2417,6 +2435,7 @@ class DTWAIN_DynamicDLL
     extern(Windows) LONG function(DTWAIN_SOURCE) DTWAIN_GetCurrentPageNum;
     extern(Windows) LONG function(DTWAIN_SOURCE) DTWAIN_GetCurrentRetryCount;
     extern(Windows) DTWAIN_BOOL function(TW_IDENTITY*, TW_IDENTITY*, LPLONG, LPLONG, LPLONG, LPLONG64) DTWAIN_GetCurrentTwainTriplet;
+    extern(Windows) DTWAIN_BOOL function(TWAIN_IDENTITY, TWAIN_IDENTITY, LPLONG, LPLONG, LPLONG, LPLONG64) DTWAIN_GetCurrentTwainTripletEx;
     extern(Windows) HANDLE function(DTWAIN_SOURCE, LPBYTE, DWORD, LPDWORD, LONG) DTWAIN_GetCustomDSData;
     extern(Windows) LONG function(LONG, DTWAIN_CHARPTRTYPE, LONG, LPLONG) DTWAIN_GetDSMFullName;
     extern(Windows) LONG function(LONG, LPSTR, LONG, LPLONG) DTWAIN_GetDSMFullNameA;
@@ -2479,6 +2498,8 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPLONG, DTWAIN_BOOL) DTWAIN_GetJobControl;
     extern(Windows) LONG function(DTWAIN_SOURCE, DTWAIN_BOOL) DTWAIN_GetJobControlEx;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPLONG, LPLONG) DTWAIN_GetJpegValues;
+    extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPLONG) DTWAIN_GetJpegXLQuality;
+    extern(Windows) LONG function() DTWAIN_GetJpegXLThreadCount;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPLONG, LPLONG) DTWAIN_GetJpegXRValues;
     extern(Windows) LONG function() DTWAIN_GetLanguage;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPLONG, LPLONG) DTWAIN_GetLastCapEnumIndices;
@@ -2704,6 +2725,7 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsFeederSensitive;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsFeederSupported;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsFileSystemSupported;
+    extern(Windows) DTWAIN_BOOL function(LONG) DTWAIN_IsFileTypeSupported;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LONG) DTWAIN_IsFileXferSupported;
     extern(Windows) DTWAIN_BOOL function() DTWAIN_IsGetMessageLoopDetectionOn;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsGetMessageLoopEnabled;
@@ -2741,6 +2763,7 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function() DTWAIN_IsMsgNotifyEnabled;
     extern(Windows) DTWAIN_BOOL function() DTWAIN_IsNotifyTripletsEnabled;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_OCRENGINE) DTWAIN_IsOCREngineActivated;
+    extern(Windows) DTWAIN_BOOL function() DTWAIN_IsOCRInterfaceInitialized;
     extern(Windows) DTWAIN_BOOL function() DTWAIN_IsOpenSourcesOnSelect;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LONG) DTWAIN_IsOrientationSupported;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LONG) DTWAIN_IsOverscanSupported;
@@ -2772,6 +2795,7 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsUIControllable;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsUIEnabled;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE) DTWAIN_IsUIOnlySupported;
+    extern(Windows) DTWAIN_BOOL function() DTWAIN_IsWindowMsgNotifyEnabled;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_CCHARPTRTYPE) DTWAIN_LoadCustomStringResources;
     extern(Windows) DTWAIN_BOOL function(LPCSTR) DTWAIN_LoadCustomStringResourcesA;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_CCHARPTRTYPE, DTWAIN_BOOL) DTWAIN_LoadCustomStringResourcesEx;
@@ -2921,6 +2945,9 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, DTWAIN_CCHARPTRTYPE) DTWAIN_SetCaption;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPCSTR) DTWAIN_SetCaptionA;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPCWSTR) DTWAIN_SetCaptionW;
+    extern(Windows) DTWAIN_BOOL function(LONG, DTWAIN_CCHARPTRTYPE) DTWAIN_SetComponentPath;
+    extern(Windows) DTWAIN_BOOL function(LONG, LPCSTR) DTWAIN_SetComponentPathA;
+    extern(Windows) DTWAIN_BOOL function(LONG, LPCWSTR) DTWAIN_SetComponentPathW;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LONG, DTWAIN_BOOL) DTWAIN_SetCompressionType;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, DTWAIN_FLOAT) DTWAIN_SetContrast;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, DTWAIN_CCHARPTRTYPE) DTWAIN_SetContrastString;
@@ -2964,6 +2991,8 @@ class DTWAIN_DynamicDLL
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LPCWSTR) DTWAIN_SetHighlightStringW;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LONG, DTWAIN_BOOL) DTWAIN_SetJobControl;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LONG, LONG) DTWAIN_SetJpegValues;
+    extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LONG) DTWAIN_SetJpegXLQuality;
+    extern(Windows) DTWAIN_BOOL function(LONG) DTWAIN_SetJpegXLThreadCount;
     extern(Windows) DTWAIN_BOOL function(DTWAIN_SOURCE, LONG, LONG) DTWAIN_SetJpegXRValues;
     extern(Windows) DTWAIN_BOOL function(LONG) DTWAIN_SetLanguage;
     extern(Windows) LONG function(LONG) DTWAIN_SetLastError;
@@ -3295,6 +3324,7 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_ClearErrorBuffer, "DTWAIN_ClearErrorBuffer");
         bindFunction(cast(void**)&DTWAIN_ClearPDFTextElements, "DTWAIN_ClearPDFTextElements");
         bindFunction(cast(void**)&DTWAIN_ClearPage, "DTWAIN_ClearPage");
+        bindFunction(cast(void**)&DTWAIN_CloseOCRInterface, "DTWAIN_CloseOCRInterface");
         bindFunction(cast(void**)&DTWAIN_CloseSource, "DTWAIN_CloseSource");
         bindFunction(cast(void**)&DTWAIN_CloseSourceUI, "DTWAIN_CloseSourceUI");
         bindFunction(cast(void**)&DTWAIN_ConvertDIBToBitmap, "DTWAIN_ConvertDIBToBitmap");
@@ -3333,6 +3363,7 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_EnablePrinter, "DTWAIN_EnablePrinter");
         bindFunction(cast(void**)&DTWAIN_EnableThumbnail, "DTWAIN_EnableThumbnail");
         bindFunction(cast(void**)&DTWAIN_EnableTripletsNotify, "DTWAIN_EnableTripletsNotify");
+        bindFunction(cast(void**)&DTWAIN_EnableWindowMsgNotify, "DTWAIN_EnableWindowMsgNotify");
         bindFunction(cast(void**)&DTWAIN_EndThread, "DTWAIN_EndThread");
         bindFunction(cast(void**)&DTWAIN_EndTwainSession, "DTWAIN_EndTwainSession");
         bindFunction(cast(void**)&DTWAIN_EnumAlarmVolumes, "DTWAIN_EnumAlarmVolumes");
@@ -3403,6 +3434,8 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_EnumMaxBuffersEx, "DTWAIN_EnumMaxBuffersEx");
         bindFunction(cast(void**)&DTWAIN_EnumNoiseFilters, "DTWAIN_EnumNoiseFilters");
         bindFunction(cast(void**)&DTWAIN_EnumNoiseFiltersEx, "DTWAIN_EnumNoiseFiltersEx");
+        bindFunction(cast(void**)&DTWAIN_EnumOCREngines, "DTWAIN_EnumOCREngines");
+        bindFunction(cast(void**)&DTWAIN_EnumOCREnginesEx, "DTWAIN_EnumOCREnginesEx");
         bindFunction(cast(void**)&DTWAIN_EnumOCRInterfaces, "DTWAIN_EnumOCRInterfaces");
         bindFunction(cast(void**)&DTWAIN_EnumOCRInterfacesEx, "DTWAIN_EnumOCRInterfacesEx");
         bindFunction(cast(void**)&DTWAIN_EnumOCRSupportedCaps, "DTWAIN_EnumOCRSupportedCaps");
@@ -3560,6 +3593,9 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_GetCaption, "DTWAIN_GetCaption");
         bindFunction(cast(void**)&DTWAIN_GetCaptionA, "DTWAIN_GetCaptionA");
         bindFunction(cast(void**)&DTWAIN_GetCaptionW, "DTWAIN_GetCaptionW");
+        bindFunction(cast(void**)&DTWAIN_GetComponentPath, "DTWAIN_GetComponentPath");
+        bindFunction(cast(void**)&DTWAIN_GetComponentPathA, "DTWAIN_GetComponentPathA");
+        bindFunction(cast(void**)&DTWAIN_GetComponentPathW, "DTWAIN_GetComponentPathW");
         bindFunction(cast(void**)&DTWAIN_GetCompressionSize, "DTWAIN_GetCompressionSize");
         bindFunction(cast(void**)&DTWAIN_GetCompressionType, "DTWAIN_GetCompressionType");
         bindFunction(cast(void**)&DTWAIN_GetCompressionTypeEx, "DTWAIN_GetCompressionTypeEx");
@@ -3585,6 +3621,7 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_GetCurrentPageNum, "DTWAIN_GetCurrentPageNum");
         bindFunction(cast(void**)&DTWAIN_GetCurrentRetryCount, "DTWAIN_GetCurrentRetryCount");
         bindFunction(cast(void**)&DTWAIN_GetCurrentTwainTriplet, "DTWAIN_GetCurrentTwainTriplet");
+        bindFunction(cast(void**)&DTWAIN_GetCurrentTwainTripletEx, "DTWAIN_GetCurrentTwainTripletEx");
         bindFunction(cast(void**)&DTWAIN_GetCustomDSData, "DTWAIN_GetCustomDSData");
         bindFunction(cast(void**)&DTWAIN_GetDSMFullName, "DTWAIN_GetDSMFullName");
         bindFunction(cast(void**)&DTWAIN_GetDSMFullNameA, "DTWAIN_GetDSMFullNameA");
@@ -3647,6 +3684,8 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_GetJobControl, "DTWAIN_GetJobControl");
         bindFunction(cast(void**)&DTWAIN_GetJobControlEx, "DTWAIN_GetJobControlEx");
         bindFunction(cast(void**)&DTWAIN_GetJpegValues, "DTWAIN_GetJpegValues");
+        bindFunction(cast(void**)&DTWAIN_GetJpegXLQuality, "DTWAIN_GetJpegXLQuality");
+        bindFunction(cast(void**)&DTWAIN_GetJpegXLThreadCount, "DTWAIN_GetJpegXLThreadCount");
         bindFunction(cast(void**)&DTWAIN_GetJpegXRValues, "DTWAIN_GetJpegXRValues");
         bindFunction(cast(void**)&DTWAIN_GetLanguage, "DTWAIN_GetLanguage");
         bindFunction(cast(void**)&DTWAIN_GetLastCapEnumIndices, "DTWAIN_GetLastCapEnumIndices");
@@ -3872,6 +3911,7 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_IsFeederSensitive, "DTWAIN_IsFeederSensitive");
         bindFunction(cast(void**)&DTWAIN_IsFeederSupported, "DTWAIN_IsFeederSupported");
         bindFunction(cast(void**)&DTWAIN_IsFileSystemSupported, "DTWAIN_IsFileSystemSupported");
+        bindFunction(cast(void**)&DTWAIN_IsFileTypeSupported, "DTWAIN_IsFileTypeSupported");
         bindFunction(cast(void**)&DTWAIN_IsFileXferSupported, "DTWAIN_IsFileXferSupported");
         bindFunction(cast(void**)&DTWAIN_IsGetMessageLoopDetectionOn, "DTWAIN_IsGetMessageLoopDetectionOn");
         bindFunction(cast(void**)&DTWAIN_IsGetMessageLoopEnabled, "DTWAIN_IsGetMessageLoopEnabled");
@@ -3909,6 +3949,7 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_IsMsgNotifyEnabled, "DTWAIN_IsMsgNotifyEnabled");
         bindFunction(cast(void**)&DTWAIN_IsNotifyTripletsEnabled, "DTWAIN_IsNotifyTripletsEnabled");
         bindFunction(cast(void**)&DTWAIN_IsOCREngineActivated, "DTWAIN_IsOCREngineActivated");
+        bindFunction(cast(void**)&DTWAIN_IsOCRInterfaceInitialized, "DTWAIN_IsOCRInterfaceInitialized");
         bindFunction(cast(void**)&DTWAIN_IsOpenSourcesOnSelect, "DTWAIN_IsOpenSourcesOnSelect");
         bindFunction(cast(void**)&DTWAIN_IsOrientationSupported, "DTWAIN_IsOrientationSupported");
         bindFunction(cast(void**)&DTWAIN_IsOverscanSupported, "DTWAIN_IsOverscanSupported");
@@ -3940,6 +3981,7 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_IsUIControllable, "DTWAIN_IsUIControllable");
         bindFunction(cast(void**)&DTWAIN_IsUIEnabled, "DTWAIN_IsUIEnabled");
         bindFunction(cast(void**)&DTWAIN_IsUIOnlySupported, "DTWAIN_IsUIOnlySupported");
+        bindFunction(cast(void**)&DTWAIN_IsWindowMsgNotifyEnabled, "DTWAIN_IsWindowMsgNotifyEnabled");
         bindFunction(cast(void**)&DTWAIN_LoadCustomStringResources, "DTWAIN_LoadCustomStringResources");
         bindFunction(cast(void**)&DTWAIN_LoadCustomStringResourcesA, "DTWAIN_LoadCustomStringResourcesA");
         bindFunction(cast(void**)&DTWAIN_LoadCustomStringResourcesEx, "DTWAIN_LoadCustomStringResourcesEx");
@@ -4089,6 +4131,9 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_SetCaption, "DTWAIN_SetCaption");
         bindFunction(cast(void**)&DTWAIN_SetCaptionA, "DTWAIN_SetCaptionA");
         bindFunction(cast(void**)&DTWAIN_SetCaptionW, "DTWAIN_SetCaptionW");
+        bindFunction(cast(void**)&DTWAIN_SetComponentPath, "DTWAIN_SetComponentPath");
+        bindFunction(cast(void**)&DTWAIN_SetComponentPathA, "DTWAIN_SetComponentPathA");
+        bindFunction(cast(void**)&DTWAIN_SetComponentPathW, "DTWAIN_SetComponentPathW");
         bindFunction(cast(void**)&DTWAIN_SetCompressionType, "DTWAIN_SetCompressionType");
         bindFunction(cast(void**)&DTWAIN_SetContrast, "DTWAIN_SetContrast");
         bindFunction(cast(void**)&DTWAIN_SetContrastString, "DTWAIN_SetContrastString");
@@ -4132,6 +4177,8 @@ class DTWAIN_DynamicDLL
         bindFunction(cast(void**)&DTWAIN_SetHighlightStringW, "DTWAIN_SetHighlightStringW");
         bindFunction(cast(void**)&DTWAIN_SetJobControl, "DTWAIN_SetJobControl");
         bindFunction(cast(void**)&DTWAIN_SetJpegValues, "DTWAIN_SetJpegValues");
+        bindFunction(cast(void**)&DTWAIN_SetJpegXLQuality, "DTWAIN_SetJpegXLQuality");
+        bindFunction(cast(void**)&DTWAIN_SetJpegXLThreadCount, "DTWAIN_SetJpegXLThreadCount");
         bindFunction(cast(void**)&DTWAIN_SetJpegXRValues, "DTWAIN_SetJpegXRValues");
         bindFunction(cast(void**)&DTWAIN_SetLanguage, "DTWAIN_SetLanguage");
         bindFunction(cast(void**)&DTWAIN_SetLastError, "DTWAIN_SetLastError");

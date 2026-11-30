@@ -354,6 +354,7 @@ const
   DTWAIN_JPEGXR = 12000;
   DTWAIN_SVG = 13000;
   DTWAIN_SVGZ = 13001;
+  DTWAIN_JPEGXL = 14000;
   DTWAIN_INCHES = 0;
   DTWAIN_CENTIMETERS = 1;
   DTWAIN_PICAS = 2;
@@ -575,6 +576,7 @@ const
   DTWAIN_TN_QUERYUPDATEDIBORIG = 1308;
   DTWAIN_TN_QUERYUPDATEDIBRESAMPLED = 1309;
   DTWAIN_TN_PENDINGXFERSRETRIEVED = 1310;
+  DTWAIN_TN_STRIPALIGNMENTFAILURE = 1311;
   DTWAIN_PDFOCR_CLEANTEXT1 = 1;
   DTWAIN_PDFOCR_CLEANTEXT2 = 2;
   DTWAIN_MODAL = 0;
@@ -937,6 +939,10 @@ const
   DTWAIN_ERR_ACTIVE_TWAINSESSION = (-1091);
   DTWAIN_ERR_DSMVERSION_NOTSUPPORTED = (-1092);
   DTWAIN_ERR_TWENUMERATOR_NOTUSED = (-1093);
+  DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094);
+  DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
+  DTWAIN_ERR_INVALID_PATH = (-1096);
+  DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
   TWAIN_ERR_LOW_MEMORY = (-1100);
   TWAIN_ERR_FALSE_ALARM = (-1101);
   TWAIN_ERR_BUMMER = (-1102);
@@ -1066,7 +1072,9 @@ const
   DTWAIN_ERR_OCR_INVALIDPIXELTYPE = (-2105);
   DTWAIN_ERR_OCR_INVALIDBITDEPTH = (-2106);
   DTWAIN_ERR_OCR_RECOGNITIONERROR = (-2107);
-  DTWAIN_ERR_OCR_LAST = (-2108);
+  DTWAIN_ERR_OCR_SHUTDOWNFAILURE = (-2108);
+  DTWAIN_ERR_OCR_INITFAILURE = (-2109);
+  DTWAIN_ERR_OCR_LAST = (-2110);
   DTWAIN_ERR_LAST = DTWAIN_ERR_OCR_LAST;
   DTWAIN_ERR_SOURCE_COULD_NOT_OPEN = (-2500);
   DTWAIN_ERR_SOURCE_COULD_NOT_CLOSE = (-2501);
@@ -1877,6 +1885,9 @@ const
   DTWAIN_CHECKDLLVERLESSEQ = 3;
   DTWAIN_CHECKDLLVERGREATEREQ = 4;
   DTWAIN_RESOURCE_COPYRIGHT = 9700;
+  DTWAIN_COMPONENT_JPEGXL = 1;
+  DTWAIN_COMPONENT_RESOURCES = 2;
+  DTWAIN_COMPONENT_TRANSYMOCR = 3;
 
 { DTWAIN DLL functional interface }
 
@@ -2059,6 +2070,7 @@ function DTWAIN_ClearBuffers(Source:DTWAIN_SOURCE; ClearBuffer:LONG) : BOOL; std
 function DTWAIN_ClearErrorBuffer : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_ClearErrorBuffer';
 function DTWAIN_ClearPDFTextElements(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_ClearPDFTextElements';
 function DTWAIN_ClearPage(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_ClearPage';
+function DTWAIN_CloseOCRInterface : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_CloseOCRInterface';
 function DTWAIN_CloseSource(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_CloseSource';
 function DTWAIN_CloseSourceUI(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_CloseSourceUI';
 function DTWAIN_ConvertDIBToBitmap(hDib:NativeInt; hPalette:NativeInt) : NativeInt; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_ConvertDIBToBitmap';
@@ -2097,6 +2109,7 @@ function DTWAIN_EnablePeekMessageLoop(Source:DTWAIN_SOURCE; bSet:BOOL) : BOOL; s
 function DTWAIN_EnablePrinter(Source:DTWAIN_SOURCE; bEnable:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnablePrinter';
 function DTWAIN_EnableThumbnail(Source:DTWAIN_SOURCE; bEnable:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnableThumbnail';
 function DTWAIN_EnableTripletsNotify(bSet:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnableTripletsNotify';
+function DTWAIN_EnableWindowMsgNotify(bSet:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnableWindowMsgNotify';
 function DTWAIN_EndThread(DLLHandle:DTWAIN_HANDLE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EndThread';
 function DTWAIN_EndTwainSession : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EndTwainSession';
 function DTWAIN_EnumAlarmVolumes(Source:DTWAIN_SOURCE; pArray:LPDTWAIN_ARRAY; expandIfRange:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnumAlarmVolumes';
@@ -2167,6 +2180,8 @@ function DTWAIN_EnumMaxBuffers(Source:DTWAIN_SOURCE; pMaxBufs:LPDTWAIN_ARRAY; bE
 function DTWAIN_EnumMaxBuffersEx(Source:DTWAIN_SOURCE; bExpandRange:BOOL) : DTWAIN_ARRAY; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnumMaxBuffersEx';
 function DTWAIN_EnumNoiseFilters(Source:DTWAIN_SOURCE; pArray:LPDTWAIN_ARRAY) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnumNoiseFilters';
 function DTWAIN_EnumNoiseFiltersEx(Source:DTWAIN_SOURCE) : DTWAIN_ARRAY; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnumNoiseFiltersEx';
+function DTWAIN_EnumOCREngines(OCRInterfaces:LPDTWAIN_ARRAY) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnumOCREngines';
+function DTWAIN_EnumOCREnginesEx : DTWAIN_ARRAY; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnumOCREnginesEx';
 function DTWAIN_EnumOCRInterfaces(OCRInterfaces:LPDTWAIN_ARRAY) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnumOCRInterfaces';
 function DTWAIN_EnumOCRInterfacesEx : DTWAIN_ARRAY; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnumOCRInterfacesEx';
 function DTWAIN_EnumOCRSupportedCaps(Engine:DTWAIN_OCRENGINE; SupportedCaps:LPDTWAIN_ARRAY) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_EnumOCRSupportedCaps';
@@ -2326,6 +2341,9 @@ function DTWAIN_GetCapValuesEx2(Source:DTWAIN_SOURCE; lCap:LONG; lGetType:LONG; 
 function DTWAIN_GetCaption(Source:DTWAIN_SOURCE; Caption:LPTSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCaption';
 function DTWAIN_GetCaptionA(Source:DTWAIN_SOURCE; Caption:LPSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCaptionA';
 function DTWAIN_GetCaptionW(Source:DTWAIN_SOURCE; Caption:LPWSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCaptionW';
+function DTWAIN_GetComponentPath(nComponent:LONG; lpszOut:LPTSTR; nSize:LONG) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetComponentPath';
+function DTWAIN_GetComponentPathA(nComponent:LONG; lpszOut:LPSTR; nSize:LONG) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetComponentPathA';
+function DTWAIN_GetComponentPathW(nComponent:LONG; lpszOut:LPWSTR; nSize:LONG) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetComponentPathW';
 function DTWAIN_GetCompressionSize(Source:DTWAIN_SOURCE; lBytes:LPDWORD) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCompressionSize';
 function DTWAIN_GetCompressionType(Source:DTWAIN_SOURCE; lpCompression:LPLONG; bCurrent:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCompressionType';
 function DTWAIN_GetCompressionTypeEx(Source:DTWAIN_SOURCE; bCurrent:BOOL) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCompressionTypeEx';
@@ -2351,6 +2369,7 @@ function DTWAIN_GetCurrentFileNameW(Source:DTWAIN_SOURCE; szName:LPWSTR; MaxLen:
 function DTWAIN_GetCurrentPageNum(Source:DTWAIN_SOURCE) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCurrentPageNum';
 function DTWAIN_GetCurrentRetryCount(Source:DTWAIN_SOURCE) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCurrentRetryCount';
 function DTWAIN_GetCurrentTwainTriplet(pAppID:pTW_IDENTITY; pSourceID:pTW_IDENTITY; lpDG:LPLONG; lpDAT:LPLONG; lpMsg:LPLONG; lpMemRef:LPLONG64) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCurrentTwainTriplet';
+function DTWAIN_GetCurrentTwainTripletEx(pAppID:TWAIN_IDENTITY; pSourceID:TWAIN_IDENTITY; lpDG:LPLONG; lpDAT:LPLONG; lpMsg:LPLONG; lpMemRef:LPLONG64) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCurrentTwainTripletEx';
 function DTWAIN_GetCustomDSData(Source:DTWAIN_SOURCE; Data:LPBYTE; dSize:DWORD; pActualSize:LPDWORD; nFlags:LONG) : NativeInt; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetCustomDSData';
 function DTWAIN_GetDSMFullName(DSMType:LONG; szDLLName:LPTSTR; nMaxLen:LONG; pWhichSearch:LPLONG) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetDSMFullName';
 function DTWAIN_GetDSMFullNameA(DSMType:LONG; szDLLName:LPSTR; nMaxLen:LONG; pWhichSearch:LPLONG) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetDSMFullNameA';
@@ -2415,6 +2434,8 @@ function DTWAIN_GetImageLayoutInfo(Source:DTWAIN_SOURCE; lGetType:LONG; Document
 function DTWAIN_GetJobControl(Source:DTWAIN_SOURCE; pJobControl:LPLONG; bCurrent:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetJobControl';
 function DTWAIN_GetJobControlEx(Source:DTWAIN_SOURCE; bGetCurrent:BOOL) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetJobControlEx';
 function DTWAIN_GetJpegValues(Source:DTWAIN_SOURCE; pQuality:LPLONG; Progressive:LPLONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetJpegValues';
+function DTWAIN_GetJpegXLQuality(Source:DTWAIN_SOURCE; pQuality:LPLONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetJpegXLQuality';
+function DTWAIN_GetJpegXLThreadCount : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetJpegXLThreadCount';
 function DTWAIN_GetJpegXRValues(Source:DTWAIN_SOURCE; pQuality:LPLONG; Progressive:LPLONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetJpegXRValues';
 function DTWAIN_GetLanguage : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetLanguage';
 function DTWAIN_GetLastCapEnumIndices(Source:DTWAIN_SOURCE; pCurrentIndex:LPLONG; pDefaultIndex:LPLONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_GetLastCapEnumIndices';
@@ -2643,6 +2664,7 @@ function DTWAIN_IsFeederLoaded(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 
 function DTWAIN_IsFeederSensitive(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsFeederSensitive';
 function DTWAIN_IsFeederSupported(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsFeederSupported';
 function DTWAIN_IsFileSystemSupported(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsFileSystemSupported';
+function DTWAIN_IsFileTypeSupported(fileType:LONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsFileTypeSupported';
 function DTWAIN_IsFileXferSupported(Source:DTWAIN_SOURCE; lFileType:LONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsFileXferSupported';
 function DTWAIN_IsGetMessageLoopDetectionOn : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsGetMessageLoopDetectionOn';
 function DTWAIN_IsGetMessageLoopEnabled(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsGetMessageLoopEnabled';
@@ -2680,6 +2702,7 @@ function DTWAIN_IsMemFileXferSupported(Source:DTWAIN_SOURCE) : BOOL; stdcall;  e
 function DTWAIN_IsMsgNotifyEnabled : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsMsgNotifyEnabled';
 function DTWAIN_IsNotifyTripletsEnabled : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsNotifyTripletsEnabled';
 function DTWAIN_IsOCREngineActivated(OCREngine:DTWAIN_OCRENGINE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsOCREngineActivated';
+function DTWAIN_IsOCRInterfaceInitialized : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsOCRInterfaceInitialized';
 function DTWAIN_IsOpenSourcesOnSelect : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsOpenSourcesOnSelect';
 function DTWAIN_IsOrientationSupported(Source:DTWAIN_SOURCE; Orientation:LONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsOrientationSupported';
 function DTWAIN_IsOverscanSupported(Source:DTWAIN_SOURCE; SupportValue:LONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsOverscanSupported';
@@ -2711,6 +2734,7 @@ function DTWAIN_IsTwainMsg : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTW
 function DTWAIN_IsUIControllable(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsUIControllable';
 function DTWAIN_IsUIEnabled(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsUIEnabled';
 function DTWAIN_IsUIOnlySupported(Source:DTWAIN_SOURCE) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsUIOnlySupported';
+function DTWAIN_IsWindowMsgNotifyEnabled : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_IsWindowMsgNotifyEnabled';
 function DTWAIN_LoadCustomStringResources(sLangDLL:LPCTSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_LoadCustomStringResources';
 function DTWAIN_LoadCustomStringResourcesA(sLangDLL:LPCSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_LoadCustomStringResourcesA';
 function DTWAIN_LoadCustomStringResourcesEx(sLangDLL:LPCTSTR; bClear:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_LoadCustomStringResourcesEx';
@@ -2862,6 +2886,9 @@ function DTWAIN_SetCapValuesEx2(Source:DTWAIN_SOURCE; lCap:LONG; lSetType:LONG; 
 function DTWAIN_SetCaption(Source:DTWAIN_SOURCE; Caption:LPCTSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetCaption';
 function DTWAIN_SetCaptionA(Source:DTWAIN_SOURCE; Caption:LPCSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetCaptionA';
 function DTWAIN_SetCaptionW(Source:DTWAIN_SOURCE; Caption:LPCWSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetCaptionW';
+function DTWAIN_SetComponentPath(nComponent:LONG; sFilePath:LPCTSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetComponentPath';
+function DTWAIN_SetComponentPathA(nComponent:LONG; szFilePath:LPCSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetComponentPathA';
+function DTWAIN_SetComponentPathW(nComponent:LONG; sFilePath:LPCWSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetComponentPathW';
 function DTWAIN_SetCompressionType(Source:DTWAIN_SOURCE; lCompression:LONG; bSetCurrent:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetCompressionType';
 function DTWAIN_SetContrast(Source:DTWAIN_SOURCE; Contrast:DTWAIN_FLOAT) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetContrast';
 function DTWAIN_SetContrastString(Source:DTWAIN_SOURCE; Contrast:LPCTSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetContrastString';
@@ -2907,6 +2934,8 @@ function DTWAIN_SetHighlightStringA(Source:DTWAIN_SOURCE; Highlight:LPCSTR) : BO
 function DTWAIN_SetHighlightStringW(Source:DTWAIN_SOURCE; Highlight:LPCWSTR) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetHighlightStringW';
 function DTWAIN_SetJobControl(Source:DTWAIN_SOURCE; JobControl:LONG; bSetCurrent:BOOL) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetJobControl';
 function DTWAIN_SetJpegValues(Source:DTWAIN_SOURCE; Quality:LONG; Progressive:LONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetJpegValues';
+function DTWAIN_SetJpegXLQuality(Source:DTWAIN_SOURCE; Quality:LONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetJpegXLQuality';
+function DTWAIN_SetJpegXLThreadCount(ThreadCount:LONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetJpegXLThreadCount';
 function DTWAIN_SetJpegXRValues(Source:DTWAIN_SOURCE; Quality:LONG; Progressive:LONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetJpegXRValues';
 function DTWAIN_SetLanguage(nLanguage:LONG) : BOOL; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetLanguage';
 function DTWAIN_SetLastError(nError:LONG) : LONG; stdcall;  external 'dtwain32u.dll'  name 'DTWAIN_SetLastError';

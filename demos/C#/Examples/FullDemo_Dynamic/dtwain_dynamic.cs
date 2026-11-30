@@ -321,6 +321,7 @@
         public const int DTWAIN_JPEGXR = 12000;
         public const int DTWAIN_SVG = 13000;
         public const int DTWAIN_SVGZ = 13001;
+        public const int DTWAIN_JPEGXL = 14000;
         public const int DTWAIN_INCHES = 0;
         public const int DTWAIN_CENTIMETERS = 1;
         public const int DTWAIN_PICAS = 2;
@@ -542,6 +543,7 @@
         public const int DTWAIN_TN_QUERYUPDATEDIBORIG = 1308;
         public const int DTWAIN_TN_QUERYUPDATEDIBRESAMPLED = 1309;
         public const int DTWAIN_TN_PENDINGXFERSRETRIEVED = 1310;
+        public const int DTWAIN_TN_STRIPALIGNMENTFAILURE = 1311;
         public const int DTWAIN_PDFOCR_CLEANTEXT1 = 1;
         public const int DTWAIN_PDFOCR_CLEANTEXT2 = 2;
         public const int DTWAIN_MODAL = 0;
@@ -904,6 +906,10 @@
         public const int DTWAIN_ERR_ACTIVE_TWAINSESSION = (-1091);
         public const int DTWAIN_ERR_DSMVERSION_NOTSUPPORTED = (-1092);
         public const int DTWAIN_ERR_TWENUMERATOR_NOTUSED = (-1093);
+        public const int DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094);
+        public const int DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
+        public const int DTWAIN_ERR_INVALID_PATH = (-1096);
+        public const int DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
         public const int TWAIN_ERR_LOW_MEMORY = (-1100);
         public const int TWAIN_ERR_FALSE_ALARM = (-1101);
         public const int TWAIN_ERR_BUMMER = (-1102);
@@ -1033,7 +1039,9 @@
         public const int DTWAIN_ERR_OCR_INVALIDPIXELTYPE = (-2105);
         public const int DTWAIN_ERR_OCR_INVALIDBITDEPTH = (-2106);
         public const int DTWAIN_ERR_OCR_RECOGNITIONERROR = (-2107);
-        public const int DTWAIN_ERR_OCR_LAST = (-2108);
+        public const int DTWAIN_ERR_OCR_SHUTDOWNFAILURE = (-2108);
+        public const int DTWAIN_ERR_OCR_INITFAILURE = (-2109);
+        public const int DTWAIN_ERR_OCR_LAST = (-2110);
         public const int DTWAIN_ERR_LAST = DTWAIN_ERR_OCR_LAST;
         public const int DTWAIN_ERR_SOURCE_COULD_NOT_OPEN = (-2500);
         public const int DTWAIN_ERR_SOURCE_COULD_NOT_CLOSE = (-2501);
@@ -1844,6 +1852,9 @@
         public const int DTWAIN_CHECKDLLVERLESSEQ = 3;
         public const int DTWAIN_CHECKDLLVERGREATEREQ = 4;
         public const int DTWAIN_RESOURCE_COPYRIGHT = 9700;
+        public const int DTWAIN_COMPONENT_JPEGXL = 1;
+        public const int DTWAIN_COMPONENT_RESOURCES = 2;
+        public const int DTWAIN_COMPONENT_TRANSYMOCR = 3;
         // string type constants
         // these include room for the strings and a null char
         public enum TWSTR : int
@@ -2083,6 +2094,7 @@
         public delegate int DTWAIN_ClearErrorBufferDelegate();
         public delegate int DTWAIN_ClearPDFTextElementsDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_ClearPageDelegate(DTWAIN_SOURCE Source);
+        public delegate int DTWAIN_CloseOCRInterfaceDelegate();
         public delegate int DTWAIN_CloseSourceDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_CloseSourceUIDelegate(DTWAIN_SOURCE Source);
         public delegate HANDLE DTWAIN_ConvertDIBToBitmapDelegate(HANDLE hDib, HANDLE hPalette);
@@ -2118,6 +2130,7 @@
         public delegate int DTWAIN_EnablePrinterDelegate(DTWAIN_SOURCE Source, int bEnable);
         public delegate int DTWAIN_EnableThumbnailDelegate(DTWAIN_SOURCE Source, int bEnable);
         public delegate int DTWAIN_EnableTripletsNotifyDelegate(int bSet);
+        public delegate int DTWAIN_EnableWindowMsgNotifyDelegate(int bSet);
         public delegate int DTWAIN_EndThreadDelegate(DTWAIN_HANDLE DLLHandle);
         public delegate int DTWAIN_EndTwainSessionDelegate();
         public delegate int DTWAIN_EnumAlarmVolumesDelegate(DTWAIN_SOURCE Source, ref DTWAIN_ARRAY pArray, int expandIfRange);
@@ -2188,6 +2201,8 @@
         public delegate DTWAIN_ARRAY DTWAIN_EnumMaxBuffersExDelegate(DTWAIN_SOURCE Source, int bExpandRange);
         public delegate int DTWAIN_EnumNoiseFiltersDelegate(DTWAIN_SOURCE Source, ref DTWAIN_ARRAY pArray);
         public delegate DTWAIN_ARRAY DTWAIN_EnumNoiseFiltersExDelegate(DTWAIN_SOURCE Source);
+        public delegate int DTWAIN_EnumOCREnginesDelegate(ref DTWAIN_ARRAY OCRInterfaces);
+        public delegate DTWAIN_ARRAY DTWAIN_EnumOCREnginesExDelegate();
         public delegate int DTWAIN_EnumOCRInterfacesDelegate(ref DTWAIN_ARRAY OCRInterfaces);
         public delegate DTWAIN_ARRAY DTWAIN_EnumOCRInterfacesExDelegate();
         public delegate int DTWAIN_EnumOCRSupportedCapsDelegate(DTWAIN_OCRENGINE Engine, ref DTWAIN_ARRAY SupportedCaps);
@@ -2322,6 +2337,8 @@
         public delegate int DTWAIN_GetCapValuesEx2Delegate(DTWAIN_SOURCE Source, int lCap, int lGetType, int lContainerType, int nDataType, ref DTWAIN_ARRAY pArray);
         public delegate int DTWAIN_GetCaptionDelegate(DTWAIN_SOURCE Source, [MarshalAs(UnmanagedType.LPTStr)] System.Text.StringBuilder Caption);
         public delegate int DTWAIN_GetCaptionDelegate_overload(DTWAIN_SOURCE Source, System.IntPtr Caption);
+        public delegate int DTWAIN_GetComponentPathDelegate(int nComponent, [MarshalAs(UnmanagedType.LPTStr)] System.Text.StringBuilder lpszOut, int nSize);
+        public delegate int DTWAIN_GetComponentPathDelegate_overload(int nComponent, System.IntPtr lpszOut, int nSize);
         public delegate int DTWAIN_GetCompressionSizeDelegate(DTWAIN_SOURCE Source, ref DWORD lBytes);
         public delegate int DTWAIN_GetCompressionTypeDelegate(DTWAIN_SOURCE Source, ref int lpCompression, int bCurrent);
         public delegate int DTWAIN_GetCompressionTypeExDelegate(DTWAIN_SOURCE Source, int bCurrent);
@@ -2341,6 +2358,7 @@
         public delegate int DTWAIN_GetCurrentPageNumDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_GetCurrentRetryCountDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_GetCurrentTwainTripletDelegate([In, Out] TW_IDENTITY pAppID, [In, Out] TW_IDENTITY pSourceID, ref int lpDG, ref int lpDAT, ref int lpMsg, ref long lpMemRef);
+        public delegate int DTWAIN_GetCurrentTwainTripletExDelegate(TW_IDENTITY pAppID, TW_IDENTITY pSourceID, ref int lpDG, ref int lpDAT, ref int lpMsg, ref long lpMemRef);
         public delegate HANDLE DTWAIN_GetCustomDSDataDelegate(DTWAIN_SOURCE Source, byte[] Data, uint dSize, ref DWORD pActualSize, int nFlags);
         public delegate int DTWAIN_GetDSMFullNameDelegate(int DSMType, [MarshalAs(UnmanagedType.LPTStr)] System.Text.StringBuilder szDLLName, int nMaxLen, ref int pWhichSearch);
         public delegate int DTWAIN_GetDSMFullNameDelegate_overload(int DSMType, System.IntPtr szDLLName, int nMaxLen, ref int pWhichSearch);
@@ -2393,6 +2411,8 @@
         public delegate int DTWAIN_GetJobControlDelegate(DTWAIN_SOURCE Source, ref int pJobControl, int bCurrent);
         public delegate int DTWAIN_GetJobControlExDelegate(DTWAIN_SOURCE Source, int bGetCurrent);
         public delegate int DTWAIN_GetJpegValuesDelegate(DTWAIN_SOURCE Source, ref int pQuality, ref int Progressive);
+        public delegate int DTWAIN_GetJpegXLQualityDelegate(DTWAIN_SOURCE Source, ref int pQuality);
+        public delegate int DTWAIN_GetJpegXLThreadCountDelegate();
         public delegate int DTWAIN_GetJpegXRValuesDelegate(DTWAIN_SOURCE Source, ref int pQuality, ref int Progressive);
         public delegate int DTWAIN_GetLanguageDelegate();
         public delegate int DTWAIN_GetLastCapEnumIndicesDelegate(DTWAIN_SOURCE Source, ref int pCurrentIndex, ref int pDefaultIndex);
@@ -2581,6 +2601,7 @@
         public delegate int DTWAIN_IsFeederSensitiveDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_IsFeederSupportedDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_IsFileSystemSupportedDelegate(DTWAIN_SOURCE Source);
+        public delegate int DTWAIN_IsFileTypeSupportedDelegate(int fileType);
         public delegate int DTWAIN_IsFileXferSupportedDelegate(DTWAIN_SOURCE Source, int lFileType);
         public delegate int DTWAIN_IsGetMessageLoopDetectionOnDelegate();
         public delegate int DTWAIN_IsGetMessageLoopEnabledDelegate(DTWAIN_SOURCE Source);
@@ -2618,6 +2639,7 @@
         public delegate int DTWAIN_IsMsgNotifyEnabledDelegate();
         public delegate int DTWAIN_IsNotifyTripletsEnabledDelegate();
         public delegate int DTWAIN_IsOCREngineActivatedDelegate(DTWAIN_OCRENGINE OCREngine);
+        public delegate int DTWAIN_IsOCRInterfaceInitializedDelegate();
         public delegate int DTWAIN_IsOpenSourcesOnSelectDelegate();
         public delegate int DTWAIN_IsOrientationSupportedDelegate(DTWAIN_SOURCE Source, int Orientation);
         public delegate int DTWAIN_IsOverscanSupportedDelegate(DTWAIN_SOURCE Source, int SupportValue);
@@ -2648,6 +2670,7 @@
         public delegate int DTWAIN_IsUIControllableDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_IsUIEnabledDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_IsUIOnlySupportedDelegate(DTWAIN_SOURCE Source);
+        public delegate int DTWAIN_IsWindowMsgNotifyEnabledDelegate();
         public delegate int DTWAIN_LoadCustomStringResourcesDelegate([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL);
         public delegate int DTWAIN_LoadCustomStringResourcesExDelegate([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL, int bClear);
         public delegate int DTWAIN_LoadLanguageResourceDelegate(int nLanguage);
@@ -2749,6 +2772,7 @@
         public delegate int DTWAIN_SetCapValuesExDelegate(DTWAIN_SOURCE Source, int lCap, int lSetType, int lContainerType, DTWAIN_ARRAY pArray);
         public delegate int DTWAIN_SetCapValuesEx2Delegate(DTWAIN_SOURCE Source, int lCap, int lSetType, int lContainerType, int nDataType, DTWAIN_ARRAY pArray);
         public delegate int DTWAIN_SetCaptionDelegate(DTWAIN_SOURCE Source, [MarshalAs(UnmanagedType.LPTStr)] string Caption);
+        public delegate int DTWAIN_SetComponentPathDelegate(int nComponent, [MarshalAs(UnmanagedType.LPTStr)] string sFilePath);
         public delegate int DTWAIN_SetCompressionTypeDelegate(DTWAIN_SOURCE Source, int lCompression, int bSetCurrent);
         public delegate int DTWAIN_SetContrastDelegate(DTWAIN_SOURCE Source, DTWAIN_FLOAT Contrast);
         public delegate int DTWAIN_SetContrastStringDelegate(DTWAIN_SOURCE Source, [MarshalAs(UnmanagedType.LPTStr)] string Contrast);
@@ -2780,6 +2804,8 @@
         public delegate int DTWAIN_SetHighlightStringDelegate(DTWAIN_SOURCE Source, [MarshalAs(UnmanagedType.LPTStr)] string Highlight);
         public delegate int DTWAIN_SetJobControlDelegate(DTWAIN_SOURCE Source, int JobControl, int bSetCurrent);
         public delegate int DTWAIN_SetJpegValuesDelegate(DTWAIN_SOURCE Source, int Quality, int Progressive);
+        public delegate int DTWAIN_SetJpegXLQualityDelegate(DTWAIN_SOURCE Source, int Quality);
+        public delegate int DTWAIN_SetJpegXLThreadCountDelegate(int ThreadCount);
         public delegate int DTWAIN_SetJpegXRValuesDelegate(DTWAIN_SOURCE Source, int Quality, int Progressive);
         public delegate int DTWAIN_SetLanguageDelegate(int nLanguage);
         public delegate int DTWAIN_SetLastErrorDelegate(int nError);
@@ -3316,6 +3342,9 @@
         [DTWAINNativeFunction("DTWAIN_ClearPage")]
         private readonly DTWAIN_ClearPageDelegate  _DTWAIN_ClearPage;
 
+        [DTWAINNativeFunction("DTWAIN_CloseOCRInterface")]
+        private readonly DTWAIN_CloseOCRInterfaceDelegate  _DTWAIN_CloseOCRInterface;
+
         [DTWAINNativeFunction("DTWAIN_CloseSource")]
         private readonly DTWAIN_CloseSourceDelegate  _DTWAIN_CloseSource;
 
@@ -3420,6 +3449,9 @@
 
         [DTWAINNativeFunction("DTWAIN_EnableTripletsNotify")]
         private readonly DTWAIN_EnableTripletsNotifyDelegate  _DTWAIN_EnableTripletsNotify;
+
+        [DTWAINNativeFunction("DTWAIN_EnableWindowMsgNotify")]
+        private readonly DTWAIN_EnableWindowMsgNotifyDelegate  _DTWAIN_EnableWindowMsgNotify;
 
         [DTWAINNativeFunction("DTWAIN_EndThread")]
         private readonly DTWAIN_EndThreadDelegate  _DTWAIN_EndThread;
@@ -3630,6 +3662,12 @@
 
         [DTWAINNativeFunction("DTWAIN_EnumNoiseFiltersEx")]
         private readonly DTWAIN_EnumNoiseFiltersExDelegate  _DTWAIN_EnumNoiseFiltersEx;
+
+        [DTWAINNativeFunction("DTWAIN_EnumOCREngines")]
+        private readonly DTWAIN_EnumOCREnginesDelegate  _DTWAIN_EnumOCREngines;
+
+        [DTWAINNativeFunction("DTWAIN_EnumOCREnginesEx")]
+        private readonly DTWAIN_EnumOCREnginesExDelegate  _DTWAIN_EnumOCREnginesEx;
 
         [DTWAINNativeFunction("DTWAIN_EnumOCRInterfaces")]
         private readonly DTWAIN_EnumOCRInterfacesDelegate  _DTWAIN_EnumOCRInterfaces;
@@ -4033,6 +4071,12 @@
         [DTWAINNativeFunction("DTWAIN_GetCaption")]
         private readonly DTWAIN_GetCaptionDelegate_overload _DTWAIN_GetCaption_overload; 
 
+        [DTWAINNativeFunction("DTWAIN_GetComponentPath")]
+        private readonly DTWAIN_GetComponentPathDelegate  _DTWAIN_GetComponentPath;
+
+        [DTWAINNativeFunction("DTWAIN_GetComponentPath")]
+        private readonly DTWAIN_GetComponentPathDelegate_overload _DTWAIN_GetComponentPath_overload; 
+
         [DTWAINNativeFunction("DTWAIN_GetCompressionSize")]
         private readonly DTWAIN_GetCompressionSizeDelegate  _DTWAIN_GetCompressionSize;
 
@@ -4089,6 +4133,9 @@
 
         [DTWAINNativeFunction("DTWAIN_GetCurrentTwainTriplet")]
         private readonly DTWAIN_GetCurrentTwainTripletDelegate  _DTWAIN_GetCurrentTwainTriplet;
+
+        [DTWAINNativeFunction("DTWAIN_GetCurrentTwainTripletEx")]
+        private readonly DTWAIN_GetCurrentTwainTripletExDelegate  _DTWAIN_GetCurrentTwainTripletEx;
 
         [DTWAINNativeFunction("DTWAIN_GetCustomDSData")]
         private readonly DTWAIN_GetCustomDSDataDelegate  _DTWAIN_GetCustomDSData;
@@ -4245,6 +4292,12 @@
 
         [DTWAINNativeFunction("DTWAIN_GetJpegValues")]
         private readonly DTWAIN_GetJpegValuesDelegate  _DTWAIN_GetJpegValues;
+
+        [DTWAINNativeFunction("DTWAIN_GetJpegXLQuality")]
+        private readonly DTWAIN_GetJpegXLQualityDelegate  _DTWAIN_GetJpegXLQuality;
+
+        [DTWAINNativeFunction("DTWAIN_GetJpegXLThreadCount")]
+        private readonly DTWAIN_GetJpegXLThreadCountDelegate  _DTWAIN_GetJpegXLThreadCount;
 
         [DTWAINNativeFunction("DTWAIN_GetJpegXRValues")]
         private readonly DTWAIN_GetJpegXRValuesDelegate  _DTWAIN_GetJpegXRValues;
@@ -4810,6 +4863,9 @@
         [DTWAINNativeFunction("DTWAIN_IsFileSystemSupported")]
         private readonly DTWAIN_IsFileSystemSupportedDelegate  _DTWAIN_IsFileSystemSupported;
 
+        [DTWAINNativeFunction("DTWAIN_IsFileTypeSupported")]
+        private readonly DTWAIN_IsFileTypeSupportedDelegate  _DTWAIN_IsFileTypeSupported;
+
         [DTWAINNativeFunction("DTWAIN_IsFileXferSupported")]
         private readonly DTWAIN_IsFileXferSupportedDelegate  _DTWAIN_IsFileXferSupported;
 
@@ -4921,6 +4977,9 @@
         [DTWAINNativeFunction("DTWAIN_IsOCREngineActivated")]
         private readonly DTWAIN_IsOCREngineActivatedDelegate  _DTWAIN_IsOCREngineActivated;
 
+        [DTWAINNativeFunction("DTWAIN_IsOCRInterfaceInitialized")]
+        private readonly DTWAIN_IsOCRInterfaceInitializedDelegate  _DTWAIN_IsOCRInterfaceInitialized;
+
         [DTWAINNativeFunction("DTWAIN_IsOpenSourcesOnSelect")]
         private readonly DTWAIN_IsOpenSourcesOnSelectDelegate  _DTWAIN_IsOpenSourcesOnSelect;
 
@@ -5010,6 +5069,9 @@
 
         [DTWAINNativeFunction("DTWAIN_IsUIOnlySupported")]
         private readonly DTWAIN_IsUIOnlySupportedDelegate  _DTWAIN_IsUIOnlySupported;
+
+        [DTWAINNativeFunction("DTWAIN_IsWindowMsgNotifyEnabled")]
+        private readonly DTWAIN_IsWindowMsgNotifyEnabledDelegate  _DTWAIN_IsWindowMsgNotifyEnabled;
 
         [DTWAINNativeFunction("DTWAIN_LoadCustomStringResources")]
         private readonly DTWAIN_LoadCustomStringResourcesDelegate  _DTWAIN_LoadCustomStringResources;
@@ -5314,6 +5376,9 @@
         [DTWAINNativeFunction("DTWAIN_SetCaption")]
         private readonly DTWAIN_SetCaptionDelegate  _DTWAIN_SetCaption;
 
+        [DTWAINNativeFunction("DTWAIN_SetComponentPath")]
+        private readonly DTWAIN_SetComponentPathDelegate  _DTWAIN_SetComponentPath;
+
         [DTWAINNativeFunction("DTWAIN_SetCompressionType")]
         private readonly DTWAIN_SetCompressionTypeDelegate  _DTWAIN_SetCompressionType;
 
@@ -5406,6 +5471,12 @@
 
         [DTWAINNativeFunction("DTWAIN_SetJpegValues")]
         private readonly DTWAIN_SetJpegValuesDelegate  _DTWAIN_SetJpegValues;
+
+        [DTWAINNativeFunction("DTWAIN_SetJpegXLQuality")]
+        private readonly DTWAIN_SetJpegXLQualityDelegate  _DTWAIN_SetJpegXLQuality;
+
+        [DTWAINNativeFunction("DTWAIN_SetJpegXLThreadCount")]
+        private readonly DTWAIN_SetJpegXLThreadCountDelegate  _DTWAIN_SetJpegXLThreadCount;
 
         [DTWAINNativeFunction("DTWAIN_SetJpegXRValues")]
         private readonly DTWAIN_SetJpegXRValuesDelegate  _DTWAIN_SetJpegXRValues;
@@ -6120,6 +6191,9 @@
         public  int DTWAIN_ClearPage(DTWAIN_SOURCE Source)
         { return _DTWAIN_ClearPage(Source); }
 
+        public  int DTWAIN_CloseOCRInterface()
+        { return _DTWAIN_CloseOCRInterface(); }
+
         public  int DTWAIN_CloseSource(DTWAIN_SOURCE Source)
         { return _DTWAIN_CloseSource(Source); }
 
@@ -6224,6 +6298,9 @@
 
         public  int DTWAIN_EnableTripletsNotify(int bSet)
         { return _DTWAIN_EnableTripletsNotify(bSet); }
+
+        public  int DTWAIN_EnableWindowMsgNotify(int bSet)
+        { return _DTWAIN_EnableWindowMsgNotify(bSet); }
 
         public  int DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle)
         { return _DTWAIN_EndThread(DLLHandle); }
@@ -6434,6 +6511,12 @@
 
         public  DTWAIN_ARRAY DTWAIN_EnumNoiseFiltersEx(DTWAIN_SOURCE Source)
         { return _DTWAIN_EnumNoiseFiltersEx(Source); }
+
+        public  int DTWAIN_EnumOCREngines(ref DTWAIN_ARRAY OCRInterfaces)
+        { return _DTWAIN_EnumOCREngines(ref OCRInterfaces); }
+
+        public  DTWAIN_ARRAY DTWAIN_EnumOCREnginesEx()
+        { return _DTWAIN_EnumOCREnginesEx(); }
 
         public  int DTWAIN_EnumOCRInterfaces(ref DTWAIN_ARRAY OCRInterfaces)
         { return _DTWAIN_EnumOCRInterfaces(ref OCRInterfaces); }
@@ -6837,6 +6920,12 @@
         public  int DTWAIN_GetCaption (DTWAIN_SOURCE Source, System.IntPtr Caption)
         { return _DTWAIN_GetCaption_overload(Source, Caption); }
 
+        public  int DTWAIN_GetComponentPath(int nComponent, [MarshalAs(UnmanagedType.LPTStr)] System.Text.StringBuilder lpszOut, int nSize)
+        { return _DTWAIN_GetComponentPath(nComponent, lpszOut, nSize); }
+
+        public  int DTWAIN_GetComponentPath (int nComponent, System.IntPtr lpszOut, int nSize)
+        { return _DTWAIN_GetComponentPath_overload(nComponent, lpszOut, nSize); }
+
         public  int DTWAIN_GetCompressionSize(DTWAIN_SOURCE Source, ref DWORD lBytes)
         { return _DTWAIN_GetCompressionSize(Source, ref lBytes); }
 
@@ -6893,6 +6982,9 @@
 
         public  int DTWAIN_GetCurrentTwainTriplet([In, Out] TW_IDENTITY pAppID, [In, Out] TW_IDENTITY pSourceID, ref int lpDG, ref int lpDAT, ref int lpMsg, ref long lpMemRef)
         { return _DTWAIN_GetCurrentTwainTriplet(pAppID, pSourceID, ref lpDG, ref lpDAT, ref lpMsg, ref lpMemRef); }
+
+        public  int DTWAIN_GetCurrentTwainTripletEx(TW_IDENTITY pAppID, TW_IDENTITY pSourceID, ref int lpDG, ref int lpDAT, ref int lpMsg, ref long lpMemRef)
+        { return _DTWAIN_GetCurrentTwainTripletEx(pAppID, pSourceID, ref lpDG, ref lpDAT, ref lpMsg, ref lpMemRef); }
 
         public  HANDLE DTWAIN_GetCustomDSData(DTWAIN_SOURCE Source, byte[] Data, uint dSize, ref DWORD pActualSize, int nFlags)
         { return _DTWAIN_GetCustomDSData(Source, Data, dSize, ref pActualSize, nFlags); }
@@ -7049,6 +7141,12 @@
 
         public  int DTWAIN_GetJpegValues(DTWAIN_SOURCE Source, ref int pQuality, ref int Progressive)
         { return _DTWAIN_GetJpegValues(Source, ref pQuality, ref Progressive); }
+
+        public  int DTWAIN_GetJpegXLQuality(DTWAIN_SOURCE Source, ref int pQuality)
+        { return _DTWAIN_GetJpegXLQuality(Source, ref pQuality); }
+
+        public  int DTWAIN_GetJpegXLThreadCount()
+        { return _DTWAIN_GetJpegXLThreadCount(); }
 
         public  int DTWAIN_GetJpegXRValues(DTWAIN_SOURCE Source, ref int pQuality, ref int Progressive)
         { return _DTWAIN_GetJpegXRValues(Source, ref pQuality, ref Progressive); }
@@ -7614,6 +7712,9 @@
         public  int DTWAIN_IsFileSystemSupported(DTWAIN_SOURCE Source)
         { return _DTWAIN_IsFileSystemSupported(Source); }
 
+        public  int DTWAIN_IsFileTypeSupported(int fileType)
+        { return _DTWAIN_IsFileTypeSupported(fileType); }
+
         public  int DTWAIN_IsFileXferSupported(DTWAIN_SOURCE Source, int lFileType)
         { return _DTWAIN_IsFileXferSupported(Source, lFileType); }
 
@@ -7725,6 +7826,9 @@
         public  int DTWAIN_IsOCREngineActivated(DTWAIN_OCRENGINE OCREngine)
         { return _DTWAIN_IsOCREngineActivated(OCREngine); }
 
+        public  int DTWAIN_IsOCRInterfaceInitialized()
+        { return _DTWAIN_IsOCRInterfaceInitialized(); }
+
         public  int DTWAIN_IsOpenSourcesOnSelect()
         { return _DTWAIN_IsOpenSourcesOnSelect(); }
 
@@ -7814,6 +7918,9 @@
 
         public  int DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source)
         { return _DTWAIN_IsUIOnlySupported(Source); }
+
+        public  int DTWAIN_IsWindowMsgNotifyEnabled()
+        { return _DTWAIN_IsWindowMsgNotifyEnabled(); }
 
         public  int DTWAIN_LoadCustomStringResources([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL)
         { return _DTWAIN_LoadCustomStringResources(sLangDLL); }
@@ -8118,6 +8225,9 @@
         public  int DTWAIN_SetCaption(DTWAIN_SOURCE Source, [MarshalAs(UnmanagedType.LPTStr)] string Caption)
         { return _DTWAIN_SetCaption(Source, Caption); }
 
+        public  int DTWAIN_SetComponentPath(int nComponent, [MarshalAs(UnmanagedType.LPTStr)] string sFilePath)
+        { return _DTWAIN_SetComponentPath(nComponent, sFilePath); }
+
         public  int DTWAIN_SetCompressionType(DTWAIN_SOURCE Source, int lCompression, int bSetCurrent)
         { return _DTWAIN_SetCompressionType(Source, lCompression, bSetCurrent); }
 
@@ -8210,6 +8320,12 @@
 
         public  int DTWAIN_SetJpegValues(DTWAIN_SOURCE Source, int Quality, int Progressive)
         { return _DTWAIN_SetJpegValues(Source, Quality, Progressive); }
+
+        public  int DTWAIN_SetJpegXLQuality(DTWAIN_SOURCE Source, int Quality)
+        { return _DTWAIN_SetJpegXLQuality(Source, Quality); }
+
+        public  int DTWAIN_SetJpegXLThreadCount(int ThreadCount)
+        { return _DTWAIN_SetJpegXLThreadCount(ThreadCount); }
 
         public  int DTWAIN_SetJpegXRValues(DTWAIN_SOURCE Source, int Quality, int Progressive)
         { return _DTWAIN_SetJpegXRValues(Source, Quality, Progressive); }

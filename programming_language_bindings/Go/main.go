@@ -2,41 +2,41 @@ package main
 
 import "C"
 import (
-    "dtwainapi"
-    "fmt"
-    "unsafe"
+        "dtwainapi"
+        "fmt"
+        "unsafe"
 )
 
 func main() {
-    var filename string
+var filename string
 
-    // Load 64-bit or 32-bit DLL, depending on the Golang environment
-    if unsafe.Sizeof(uintptr(0)) == 8 {
+// Load 64-bit or 32-bit DLL, depending on the Golang environment
+if unsafe.Sizeof(uintptr(0)) == 8 {
         filename = "dtwain64u.dll"
-    } else {
+} else {
         filename = "dtwain32u.dll"
-    }
+}
 
-    // Load the DLL and resolve all function pointers
-    api_func, err := dtwainapi.Load_DTWAINDLL(filename)
-    if err != nil {
+// Load the DLL and resolve all function pointers
+api_func, err := dtwainapi.Load_DTWAINDLL(filename)
+if err != nil {
         panic(err)
-    }
-    defer api_func.Close()
+}
+defer api_func.Close()
 
-    // Initialize DTWAIN
-    isInitialized := api_func.DTWAIN_SysInitialize()
-    if isInitialized == dtwainapi.DTWAIN_HANDLE(nil) {
+// Initialize DTWAIN
+isInitialized := api_func.DTWAIN_SysInitialize()
+if isInitialized == dtwainapi.DTWAIN_HANDLE(nil) {
         panic(err)
-    }
-    defer api_func.DTWAIN_SysDestroy()
-    api_func.DTWAIN_EnableMsgNotify(1)
+}
+defer api_func.DTWAIN_SysDestroy()
 
-    // Select a source
-    twain_source := api_func.DTWAIN_SelectSource()
-    if twain_source == dtwainapi.DTWAIN_SOURCE(nil) {
+// Select a source
+twain_source := api_func.DTWAIN_SelectSource2A(nil, "Test title", 0, 0,
+        dtwainapi.DTWAIN_DLG_CENTER_CURRENT_MONITOR|dtwainapi.DTWAIN_DLG_SORTNAMES|dtwainapi.DTWAIN_DLG_HIGHLIGHTFIRST)
+if twain_source == dtwainapi.DTWAIN_SOURCE(nil) {
         fmt.Println("Source was not selected")
-    } else {
+} else {
         fmt.Println("Source was selected")
 
         // Get the product name of the source
@@ -53,12 +53,12 @@ func main() {
         var index int32
         var pixelTypeValue int32
         for index = 0; index < pCount; index++ {
-            api_func.DTWAIN_ArrayGetAtLong(pixelType, index, &pixelTypeValue)
-            fmt.Printf("Pixel type %d has a value of %d\n", index+1, pixelTypeValue)
+                api_func.DTWAIN_ArrayGetAtLong(pixelType, index, &pixelTypeValue)
+                fmt.Printf("Pixel type %d has a value of %d\n", index+1, pixelTypeValue)
         }
 
         // Get the capabilities and list them
-        allCaps := api_func.DTWAIN_EnumSupportedCapsEx(twain_source)
+        allCaps := api_func.DTWAIN_EnumSupportedCapsEx2(twain_source)
         allCaps_Size := api_func.DTWAIN_ArrayGetCount(allCaps)
         fmt.Printf("All Caps: %d\n", allCaps_Size)
 
@@ -66,10 +66,10 @@ func main() {
         buf := make([]byte, 256) // big enough
 
         for index = 0; index < allCaps_Size; index++ { // init; condition; post
-            api_func.DTWAIN_ArrayGetAtLong(allCaps, index, &arrInt32)
-            api_func.DTWAIN_GetNameFromCapA(arrInt32, buf, 256)
-            str := dtwainapi.GetNullTerminatedString(buf)
-            fmt.Printf("Capability %d: %s   Value: %d\n", index+1, str, arrInt32)
+                api_func.DTWAIN_ArrayGetAtLong(allCaps, index, &arrInt32)
+                api_func.DTWAIN_GetNameFromCapA(arrInt32, buf, 256)
+                str := dtwainapi.GetNullTerminatedString(buf)
+                fmt.Printf("Capability %d: %s   Value: %d\n", index+1, str, arrInt32)
         }
 
         // Acquire to bmp file
@@ -79,13 +79,13 @@ func main() {
         // so this is really only for demo purposes to show how to pass immutable wide strings
         // to the DTWAIN API
         api_func.DTWAIN_AcquireFileW(twain_source,
-            dtwainapi.StringToUTF16("gotest.bmp"), // This is a helper function that creates a wide string
-            dtwainapi.DTWAIN_BMP,
-            dtwainapi.DTWAIN_USELONGNAME,
-            dtwainapi.DTWAIN_PT_DEFAULT,
-            1,
-            1,
-            1,
-            &arrInt32)
-   }
+                dtwainapi.StringToUTF16("gotest.bmp"), // This is a helper function that creates a wide string
+                dtwainapi.DTWAIN_BMP,
+                dtwainapi.DTWAIN_USELONGNAME,
+                dtwainapi.DTWAIN_PT_DEFAULT,
+                1,
+                1,
+                1,
+                &arrInt32)
+     }
 }

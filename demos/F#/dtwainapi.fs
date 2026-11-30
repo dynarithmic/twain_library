@@ -306,6 +306,7 @@ module TwainAPI =
     let public DTWAIN_JPEGXR = 12000
     let public DTWAIN_SVG = 13000
     let public DTWAIN_SVGZ = 13001
+    let public DTWAIN_JPEGXL = 14000
     let public DTWAIN_INCHES = 0
     let public DTWAIN_CENTIMETERS = 1
     let public DTWAIN_PICAS = 2
@@ -527,6 +528,7 @@ module TwainAPI =
     let public DTWAIN_TN_QUERYUPDATEDIBORIG = 1308
     let public DTWAIN_TN_QUERYUPDATEDIBRESAMPLED = 1309
     let public DTWAIN_TN_PENDINGXFERSRETRIEVED = 1310
+    let public DTWAIN_TN_STRIPALIGNMENTFAILURE = 1311
     let public DTWAIN_PDFOCR_CLEANTEXT1 = 1
     let public DTWAIN_PDFOCR_CLEANTEXT2 = 2
     let public DTWAIN_MODAL = 0
@@ -889,6 +891,10 @@ module TwainAPI =
     let public DTWAIN_ERR_ACTIVE_TWAINSESSION = (-1091)
     let public DTWAIN_ERR_DSMVERSION_NOTSUPPORTED = (-1092)
     let public DTWAIN_ERR_TWENUMERATOR_NOTUSED = (-1093)
+    let public DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094)
+    let public DTWAIN_ERR_JXL_ALREADYLOADED = (-1095)
+    let public DTWAIN_ERR_INVALID_PATH = (-1096)
+    let public DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097)
     let public TWAIN_ERR_LOW_MEMORY = (-1100)
     let public TWAIN_ERR_FALSE_ALARM = (-1101)
     let public TWAIN_ERR_BUMMER = (-1102)
@@ -1018,7 +1024,9 @@ module TwainAPI =
     let public DTWAIN_ERR_OCR_INVALIDPIXELTYPE = (-2105)
     let public DTWAIN_ERR_OCR_INVALIDBITDEPTH = (-2106)
     let public DTWAIN_ERR_OCR_RECOGNITIONERROR = (-2107)
-    let public DTWAIN_ERR_OCR_LAST = (-2108)
+    let public DTWAIN_ERR_OCR_SHUTDOWNFAILURE = (-2108)
+    let public DTWAIN_ERR_OCR_INITFAILURE = (-2109)
+    let public DTWAIN_ERR_OCR_LAST = (-2110)
     let public DTWAIN_ERR_LAST = DTWAIN_ERR_OCR_LAST
     let public DTWAIN_ERR_SOURCE_COULD_NOT_OPEN = (-2500)
     let public DTWAIN_ERR_SOURCE_COULD_NOT_CLOSE = (-2501)
@@ -1829,6 +1837,9 @@ module TwainAPI =
     let public DTWAIN_CHECKDLLVERLESSEQ = 3
     let public DTWAIN_CHECKDLLVERGREATEREQ = 4
     let public DTWAIN_RESOURCE_COPYRIGHT = 9700
+    let public DTWAIN_COMPONENT_JPEGXL = 1
+    let public DTWAIN_COMPONENT_RESOURCES = 2
+    let public DTWAIN_COMPONENT_TRANSYMOCR = 3
 
     // Public state exposed after successful Load
     let mutable private IsLoaded = false
@@ -2310,6 +2321,9 @@ module TwainAPI =
     type DTWAIN_ClearPageDelegate = delegate of DTWAIN_SOURCE -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_CloseOCRInterfaceDelegate = delegate of unit -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_CloseSourceDelegate = delegate of DTWAIN_SOURCE -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
@@ -2410,6 +2424,9 @@ module TwainAPI =
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_EnableTripletsNotifyDelegate = delegate of DTWAIN_BOOL -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_EnableWindowMsgNotifyDelegate = delegate of DTWAIN_BOOL -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_EndThreadDelegate = delegate of DTWAIN_HANDLE -> DTWAIN_BOOL
@@ -2620,6 +2637,12 @@ module TwainAPI =
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_EnumNoiseFiltersExDelegate = delegate of DTWAIN_SOURCE -> DTWAIN_ARRAY
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_EnumOCREnginesDelegate = delegate of DTWAIN_ARRAY byref -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_EnumOCREnginesExDelegate = delegate of unit -> DTWAIN_ARRAY
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_EnumOCRInterfacesDelegate = delegate of DTWAIN_ARRAY byref -> DTWAIN_BOOL
@@ -2984,6 +3007,9 @@ module TwainAPI =
     [<UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet = CharSet.Unicode)>]
     type DTWAIN_GetCaptionDelegate = delegate of DTWAIN_SOURCE * System.Text.StringBuilder -> DTWAIN_BOOL
 
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet = CharSet.Unicode)>]
+    type DTWAIN_GetComponentPathDelegate = delegate of LONG * System.Text.StringBuilder * LONG -> LONG
+
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_GetCompressionSizeDelegate = delegate of DTWAIN_SOURCE * DWORD byref -> DTWAIN_BOOL
 
@@ -3028,6 +3054,9 @@ module TwainAPI =
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_GetCurrentTwainTripletDelegate = delegate of TW_IDENTITY byref * TW_IDENTITY byref * int byref * int byref * int byref * Int64 byref -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_GetCurrentTwainTripletExDelegate = delegate of TW_IDENTITY * TW_IDENTITY * int byref * int byref * int byref * Int64 byref -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_GetCustomDSDataDelegate = delegate of DTWAIN_SOURCE * byte[] * DWORD * DWORD byref * LONG -> HANDLE
@@ -3154,6 +3183,12 @@ module TwainAPI =
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_GetJpegValuesDelegate = delegate of DTWAIN_SOURCE * int byref * int byref -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_GetJpegXLQualityDelegate = delegate of DTWAIN_SOURCE * int byref -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_GetJpegXLThreadCountDelegate = delegate of unit -> LONG
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_GetJpegXRValuesDelegate = delegate of DTWAIN_SOURCE * int byref * int byref -> DTWAIN_BOOL
@@ -3612,6 +3647,9 @@ module TwainAPI =
     type DTWAIN_IsFileSystemSupportedDelegate = delegate of DTWAIN_SOURCE -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_IsFileTypeSupportedDelegate = delegate of LONG -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_IsFileXferSupportedDelegate = delegate of DTWAIN_SOURCE * LONG -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
@@ -3723,6 +3761,9 @@ module TwainAPI =
     type DTWAIN_IsOCREngineActivatedDelegate = delegate of DTWAIN_OCRENGINE -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_IsOCRInterfaceInitializedDelegate = delegate of unit -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_IsOpenSourcesOnSelectDelegate = delegate of unit -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
@@ -3808,6 +3849,9 @@ module TwainAPI =
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_IsUIOnlySupportedDelegate = delegate of DTWAIN_SOURCE -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_IsWindowMsgNotifyEnabledDelegate = delegate of unit -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet = CharSet.Unicode)>]
     type DTWAIN_LoadCustomStringResourcesDelegate = delegate of string -> DTWAIN_BOOL
@@ -4094,6 +4138,9 @@ module TwainAPI =
     [<UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet = CharSet.Unicode)>]
     type DTWAIN_SetCaptionDelegate = delegate of DTWAIN_SOURCE * string -> DTWAIN_BOOL
 
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet = CharSet.Unicode)>]
+    type DTWAIN_SetComponentPathDelegate = delegate of LONG * string -> DTWAIN_BOOL
+
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_SetCompressionTypeDelegate = delegate of DTWAIN_SOURCE * LONG * DTWAIN_BOOL -> DTWAIN_BOOL
 
@@ -4180,6 +4227,12 @@ module TwainAPI =
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_SetJpegValuesDelegate = delegate of DTWAIN_SOURCE * LONG * LONG -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_SetJpegXLQualityDelegate = delegate of DTWAIN_SOURCE * LONG -> DTWAIN_BOOL
+
+    [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
+    type DTWAIN_SetJpegXLThreadCountDelegate = delegate of LONG -> DTWAIN_BOOL
 
     [<UnmanagedFunctionPointer(CallingConvention.StdCall )>]
     type DTWAIN_SetJpegXRValuesDelegate = delegate of DTWAIN_SOURCE * LONG * LONG -> DTWAIN_BOOL
@@ -4601,6 +4654,7 @@ module TwainAPI =
     let private ClearErrorBuffer = lazy (DynamicDll.Bind "DTWAIN_ClearErrorBuffer" : DTWAIN_ClearErrorBufferDelegate)
     let private ClearPDFTextElements = lazy (DynamicDll.Bind "DTWAIN_ClearPDFTextElements" : DTWAIN_ClearPDFTextElementsDelegate)
     let private ClearPage = lazy (DynamicDll.Bind "DTWAIN_ClearPage" : DTWAIN_ClearPageDelegate)
+    let private CloseOCRInterface = lazy (DynamicDll.Bind "DTWAIN_CloseOCRInterface" : DTWAIN_CloseOCRInterfaceDelegate)
     let private CloseSource = lazy (DynamicDll.Bind "DTWAIN_CloseSource" : DTWAIN_CloseSourceDelegate)
     let private CloseSourceUI = lazy (DynamicDll.Bind "DTWAIN_CloseSourceUI" : DTWAIN_CloseSourceUIDelegate)
     let private ConvertDIBToBitmap = lazy (DynamicDll.Bind "DTWAIN_ConvertDIBToBitmap" : DTWAIN_ConvertDIBToBitmapDelegate)
@@ -4635,6 +4689,7 @@ module TwainAPI =
     let private EnablePrinter = lazy (DynamicDll.Bind "DTWAIN_EnablePrinter" : DTWAIN_EnablePrinterDelegate)
     let private EnableThumbnail = lazy (DynamicDll.Bind "DTWAIN_EnableThumbnail" : DTWAIN_EnableThumbnailDelegate)
     let private EnableTripletsNotify = lazy (DynamicDll.Bind "DTWAIN_EnableTripletsNotify" : DTWAIN_EnableTripletsNotifyDelegate)
+    let private EnableWindowMsgNotify = lazy (DynamicDll.Bind "DTWAIN_EnableWindowMsgNotify" : DTWAIN_EnableWindowMsgNotifyDelegate)
     let private EndThread = lazy (DynamicDll.Bind "DTWAIN_EndThread" : DTWAIN_EndThreadDelegate)
     let private EndTwainSession = lazy (DynamicDll.Bind "DTWAIN_EndTwainSession" : DTWAIN_EndTwainSessionDelegate)
     let private EnumAlarmVolumes = lazy (DynamicDll.Bind "DTWAIN_EnumAlarmVolumes" : DTWAIN_EnumAlarmVolumesDelegate)
@@ -4705,6 +4760,8 @@ module TwainAPI =
     let private EnumMaxBuffersEx = lazy (DynamicDll.Bind "DTWAIN_EnumMaxBuffersEx" : DTWAIN_EnumMaxBuffersExDelegate)
     let private EnumNoiseFilters = lazy (DynamicDll.Bind "DTWAIN_EnumNoiseFilters" : DTWAIN_EnumNoiseFiltersDelegate)
     let private EnumNoiseFiltersEx = lazy (DynamicDll.Bind "DTWAIN_EnumNoiseFiltersEx" : DTWAIN_EnumNoiseFiltersExDelegate)
+    let private EnumOCREngines = lazy (DynamicDll.Bind "DTWAIN_EnumOCREngines" : DTWAIN_EnumOCREnginesDelegate)
+    let private EnumOCREnginesEx = lazy (DynamicDll.Bind "DTWAIN_EnumOCREnginesEx" : DTWAIN_EnumOCREnginesExDelegate)
     let private EnumOCRInterfaces = lazy (DynamicDll.Bind "DTWAIN_EnumOCRInterfaces" : DTWAIN_EnumOCRInterfacesDelegate)
     let private EnumOCRInterfacesEx = lazy (DynamicDll.Bind "DTWAIN_EnumOCRInterfacesEx" : DTWAIN_EnumOCRInterfacesExDelegate)
     let private EnumOCRSupportedCaps = lazy (DynamicDll.Bind "DTWAIN_EnumOCRSupportedCaps" : DTWAIN_EnumOCRSupportedCapsDelegate)
@@ -4826,6 +4883,7 @@ module TwainAPI =
     let private GetCapValuesEx = lazy (DynamicDll.Bind "DTWAIN_GetCapValuesEx" : DTWAIN_GetCapValuesExDelegate)
     let private GetCapValuesEx2 = lazy (DynamicDll.Bind "DTWAIN_GetCapValuesEx2" : DTWAIN_GetCapValuesEx2Delegate)
     let private GetCaption = lazy (DynamicDll.Bind "DTWAIN_GetCaption" : DTWAIN_GetCaptionDelegate)
+    let private GetComponentPath = lazy (DynamicDll.Bind "DTWAIN_GetComponentPath" : DTWAIN_GetComponentPathDelegate)
     let private GetCompressionSize = lazy (DynamicDll.Bind "DTWAIN_GetCompressionSize" : DTWAIN_GetCompressionSizeDelegate)
     let private GetCompressionType = lazy (DynamicDll.Bind "DTWAIN_GetCompressionType" : DTWAIN_GetCompressionTypeDelegate)
     let private GetCompressionTypeEx = lazy (DynamicDll.Bind "DTWAIN_GetCompressionTypeEx" : DTWAIN_GetCompressionTypeExDelegate)
@@ -4841,6 +4899,7 @@ module TwainAPI =
     let private GetCurrentPageNum = lazy (DynamicDll.Bind "DTWAIN_GetCurrentPageNum" : DTWAIN_GetCurrentPageNumDelegate)
     let private GetCurrentRetryCount = lazy (DynamicDll.Bind "DTWAIN_GetCurrentRetryCount" : DTWAIN_GetCurrentRetryCountDelegate)
     let private GetCurrentTwainTriplet = lazy (DynamicDll.Bind "DTWAIN_GetCurrentTwainTriplet" : DTWAIN_GetCurrentTwainTripletDelegate)
+    let private GetCurrentTwainTripletEx = lazy (DynamicDll.Bind "DTWAIN_GetCurrentTwainTripletEx" : DTWAIN_GetCurrentTwainTripletExDelegate)
     let private GetCustomDSData = lazy (DynamicDll.Bind "DTWAIN_GetCustomDSData" : DTWAIN_GetCustomDSDataDelegate)
     let private GetDSMFullName = lazy (DynamicDll.Bind "DTWAIN_GetDSMFullName" : DTWAIN_GetDSMFullNameDelegate)
     let private GetDSMSearchOrder = lazy (DynamicDll.Bind "DTWAIN_GetDSMSearchOrder" : DTWAIN_GetDSMSearchOrderDelegate)
@@ -4883,6 +4942,8 @@ module TwainAPI =
     let private GetJobControl = lazy (DynamicDll.Bind "DTWAIN_GetJobControl" : DTWAIN_GetJobControlDelegate)
     let private GetJobControlEx = lazy (DynamicDll.Bind "DTWAIN_GetJobControlEx" : DTWAIN_GetJobControlExDelegate)
     let private GetJpegValues = lazy (DynamicDll.Bind "DTWAIN_GetJpegValues" : DTWAIN_GetJpegValuesDelegate)
+    let private GetJpegXLQuality = lazy (DynamicDll.Bind "DTWAIN_GetJpegXLQuality" : DTWAIN_GetJpegXLQualityDelegate)
+    let private GetJpegXLThreadCount = lazy (DynamicDll.Bind "DTWAIN_GetJpegXLThreadCount" : DTWAIN_GetJpegXLThreadCountDelegate)
     let private GetJpegXRValues = lazy (DynamicDll.Bind "DTWAIN_GetJpegXRValues" : DTWAIN_GetJpegXRValuesDelegate)
     let private GetLanguage = lazy (DynamicDll.Bind "DTWAIN_GetLanguage" : DTWAIN_GetLanguageDelegate)
     let private GetLastCapEnumIndices = lazy (DynamicDll.Bind "DTWAIN_GetLastCapEnumIndices" : DTWAIN_GetLastCapEnumIndicesDelegate)
@@ -5035,6 +5096,7 @@ module TwainAPI =
     let private IsFeederSensitive = lazy (DynamicDll.Bind "DTWAIN_IsFeederSensitive" : DTWAIN_IsFeederSensitiveDelegate)
     let private IsFeederSupported = lazy (DynamicDll.Bind "DTWAIN_IsFeederSupported" : DTWAIN_IsFeederSupportedDelegate)
     let private IsFileSystemSupported = lazy (DynamicDll.Bind "DTWAIN_IsFileSystemSupported" : DTWAIN_IsFileSystemSupportedDelegate)
+    let private IsFileTypeSupported = lazy (DynamicDll.Bind "DTWAIN_IsFileTypeSupported" : DTWAIN_IsFileTypeSupportedDelegate)
     let private IsFileXferSupported = lazy (DynamicDll.Bind "DTWAIN_IsFileXferSupported" : DTWAIN_IsFileXferSupportedDelegate)
     let private IsGetMessageLoopDetectionOn = lazy (DynamicDll.Bind "DTWAIN_IsGetMessageLoopDetectionOn" : DTWAIN_IsGetMessageLoopDetectionOnDelegate)
     let private IsGetMessageLoopEnabled = lazy (DynamicDll.Bind "DTWAIN_IsGetMessageLoopEnabled" : DTWAIN_IsGetMessageLoopEnabledDelegate)
@@ -5072,6 +5134,7 @@ module TwainAPI =
     let private IsMsgNotifyEnabled = lazy (DynamicDll.Bind "DTWAIN_IsMsgNotifyEnabled" : DTWAIN_IsMsgNotifyEnabledDelegate)
     let private IsNotifyTripletsEnabled = lazy (DynamicDll.Bind "DTWAIN_IsNotifyTripletsEnabled" : DTWAIN_IsNotifyTripletsEnabledDelegate)
     let private IsOCREngineActivated = lazy (DynamicDll.Bind "DTWAIN_IsOCREngineActivated" : DTWAIN_IsOCREngineActivatedDelegate)
+    let private IsOCRInterfaceInitialized = lazy (DynamicDll.Bind "DTWAIN_IsOCRInterfaceInitialized" : DTWAIN_IsOCRInterfaceInitializedDelegate)
     let private IsOpenSourcesOnSelect = lazy (DynamicDll.Bind "DTWAIN_IsOpenSourcesOnSelect" : DTWAIN_IsOpenSourcesOnSelectDelegate)
     let private IsOrientationSupported = lazy (DynamicDll.Bind "DTWAIN_IsOrientationSupported" : DTWAIN_IsOrientationSupportedDelegate)
     let private IsOverscanSupported = lazy (DynamicDll.Bind "DTWAIN_IsOverscanSupported" : DTWAIN_IsOverscanSupportedDelegate)
@@ -5101,6 +5164,7 @@ module TwainAPI =
     let private IsUIControllable = lazy (DynamicDll.Bind "DTWAIN_IsUIControllable" : DTWAIN_IsUIControllableDelegate)
     let private IsUIEnabled = lazy (DynamicDll.Bind "DTWAIN_IsUIEnabled" : DTWAIN_IsUIEnabledDelegate)
     let private IsUIOnlySupported = lazy (DynamicDll.Bind "DTWAIN_IsUIOnlySupported" : DTWAIN_IsUIOnlySupportedDelegate)
+    let private IsWindowMsgNotifyEnabled = lazy (DynamicDll.Bind "DTWAIN_IsWindowMsgNotifyEnabled" : DTWAIN_IsWindowMsgNotifyEnabledDelegate)
     let private LoadCustomStringResources = lazy (DynamicDll.Bind "DTWAIN_LoadCustomStringResources" : DTWAIN_LoadCustomStringResourcesDelegate)
     let private LoadCustomStringResourcesEx = lazy (DynamicDll.Bind "DTWAIN_LoadCustomStringResourcesEx" : DTWAIN_LoadCustomStringResourcesExDelegate)
     let private LoadLanguageResource = lazy (DynamicDll.Bind "DTWAIN_LoadLanguageResource" : DTWAIN_LoadLanguageResourceDelegate)
@@ -5196,6 +5260,7 @@ module TwainAPI =
     let private SetCapValuesEx = lazy (DynamicDll.Bind "DTWAIN_SetCapValuesEx" : DTWAIN_SetCapValuesExDelegate)
     let private SetCapValuesEx2 = lazy (DynamicDll.Bind "DTWAIN_SetCapValuesEx2" : DTWAIN_SetCapValuesEx2Delegate)
     let private SetCaption = lazy (DynamicDll.Bind "DTWAIN_SetCaption" : DTWAIN_SetCaptionDelegate)
+    let private SetComponentPath = lazy (DynamicDll.Bind "DTWAIN_SetComponentPath" : DTWAIN_SetComponentPathDelegate)
     let private SetCompressionType = lazy (DynamicDll.Bind "DTWAIN_SetCompressionType" : DTWAIN_SetCompressionTypeDelegate)
     let private SetContrast = lazy (DynamicDll.Bind "DTWAIN_SetContrast" : DTWAIN_SetContrastDelegate)
     let private SetContrastString = lazy (DynamicDll.Bind "DTWAIN_SetContrastString" : DTWAIN_SetContrastStringDelegate)
@@ -5225,6 +5290,8 @@ module TwainAPI =
     let private SetHighlightString = lazy (DynamicDll.Bind "DTWAIN_SetHighlightString" : DTWAIN_SetHighlightStringDelegate)
     let private SetJobControl = lazy (DynamicDll.Bind "DTWAIN_SetJobControl" : DTWAIN_SetJobControlDelegate)
     let private SetJpegValues = lazy (DynamicDll.Bind "DTWAIN_SetJpegValues" : DTWAIN_SetJpegValuesDelegate)
+    let private SetJpegXLQuality = lazy (DynamicDll.Bind "DTWAIN_SetJpegXLQuality" : DTWAIN_SetJpegXLQualityDelegate)
+    let private SetJpegXLThreadCount = lazy (DynamicDll.Bind "DTWAIN_SetJpegXLThreadCount" : DTWAIN_SetJpegXLThreadCountDelegate)
     let private SetJpegXRValues = lazy (DynamicDll.Bind "DTWAIN_SetJpegXRValues" : DTWAIN_SetJpegXRValuesDelegate)
     let private SetLanguage = lazy (DynamicDll.Bind "DTWAIN_SetLanguage" : DTWAIN_SetLanguageDelegate)
     let private SetLastError = lazy (DynamicDll.Bind "DTWAIN_SetLastError" : DTWAIN_SetLastErrorDelegate)
@@ -5895,6 +5962,10 @@ module TwainAPI =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         ClearPage.Value.Invoke(source)
 
+    let DTWAIN_CloseOCRInterface() : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        CloseOCRInterface.Value.Invoke()
+
     let DTWAIN_CloseSource (source: DTWAIN_SOURCE) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         CloseSource.Value.Invoke(source)
@@ -6030,6 +6101,10 @@ module TwainAPI =
     let DTWAIN_EnableTripletsNotify (bset: DTWAIN_BOOL) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         EnableTripletsNotify.Value.Invoke(bset)
+
+    let DTWAIN_EnableWindowMsgNotify (bset: DTWAIN_BOOL) : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        EnableWindowMsgNotify.Value.Invoke(bset)
 
     let DTWAIN_EndThread (dllhandle: DTWAIN_HANDLE) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
@@ -6310,6 +6385,14 @@ module TwainAPI =
     let DTWAIN_EnumNoiseFiltersEx (source: DTWAIN_SOURCE) : DTWAIN_ARRAY =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         EnumNoiseFiltersEx.Value.Invoke(source)
+
+    let DTWAIN_EnumOCREngines (ocrinterfaces: DTWAIN_ARRAY byref) : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        EnumOCREngines.Value.Invoke(&ocrinterfaces)
+
+    let DTWAIN_EnumOCREnginesEx() : DTWAIN_ARRAY =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        EnumOCREnginesEx.Value.Invoke()
 
     let DTWAIN_EnumOCRInterfaces (ocrinterfaces: DTWAIN_ARRAY byref) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
@@ -6795,6 +6878,10 @@ module TwainAPI =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         GetCaption.Value.Invoke(source, caption)
 
+    let DTWAIN_GetComponentPath (ncomponent: LONG) (lpszout: System.Text.StringBuilder) (nsize: LONG) : LONG =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        GetComponentPath.Value.Invoke(ncomponent, lpszout, nsize)
+
     let DTWAIN_GetCompressionSize (source: DTWAIN_SOURCE) (lbytes: DWORD byref) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         GetCompressionSize.Value.Invoke(source, &lbytes)
@@ -6854,6 +6941,10 @@ module TwainAPI =
     let DTWAIN_GetCurrentTwainTriplet (pappid: TW_IDENTITY byref) (psourceid: TW_IDENTITY byref) (lpdg: int byref) (lpdat: int byref) (lpmsg: int byref) (lpmemref: Int64 byref) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         GetCurrentTwainTriplet.Value.Invoke(&pappid, &psourceid, &lpdg, &lpdat, &lpmsg, &lpmemref)
+
+    let DTWAIN_GetCurrentTwainTripletEx (pappid: TW_IDENTITY) (psourceid: TW_IDENTITY) (lpdg: int byref) (lpdat: int byref) (lpmsg: int byref) (lpmemref: Int64 byref) : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        GetCurrentTwainTripletEx.Value.Invoke(pappid, psourceid, &lpdg, &lpdat, &lpmsg, &lpmemref)
 
     let DTWAIN_GetCustomDSData (source: DTWAIN_SOURCE) (data: byte[]) (dsize: DWORD) (pactualsize: DWORD byref) (nflags: LONG) : HANDLE =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
@@ -7022,6 +7113,14 @@ module TwainAPI =
     let DTWAIN_GetJpegValues (source: DTWAIN_SOURCE) (pquality: int byref) (progressive: int byref) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         GetJpegValues.Value.Invoke(source, &pquality, &progressive)
+
+    let DTWAIN_GetJpegXLQuality (source: DTWAIN_SOURCE) (pquality: int byref) : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        GetJpegXLQuality.Value.Invoke(source, &pquality)
+
+    let DTWAIN_GetJpegXLThreadCount() : LONG =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        GetJpegXLThreadCount.Value.Invoke()
 
     let DTWAIN_GetJpegXRValues (source: DTWAIN_SOURCE) (pquality: int byref) (progressive: int byref) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
@@ -7631,6 +7730,10 @@ module TwainAPI =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         IsFileSystemSupported.Value.Invoke(source)
 
+    let DTWAIN_IsFileTypeSupported (filetype: LONG) : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        IsFileTypeSupported.Value.Invoke(filetype)
+
     let DTWAIN_IsFileXferSupported (source: DTWAIN_SOURCE) (lfiletype: LONG) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         IsFileXferSupported.Value.Invoke(source, lfiletype)
@@ -7779,6 +7882,10 @@ module TwainAPI =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         IsOCREngineActivated.Value.Invoke(ocrengine)
 
+    let DTWAIN_IsOCRInterfaceInitialized() : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        IsOCRInterfaceInitialized.Value.Invoke()
+
     let DTWAIN_IsOpenSourcesOnSelect() : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         IsOpenSourcesOnSelect.Value.Invoke()
@@ -7894,6 +8001,10 @@ module TwainAPI =
     let DTWAIN_IsUIOnlySupported (source: DTWAIN_SOURCE) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         IsUIOnlySupported.Value.Invoke(source)
+
+    let DTWAIN_IsWindowMsgNotifyEnabled() : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        IsWindowMsgNotifyEnabled.Value.Invoke()
 
     let DTWAIN_LoadCustomStringResources (slangdll: string) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
@@ -8275,6 +8386,10 @@ module TwainAPI =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         SetCaption.Value.Invoke(source, caption)
 
+    let DTWAIN_SetComponentPath (ncomponent: LONG) (sfilepath: string) : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        SetComponentPath.Value.Invoke(ncomponent, sfilepath)
+
     let DTWAIN_SetCompressionType (source: DTWAIN_SOURCE) (lcompression: LONG) (bsetcurrent: DTWAIN_BOOL) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         SetCompressionType.Value.Invoke(source, lcompression, bsetcurrent)
@@ -8390,6 +8505,14 @@ module TwainAPI =
     let DTWAIN_SetJpegValues (source: DTWAIN_SOURCE) (quality: LONG) (progressive: LONG) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"
         SetJpegValues.Value.Invoke(source, quality, progressive)
+
+    let DTWAIN_SetJpegXLQuality (source: DTWAIN_SOURCE) (quality: LONG) : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        SetJpegXLQuality.Value.Invoke(source, quality)
+
+    let DTWAIN_SetJpegXLThreadCount (threadcount: LONG) : DTWAIN_BOOL =
+        if not IsLoaded then failwith "Call TwainAPI.Load first"
+        SetJpegXLThreadCount.Value.Invoke(threadcount)
 
     let DTWAIN_SetJpegXRValues (source: DTWAIN_SOURCE) (quality: LONG) (progressive: LONG) : DTWAIN_BOOL =
         if not IsLoaded then failwith "Call TwainAPI.Load first"

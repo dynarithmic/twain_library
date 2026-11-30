@@ -23,8 +23,8 @@
     <OptionCompare>Binary</OptionCompare>
     <OptionExplicit>On</OptionExplicit>
     <OptionStrict>Off</OptionStrict>
-    <RootNamespace>VB_FullDemo</RootNamespace>
-    <StartupObject>VB_FullDemo.VB_FullDemo</StartupObject>
+    <RootNamespace>TWAINDemo</RootNamespace>
+    <StartupObject>TWAINDemo.VB_FullDemo</StartupObject>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
     <MyType>WindowsFormsWithCustomSubMain</MyType>
@@ -161,6 +161,10 @@
     <Compile Include="AboutDlg.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="BadCapabilitiesDlg.Designer.vb" />
+    <Compile Include="BadCapabilitiesDlg.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="BarCodesDlg.Designer.vb">
       <DependentUpon>BarCodesDlg.vb</DependentUpon>
     </Compile>
@@ -198,10 +202,22 @@
     <Compile Include="FileTypeDlg.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="GeneralOptionsDlg.Designer.vb">
+      <DependentUpon>GeneralOptionsDlg.vb</DependentUpon>
+    </Compile>
+    <Compile Include="GeneralOptionsDlg.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="LogFileSelectionDlg.Designer.vb">
       <DependentUpon>LogFileSelectionDlg.vb</DependentUpon>
     </Compile>
     <Compile Include="LogFileSelectionDlg.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="PDFOptionsDlg.Designer.vb">
+      <DependentUpon>PDFOptionsDlg.vb</DependentUpon>
+    </Compile>
+    <Compile Include="PDFOptionsDlg.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="SelectSourceByName.Designer.vb">
@@ -234,6 +250,7 @@
     <EmbeddedResource Include="AboutDlg.resx">
       <DependentUpon>AboutDlg.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="BadCapabilitiesDlg.resx" />
     <EmbeddedResource Include="BarCodesDlg.resx">
       <DependentUpon>BarCodesDlg.vb</DependentUpon>
     </EmbeddedResource>
@@ -252,8 +269,14 @@
     <EmbeddedResource Include="FileTypeDlg.resx">
       <DependentUpon>FileTypeDlg.vb</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="GeneralOptionsDlg.resx">
+      <DependentUpon>GeneralOptionsDlg.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="LogFileSelectionDlg.resx">
       <DependentUpon>LogFileSelectionDlg.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="PDFOptionsDlg.resx">
+      <DependentUpon>PDFOptionsDlg.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="SelectSourceByName.resx">
       <DependentUpon>SelectSourceByName.vb</DependentUpon>

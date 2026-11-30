@@ -264,6 +264,7 @@ type DtwainclearbuffersFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
 type DtwainclearerrorbufferFunc = unsafe extern "C" fn() -> i32;
 type DtwainclearpdftextelementsFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainclearpageFunc = unsafe extern "C" fn(*mut c_void) -> i32;
+type DtwaincloseocrinterfaceFunc = unsafe extern "C" fn() -> i32;
 type DtwainclosesourceFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainclosesourceuiFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainconvertdibtobitmapFunc = unsafe extern "C" fn(*mut c_void,*mut c_void) -> *mut c_void;
@@ -302,6 +303,7 @@ type DtwainenablepeekmessageloopFunc = unsafe extern "C" fn(*mut c_void,i32) -> 
 type DtwainenableprinterFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
 type DtwainenablethumbnailFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
 type DtwainenabletripletsnotifyFunc = unsafe extern "C" fn(i32) -> i32;
+type DtwainenablewindowmsgnotifyFunc = unsafe extern "C" fn(i32) -> i32;
 type DtwainendthreadFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainendtwainsessionFunc = unsafe extern "C" fn() -> i32;
 type DtwainenumalarmvolumesFunc = unsafe extern "C" fn(*mut c_void,*mut *mut c_void,i32) -> i32;
@@ -372,6 +374,8 @@ type DtwainenummaxbuffersFunc = unsafe extern "C" fn(*mut c_void,*mut *mut c_voi
 type DtwainenummaxbuffersexFunc = unsafe extern "C" fn(*mut c_void,i32) -> *mut c_void;
 type DtwainenumnoisefiltersFunc = unsafe extern "C" fn(*mut c_void,*mut *mut c_void) -> i32;
 type DtwainenumnoisefiltersexFunc = unsafe extern "C" fn(*mut c_void) -> *mut c_void;
+type DtwainenumocrenginesFunc = unsafe extern "C" fn(*mut *mut c_void) -> i32;
+type DtwainenumocrenginesexFunc = unsafe extern "C" fn() -> *mut c_void;
 type DtwainenumocrinterfacesFunc = unsafe extern "C" fn(*mut *mut c_void) -> i32;
 type DtwainenumocrinterfacesexFunc = unsafe extern "C" fn() -> *mut c_void;
 type DtwainenumocrsupportedcapsFunc = unsafe extern "C" fn(*mut c_void,*mut *mut c_void) -> i32;
@@ -531,6 +535,9 @@ type Dtwaingetcapvaluesex2Func = unsafe extern "C" fn(*mut c_void,i32,i32,i32,i3
 type DtwaingetcaptionFunc = unsafe extern "C" fn(*mut c_void,*mut u16) -> i32;
 type DtwaingetcaptionaFunc = unsafe extern "C" fn(*mut c_void,*mut c_char) -> i32;
 type DtwaingetcaptionwFunc = unsafe extern "C" fn(*mut c_void,*mut u16) -> i32;
+type DtwaingetcomponentpathFunc = unsafe extern "C" fn(i32,*mut u16,i32) -> i32;
+type DtwaingetcomponentpathaFunc = unsafe extern "C" fn(i32,*mut c_char,i32) -> i32;
+type DtwaingetcomponentpathwFunc = unsafe extern "C" fn(i32,*mut u16,i32) -> i32;
 type DtwaingetcompressionsizeFunc = unsafe extern "C" fn(*mut c_void,*mut u32) -> i32;
 type DtwaingetcompressiontypeFunc = unsafe extern "C" fn(*mut c_void,*mut i32,i32) -> i32;
 type DtwaingetcompressiontypeexFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
@@ -556,6 +563,7 @@ type DtwaingetcurrentfilenamewFunc = unsafe extern "C" fn(*mut c_void,*mut u16,i
 type DtwaingetcurrentpagenumFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwaingetcurrentretrycountFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwaingetcurrenttwaintripletFunc = unsafe extern "C" fn(*mut *mut c_void,*mut *mut c_void,*mut i32,*mut i32,*mut i32,*mut i64) -> i32;
+type DtwaingetcurrenttwaintripletexFunc = unsafe extern "C" fn(*mut c_void,*mut c_void,*mut i32,*mut i32,*mut i32,*mut i64) -> i32;
 type DtwaingetcustomdsdataFunc = unsafe extern "C" fn(*mut c_void,*mut u8,u32,*mut u32,i32) -> *mut c_void;
 type DtwaingetdsmfullnameFunc = unsafe extern "C" fn(i32,*mut u16,i32,*mut i32) -> i32;
 type DtwaingetdsmfullnameaFunc = unsafe extern "C" fn(i32,*mut c_char,i32,*mut i32) -> i32;
@@ -620,6 +628,8 @@ type DtwaingetimagelayoutinfoFunc = unsafe extern "C" fn(*mut c_void,i32,*mut i3
 type DtwaingetjobcontrolFunc = unsafe extern "C" fn(*mut c_void,*mut i32,i32) -> i32;
 type DtwaingetjobcontrolexFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
 type DtwaingetjpegvaluesFunc = unsafe extern "C" fn(*mut c_void,*mut i32,*mut i32) -> i32;
+type DtwaingetjpegxlqualityFunc = unsafe extern "C" fn(*mut c_void,*mut i32) -> i32;
+type DtwaingetjpegxlthreadcountFunc = unsafe extern "C" fn() -> i32;
 type DtwaingetjpegxrvaluesFunc = unsafe extern "C" fn(*mut c_void,*mut i32,*mut i32) -> i32;
 type DtwaingetlanguageFunc = unsafe extern "C" fn() -> i32;
 type DtwaingetlastcapenumindicesFunc = unsafe extern "C" fn(*mut c_void,*mut i32,*mut i32) -> i32;
@@ -847,6 +857,7 @@ type DtwainisfeederloadedFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainisfeedersensitiveFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainisfeedersupportedFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainisfilesystemsupportedFunc = unsafe extern "C" fn(*mut c_void) -> i32;
+type DtwainisfiletypesupportedFunc = unsafe extern "C" fn(i32) -> i32;
 type DtwainisfilexfersupportedFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
 type DtwainisgetmessageloopdetectiononFunc = unsafe extern "C" fn() -> i32;
 type DtwainisgetmessageloopenabledFunc = unsafe extern "C" fn(*mut c_void) -> i32;
@@ -884,6 +895,7 @@ type DtwainismemfilexfersupportedFunc = unsafe extern "C" fn(*mut c_void) -> i32
 type DtwainismsgnotifyenabledFunc = unsafe extern "C" fn() -> i32;
 type DtwainisnotifytripletsenabledFunc = unsafe extern "C" fn() -> i32;
 type DtwainisocrengineactivatedFunc = unsafe extern "C" fn(*mut c_void) -> i32;
+type DtwainisocrinterfaceinitializedFunc = unsafe extern "C" fn() -> i32;
 type DtwainisopensourcesonselectFunc = unsafe extern "C" fn() -> i32;
 type DtwainisorientationsupportedFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
 type DtwainisoverscansupportedFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
@@ -914,6 +926,7 @@ type DtwainistwainavailableexwFunc = unsafe extern "C" fn(*mut u16,i32) -> i32;
 type DtwainisuicontrollableFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainisuienabledFunc = unsafe extern "C" fn(*mut c_void) -> i32;
 type DtwainisuionlysupportedFunc = unsafe extern "C" fn(*mut c_void) -> i32;
+type DtwainiswindowmsgnotifyenabledFunc = unsafe extern "C" fn() -> i32;
 type DtwainloadcustomstringresourcesFunc = unsafe extern "C" fn(*const u16) -> i32;
 type DtwainloadcustomstringresourcesaFunc = unsafe extern "C" fn(*const c_char) -> i32;
 type DtwainloadcustomstringresourcesexFunc = unsafe extern "C" fn(*const u16,i32) -> i32;
@@ -1065,6 +1078,9 @@ type Dtwainsetcapvaluesex2Func = unsafe extern "C" fn(*mut c_void,i32,i32,i32,i3
 type DtwainsetcaptionFunc = unsafe extern "C" fn(*mut c_void,*const u16) -> i32;
 type DtwainsetcaptionaFunc = unsafe extern "C" fn(*mut c_void,*const c_char) -> i32;
 type DtwainsetcaptionwFunc = unsafe extern "C" fn(*mut c_void,*const u16) -> i32;
+type DtwainsetcomponentpathFunc = unsafe extern "C" fn(i32,*const u16) -> i32;
+type DtwainsetcomponentpathaFunc = unsafe extern "C" fn(i32,*const c_char) -> i32;
+type DtwainsetcomponentpathwFunc = unsafe extern "C" fn(i32,*const u16) -> i32;
 type DtwainsetcompressiontypeFunc = unsafe extern "C" fn(*mut c_void,i32,i32) -> i32;
 type DtwainsetcontrastFunc = unsafe extern "C" fn(*mut c_void,f64) -> i32;
 type DtwainsetcontraststringFunc = unsafe extern "C" fn(*mut c_void,*const u16) -> i32;
@@ -1110,6 +1126,8 @@ type DtwainsethighlightstringaFunc = unsafe extern "C" fn(*mut c_void,*const c_c
 type DtwainsethighlightstringwFunc = unsafe extern "C" fn(*mut c_void,*const u16) -> i32;
 type DtwainsetjobcontrolFunc = unsafe extern "C" fn(*mut c_void,i32,i32) -> i32;
 type DtwainsetjpegvaluesFunc = unsafe extern "C" fn(*mut c_void,i32,i32) -> i32;
+type DtwainsetjpegxlqualityFunc = unsafe extern "C" fn(*mut c_void,i32) -> i32;
+type DtwainsetjpegxlthreadcountFunc = unsafe extern "C" fn(i32) -> i32;
 type DtwainsetjpegxrvaluesFunc = unsafe extern "C" fn(*mut c_void,i32,i32) -> i32;
 type DtwainsetlanguageFunc = unsafe extern "C" fn(i32) -> i32;
 type DtwainsetlasterrorFunc = unsafe extern "C" fn(i32) -> i32;
@@ -1439,6 +1457,7 @@ pub struct DTwainAPI<'a>
     DTWAIN_ClearErrorBufferFunc: Symbol<'a, DtwainclearerrorbufferFunc>,
     DTWAIN_ClearPDFTextElementsFunc: Symbol<'a, DtwainclearpdftextelementsFunc>,
     DTWAIN_ClearPageFunc: Symbol<'a, DtwainclearpageFunc>,
+    DTWAIN_CloseOCRInterfaceFunc: Symbol<'a, DtwaincloseocrinterfaceFunc>,
     DTWAIN_CloseSourceFunc: Symbol<'a, DtwainclosesourceFunc>,
     DTWAIN_CloseSourceUIFunc: Symbol<'a, DtwainclosesourceuiFunc>,
     DTWAIN_ConvertDIBToBitmapFunc: Symbol<'a, DtwainconvertdibtobitmapFunc>,
@@ -1477,6 +1496,7 @@ pub struct DTwainAPI<'a>
     DTWAIN_EnablePrinterFunc: Symbol<'a, DtwainenableprinterFunc>,
     DTWAIN_EnableThumbnailFunc: Symbol<'a, DtwainenablethumbnailFunc>,
     DTWAIN_EnableTripletsNotifyFunc: Symbol<'a, DtwainenabletripletsnotifyFunc>,
+    DTWAIN_EnableWindowMsgNotifyFunc: Symbol<'a, DtwainenablewindowmsgnotifyFunc>,
     DTWAIN_EndThreadFunc: Symbol<'a, DtwainendthreadFunc>,
     DTWAIN_EndTwainSessionFunc: Symbol<'a, DtwainendtwainsessionFunc>,
     DTWAIN_EnumAlarmVolumesFunc: Symbol<'a, DtwainenumalarmvolumesFunc>,
@@ -1547,6 +1567,8 @@ pub struct DTwainAPI<'a>
     DTWAIN_EnumMaxBuffersExFunc: Symbol<'a, DtwainenummaxbuffersexFunc>,
     DTWAIN_EnumNoiseFiltersFunc: Symbol<'a, DtwainenumnoisefiltersFunc>,
     DTWAIN_EnumNoiseFiltersExFunc: Symbol<'a, DtwainenumnoisefiltersexFunc>,
+    DTWAIN_EnumOCREnginesFunc: Symbol<'a, DtwainenumocrenginesFunc>,
+    DTWAIN_EnumOCREnginesExFunc: Symbol<'a, DtwainenumocrenginesexFunc>,
     DTWAIN_EnumOCRInterfacesFunc: Symbol<'a, DtwainenumocrinterfacesFunc>,
     DTWAIN_EnumOCRInterfacesExFunc: Symbol<'a, DtwainenumocrinterfacesexFunc>,
     DTWAIN_EnumOCRSupportedCapsFunc: Symbol<'a, DtwainenumocrsupportedcapsFunc>,
@@ -1706,6 +1728,9 @@ pub struct DTwainAPI<'a>
     DTWAIN_GetCaptionFunc: Symbol<'a, DtwaingetcaptionFunc>,
     DTWAIN_GetCaptionAFunc: Symbol<'a, DtwaingetcaptionaFunc>,
     DTWAIN_GetCaptionWFunc: Symbol<'a, DtwaingetcaptionwFunc>,
+    DTWAIN_GetComponentPathFunc: Symbol<'a, DtwaingetcomponentpathFunc>,
+    DTWAIN_GetComponentPathAFunc: Symbol<'a, DtwaingetcomponentpathaFunc>,
+    DTWAIN_GetComponentPathWFunc: Symbol<'a, DtwaingetcomponentpathwFunc>,
     DTWAIN_GetCompressionSizeFunc: Symbol<'a, DtwaingetcompressionsizeFunc>,
     DTWAIN_GetCompressionTypeFunc: Symbol<'a, DtwaingetcompressiontypeFunc>,
     DTWAIN_GetCompressionTypeExFunc: Symbol<'a, DtwaingetcompressiontypeexFunc>,
@@ -1731,6 +1756,7 @@ pub struct DTwainAPI<'a>
     DTWAIN_GetCurrentPageNumFunc: Symbol<'a, DtwaingetcurrentpagenumFunc>,
     DTWAIN_GetCurrentRetryCountFunc: Symbol<'a, DtwaingetcurrentretrycountFunc>,
     DTWAIN_GetCurrentTwainTripletFunc: Symbol<'a, DtwaingetcurrenttwaintripletFunc>,
+    DTWAIN_GetCurrentTwainTripletExFunc: Symbol<'a, DtwaingetcurrenttwaintripletexFunc>,
     DTWAIN_GetCustomDSDataFunc: Symbol<'a, DtwaingetcustomdsdataFunc>,
     DTWAIN_GetDSMFullNameFunc: Symbol<'a, DtwaingetdsmfullnameFunc>,
     DTWAIN_GetDSMFullNameAFunc: Symbol<'a, DtwaingetdsmfullnameaFunc>,
@@ -1795,6 +1821,8 @@ pub struct DTwainAPI<'a>
     DTWAIN_GetJobControlFunc: Symbol<'a, DtwaingetjobcontrolFunc>,
     DTWAIN_GetJobControlExFunc: Symbol<'a, DtwaingetjobcontrolexFunc>,
     DTWAIN_GetJpegValuesFunc: Symbol<'a, DtwaingetjpegvaluesFunc>,
+    DTWAIN_GetJpegXLQualityFunc: Symbol<'a, DtwaingetjpegxlqualityFunc>,
+    DTWAIN_GetJpegXLThreadCountFunc: Symbol<'a, DtwaingetjpegxlthreadcountFunc>,
     DTWAIN_GetJpegXRValuesFunc: Symbol<'a, DtwaingetjpegxrvaluesFunc>,
     DTWAIN_GetLanguageFunc: Symbol<'a, DtwaingetlanguageFunc>,
     DTWAIN_GetLastCapEnumIndicesFunc: Symbol<'a, DtwaingetlastcapenumindicesFunc>,
@@ -2022,6 +2050,7 @@ pub struct DTwainAPI<'a>
     DTWAIN_IsFeederSensitiveFunc: Symbol<'a, DtwainisfeedersensitiveFunc>,
     DTWAIN_IsFeederSupportedFunc: Symbol<'a, DtwainisfeedersupportedFunc>,
     DTWAIN_IsFileSystemSupportedFunc: Symbol<'a, DtwainisfilesystemsupportedFunc>,
+    DTWAIN_IsFileTypeSupportedFunc: Symbol<'a, DtwainisfiletypesupportedFunc>,
     DTWAIN_IsFileXferSupportedFunc: Symbol<'a, DtwainisfilexfersupportedFunc>,
     DTWAIN_IsGetMessageLoopDetectionOnFunc: Symbol<'a, DtwainisgetmessageloopdetectiononFunc>,
     DTWAIN_IsGetMessageLoopEnabledFunc: Symbol<'a, DtwainisgetmessageloopenabledFunc>,
@@ -2059,6 +2088,7 @@ pub struct DTwainAPI<'a>
     DTWAIN_IsMsgNotifyEnabledFunc: Symbol<'a, DtwainismsgnotifyenabledFunc>,
     DTWAIN_IsNotifyTripletsEnabledFunc: Symbol<'a, DtwainisnotifytripletsenabledFunc>,
     DTWAIN_IsOCREngineActivatedFunc: Symbol<'a, DtwainisocrengineactivatedFunc>,
+    DTWAIN_IsOCRInterfaceInitializedFunc: Symbol<'a, DtwainisocrinterfaceinitializedFunc>,
     DTWAIN_IsOpenSourcesOnSelectFunc: Symbol<'a, DtwainisopensourcesonselectFunc>,
     DTWAIN_IsOrientationSupportedFunc: Symbol<'a, DtwainisorientationsupportedFunc>,
     DTWAIN_IsOverscanSupportedFunc: Symbol<'a, DtwainisoverscansupportedFunc>,
@@ -2089,6 +2119,7 @@ pub struct DTwainAPI<'a>
     DTWAIN_IsUIControllableFunc: Symbol<'a, DtwainisuicontrollableFunc>,
     DTWAIN_IsUIEnabledFunc: Symbol<'a, DtwainisuienabledFunc>,
     DTWAIN_IsUIOnlySupportedFunc: Symbol<'a, DtwainisuionlysupportedFunc>,
+    DTWAIN_IsWindowMsgNotifyEnabledFunc: Symbol<'a, DtwainiswindowmsgnotifyenabledFunc>,
     DTWAIN_LoadCustomStringResourcesFunc: Symbol<'a, DtwainloadcustomstringresourcesFunc>,
     DTWAIN_LoadCustomStringResourcesAFunc: Symbol<'a, DtwainloadcustomstringresourcesaFunc>,
     DTWAIN_LoadCustomStringResourcesExFunc: Symbol<'a, DtwainloadcustomstringresourcesexFunc>,
@@ -2240,6 +2271,9 @@ pub struct DTwainAPI<'a>
     DTWAIN_SetCaptionFunc: Symbol<'a, DtwainsetcaptionFunc>,
     DTWAIN_SetCaptionAFunc: Symbol<'a, DtwainsetcaptionaFunc>,
     DTWAIN_SetCaptionWFunc: Symbol<'a, DtwainsetcaptionwFunc>,
+    DTWAIN_SetComponentPathFunc: Symbol<'a, DtwainsetcomponentpathFunc>,
+    DTWAIN_SetComponentPathAFunc: Symbol<'a, DtwainsetcomponentpathaFunc>,
+    DTWAIN_SetComponentPathWFunc: Symbol<'a, DtwainsetcomponentpathwFunc>,
     DTWAIN_SetCompressionTypeFunc: Symbol<'a, DtwainsetcompressiontypeFunc>,
     DTWAIN_SetContrastFunc: Symbol<'a, DtwainsetcontrastFunc>,
     DTWAIN_SetContrastStringFunc: Symbol<'a, DtwainsetcontraststringFunc>,
@@ -2285,6 +2319,8 @@ pub struct DTwainAPI<'a>
     DTWAIN_SetHighlightStringWFunc: Symbol<'a, DtwainsethighlightstringwFunc>,
     DTWAIN_SetJobControlFunc: Symbol<'a, DtwainsetjobcontrolFunc>,
     DTWAIN_SetJpegValuesFunc: Symbol<'a, DtwainsetjpegvaluesFunc>,
+    DTWAIN_SetJpegXLQualityFunc: Symbol<'a, DtwainsetjpegxlqualityFunc>,
+    DTWAIN_SetJpegXLThreadCountFunc: Symbol<'a, DtwainsetjpegxlthreadcountFunc>,
     DTWAIN_SetJpegXRValuesFunc: Symbol<'a, DtwainsetjpegxrvaluesFunc>,
     DTWAIN_SetLanguageFunc: Symbol<'a, DtwainsetlanguageFunc>,
     DTWAIN_SetLastErrorFunc: Symbol<'a, DtwainsetlasterrorFunc>,
@@ -2593,6 +2629,7 @@ impl<'a> DTwainAPI<'a>
     pub const DTWAIN_JPEGXR: i32 = 12000;
     pub const DTWAIN_SVG: i32 = 13000;
     pub const DTWAIN_SVGZ: i32 = 13001;
+    pub const DTWAIN_JPEGXL: i32 = 14000;
     pub const DTWAIN_INCHES: i32 = 0;
     pub const DTWAIN_CENTIMETERS: i32 = 1;
     pub const DTWAIN_PICAS: i32 = 2;
@@ -2814,6 +2851,7 @@ impl<'a> DTwainAPI<'a>
     pub const DTWAIN_TN_QUERYUPDATEDIBORIG: i32 = 1308;
     pub const DTWAIN_TN_QUERYUPDATEDIBRESAMPLED: i32 = 1309;
     pub const DTWAIN_TN_PENDINGXFERSRETRIEVED: i32 = 1310;
+    pub const DTWAIN_TN_STRIPALIGNMENTFAILURE: i32 = 1311;
     pub const DTWAIN_PDFOCR_CLEANTEXT1: i32 = 1;
     pub const DTWAIN_PDFOCR_CLEANTEXT2: i32 = 2;
     pub const DTWAIN_MODAL: i32 = 0;
@@ -3176,6 +3214,10 @@ impl<'a> DTwainAPI<'a>
     pub const DTWAIN_ERR_ACTIVE_TWAINSESSION: i32 = -1091;
     pub const DTWAIN_ERR_DSMVERSION_NOTSUPPORTED: i32 = -1092;
     pub const DTWAIN_ERR_TWENUMERATOR_NOTUSED: i32 = -1093;
+    pub const DTWAIN_ERR_JXL_NOTAVAILABLE: i32 = -1094;
+    pub const DTWAIN_ERR_JXL_ALREADYLOADED: i32 = -1095;
+    pub const DTWAIN_ERR_INVALID_PATH: i32 = -1096;
+    pub const DTWAIN_ERR_REGISTERWINDOWMESSAGE: i32 = -1097;
     pub const TWAIN_ERR_LOW_MEMORY: i32 = -1100;
     pub const TWAIN_ERR_FALSE_ALARM: i32 = -1101;
     pub const TWAIN_ERR_BUMMER: i32 = -1102;
@@ -3305,7 +3347,9 @@ impl<'a> DTwainAPI<'a>
     pub const DTWAIN_ERR_OCR_INVALIDPIXELTYPE: i32 = -2105;
     pub const DTWAIN_ERR_OCR_INVALIDBITDEPTH: i32 = -2106;
     pub const DTWAIN_ERR_OCR_RECOGNITIONERROR: i32 = -2107;
-    pub const DTWAIN_ERR_OCR_LAST: i32 = -2108;
+    pub const DTWAIN_ERR_OCR_SHUTDOWNFAILURE: i32 = -2108;
+    pub const DTWAIN_ERR_OCR_INITFAILURE: i32 = -2109;
+    pub const DTWAIN_ERR_OCR_LAST: i32 = -2110;
     pub const DTWAIN_ERR_LAST: i32 = DTwainAPI::DTWAIN_ERR_OCR_LAST;
     pub const DTWAIN_ERR_SOURCE_COULD_NOT_OPEN: i32 = -2500;
     pub const DTWAIN_ERR_SOURCE_COULD_NOT_CLOSE: i32 = -2501;
@@ -4116,6 +4160,9 @@ impl<'a> DTwainAPI<'a>
     pub const DTWAIN_CHECKDLLVERLESSEQ: i32 = 3;
     pub const DTWAIN_CHECKDLLVERGREATEREQ: i32 = 4;
     pub const DTWAIN_RESOURCE_COPYRIGHT: i32 = 9700;
+    pub const DTWAIN_COMPONENT_JPEGXL: i32 = 1;
+    pub const DTWAIN_COMPONENT_RESOURCES: i32 = 2;
+    pub const DTWAIN_COMPONENT_TRANSYMOCR: i32 = 3;
 
     pub fn new(library: &'a Library) -> Result<Self, Box<dyn std::error::Error>>
     {
@@ -4298,6 +4345,7 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_ClearErrorBuffer: Symbol<DtwainclearerrorbufferFunc> = unsafe { library.get(b"DTWAIN_ClearErrorBuffer")? };
         let DTWAIN_ClearPDFTextElements: Symbol<DtwainclearpdftextelementsFunc> = unsafe { library.get(b"DTWAIN_ClearPDFTextElements")? };
         let DTWAIN_ClearPage: Symbol<DtwainclearpageFunc> = unsafe { library.get(b"DTWAIN_ClearPage")? };
+        let DTWAIN_CloseOCRInterface: Symbol<DtwaincloseocrinterfaceFunc> = unsafe { library.get(b"DTWAIN_CloseOCRInterface")? };
         let DTWAIN_CloseSource: Symbol<DtwainclosesourceFunc> = unsafe { library.get(b"DTWAIN_CloseSource")? };
         let DTWAIN_CloseSourceUI: Symbol<DtwainclosesourceuiFunc> = unsafe { library.get(b"DTWAIN_CloseSourceUI")? };
         let DTWAIN_ConvertDIBToBitmap: Symbol<DtwainconvertdibtobitmapFunc> = unsafe { library.get(b"DTWAIN_ConvertDIBToBitmap")? };
@@ -4336,6 +4384,7 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_EnablePrinter: Symbol<DtwainenableprinterFunc> = unsafe { library.get(b"DTWAIN_EnablePrinter")? };
         let DTWAIN_EnableThumbnail: Symbol<DtwainenablethumbnailFunc> = unsafe { library.get(b"DTWAIN_EnableThumbnail")? };
         let DTWAIN_EnableTripletsNotify: Symbol<DtwainenabletripletsnotifyFunc> = unsafe { library.get(b"DTWAIN_EnableTripletsNotify")? };
+        let DTWAIN_EnableWindowMsgNotify: Symbol<DtwainenablewindowmsgnotifyFunc> = unsafe { library.get(b"DTWAIN_EnableWindowMsgNotify")? };
         let DTWAIN_EndThread: Symbol<DtwainendthreadFunc> = unsafe { library.get(b"DTWAIN_EndThread")? };
         let DTWAIN_EndTwainSession: Symbol<DtwainendtwainsessionFunc> = unsafe { library.get(b"DTWAIN_EndTwainSession")? };
         let DTWAIN_EnumAlarmVolumes: Symbol<DtwainenumalarmvolumesFunc> = unsafe { library.get(b"DTWAIN_EnumAlarmVolumes")? };
@@ -4406,6 +4455,8 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_EnumMaxBuffersEx: Symbol<DtwainenummaxbuffersexFunc> = unsafe { library.get(b"DTWAIN_EnumMaxBuffersEx")? };
         let DTWAIN_EnumNoiseFilters: Symbol<DtwainenumnoisefiltersFunc> = unsafe { library.get(b"DTWAIN_EnumNoiseFilters")? };
         let DTWAIN_EnumNoiseFiltersEx: Symbol<DtwainenumnoisefiltersexFunc> = unsafe { library.get(b"DTWAIN_EnumNoiseFiltersEx")? };
+        let DTWAIN_EnumOCREngines: Symbol<DtwainenumocrenginesFunc> = unsafe { library.get(b"DTWAIN_EnumOCREngines")? };
+        let DTWAIN_EnumOCREnginesEx: Symbol<DtwainenumocrenginesexFunc> = unsafe { library.get(b"DTWAIN_EnumOCREnginesEx")? };
         let DTWAIN_EnumOCRInterfaces: Symbol<DtwainenumocrinterfacesFunc> = unsafe { library.get(b"DTWAIN_EnumOCRInterfaces")? };
         let DTWAIN_EnumOCRInterfacesEx: Symbol<DtwainenumocrinterfacesexFunc> = unsafe { library.get(b"DTWAIN_EnumOCRInterfacesEx")? };
         let DTWAIN_EnumOCRSupportedCaps: Symbol<DtwainenumocrsupportedcapsFunc> = unsafe { library.get(b"DTWAIN_EnumOCRSupportedCaps")? };
@@ -4565,6 +4616,9 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_GetCaption: Symbol<DtwaingetcaptionFunc> = unsafe { library.get(b"DTWAIN_GetCaption")? };
         let DTWAIN_GetCaptionA: Symbol<DtwaingetcaptionaFunc> = unsafe { library.get(b"DTWAIN_GetCaptionA")? };
         let DTWAIN_GetCaptionW: Symbol<DtwaingetcaptionwFunc> = unsafe { library.get(b"DTWAIN_GetCaptionW")? };
+        let DTWAIN_GetComponentPath: Symbol<DtwaingetcomponentpathFunc> = unsafe { library.get(b"DTWAIN_GetComponentPath")? };
+        let DTWAIN_GetComponentPathA: Symbol<DtwaingetcomponentpathaFunc> = unsafe { library.get(b"DTWAIN_GetComponentPathA")? };
+        let DTWAIN_GetComponentPathW: Symbol<DtwaingetcomponentpathwFunc> = unsafe { library.get(b"DTWAIN_GetComponentPathW")? };
         let DTWAIN_GetCompressionSize: Symbol<DtwaingetcompressionsizeFunc> = unsafe { library.get(b"DTWAIN_GetCompressionSize")? };
         let DTWAIN_GetCompressionType: Symbol<DtwaingetcompressiontypeFunc> = unsafe { library.get(b"DTWAIN_GetCompressionType")? };
         let DTWAIN_GetCompressionTypeEx: Symbol<DtwaingetcompressiontypeexFunc> = unsafe { library.get(b"DTWAIN_GetCompressionTypeEx")? };
@@ -4590,6 +4644,7 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_GetCurrentPageNum: Symbol<DtwaingetcurrentpagenumFunc> = unsafe { library.get(b"DTWAIN_GetCurrentPageNum")? };
         let DTWAIN_GetCurrentRetryCount: Symbol<DtwaingetcurrentretrycountFunc> = unsafe { library.get(b"DTWAIN_GetCurrentRetryCount")? };
         let DTWAIN_GetCurrentTwainTriplet: Symbol<DtwaingetcurrenttwaintripletFunc> = unsafe { library.get(b"DTWAIN_GetCurrentTwainTriplet")? };
+        let DTWAIN_GetCurrentTwainTripletEx: Symbol<DtwaingetcurrenttwaintripletexFunc> = unsafe { library.get(b"DTWAIN_GetCurrentTwainTripletEx")? };
         let DTWAIN_GetCustomDSData: Symbol<DtwaingetcustomdsdataFunc> = unsafe { library.get(b"DTWAIN_GetCustomDSData")? };
         let DTWAIN_GetDSMFullName: Symbol<DtwaingetdsmfullnameFunc> = unsafe { library.get(b"DTWAIN_GetDSMFullName")? };
         let DTWAIN_GetDSMFullNameA: Symbol<DtwaingetdsmfullnameaFunc> = unsafe { library.get(b"DTWAIN_GetDSMFullNameA")? };
@@ -4654,6 +4709,8 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_GetJobControl: Symbol<DtwaingetjobcontrolFunc> = unsafe { library.get(b"DTWAIN_GetJobControl")? };
         let DTWAIN_GetJobControlEx: Symbol<DtwaingetjobcontrolexFunc> = unsafe { library.get(b"DTWAIN_GetJobControlEx")? };
         let DTWAIN_GetJpegValues: Symbol<DtwaingetjpegvaluesFunc> = unsafe { library.get(b"DTWAIN_GetJpegValues")? };
+        let DTWAIN_GetJpegXLQuality: Symbol<DtwaingetjpegxlqualityFunc> = unsafe { library.get(b"DTWAIN_GetJpegXLQuality")? };
+        let DTWAIN_GetJpegXLThreadCount: Symbol<DtwaingetjpegxlthreadcountFunc> = unsafe { library.get(b"DTWAIN_GetJpegXLThreadCount")? };
         let DTWAIN_GetJpegXRValues: Symbol<DtwaingetjpegxrvaluesFunc> = unsafe { library.get(b"DTWAIN_GetJpegXRValues")? };
         let DTWAIN_GetLanguage: Symbol<DtwaingetlanguageFunc> = unsafe { library.get(b"DTWAIN_GetLanguage")? };
         let DTWAIN_GetLastCapEnumIndices: Symbol<DtwaingetlastcapenumindicesFunc> = unsafe { library.get(b"DTWAIN_GetLastCapEnumIndices")? };
@@ -4881,6 +4938,7 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_IsFeederSensitive: Symbol<DtwainisfeedersensitiveFunc> = unsafe { library.get(b"DTWAIN_IsFeederSensitive")? };
         let DTWAIN_IsFeederSupported: Symbol<DtwainisfeedersupportedFunc> = unsafe { library.get(b"DTWAIN_IsFeederSupported")? };
         let DTWAIN_IsFileSystemSupported: Symbol<DtwainisfilesystemsupportedFunc> = unsafe { library.get(b"DTWAIN_IsFileSystemSupported")? };
+        let DTWAIN_IsFileTypeSupported: Symbol<DtwainisfiletypesupportedFunc> = unsafe { library.get(b"DTWAIN_IsFileTypeSupported")? };
         let DTWAIN_IsFileXferSupported: Symbol<DtwainisfilexfersupportedFunc> = unsafe { library.get(b"DTWAIN_IsFileXferSupported")? };
         let DTWAIN_IsGetMessageLoopDetectionOn: Symbol<DtwainisgetmessageloopdetectiononFunc> = unsafe { library.get(b"DTWAIN_IsGetMessageLoopDetectionOn")? };
         let DTWAIN_IsGetMessageLoopEnabled: Symbol<DtwainisgetmessageloopenabledFunc> = unsafe { library.get(b"DTWAIN_IsGetMessageLoopEnabled")? };
@@ -4918,6 +4976,7 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_IsMsgNotifyEnabled: Symbol<DtwainismsgnotifyenabledFunc> = unsafe { library.get(b"DTWAIN_IsMsgNotifyEnabled")? };
         let DTWAIN_IsNotifyTripletsEnabled: Symbol<DtwainisnotifytripletsenabledFunc> = unsafe { library.get(b"DTWAIN_IsNotifyTripletsEnabled")? };
         let DTWAIN_IsOCREngineActivated: Symbol<DtwainisocrengineactivatedFunc> = unsafe { library.get(b"DTWAIN_IsOCREngineActivated")? };
+        let DTWAIN_IsOCRInterfaceInitialized: Symbol<DtwainisocrinterfaceinitializedFunc> = unsafe { library.get(b"DTWAIN_IsOCRInterfaceInitialized")? };
         let DTWAIN_IsOpenSourcesOnSelect: Symbol<DtwainisopensourcesonselectFunc> = unsafe { library.get(b"DTWAIN_IsOpenSourcesOnSelect")? };
         let DTWAIN_IsOrientationSupported: Symbol<DtwainisorientationsupportedFunc> = unsafe { library.get(b"DTWAIN_IsOrientationSupported")? };
         let DTWAIN_IsOverscanSupported: Symbol<DtwainisoverscansupportedFunc> = unsafe { library.get(b"DTWAIN_IsOverscanSupported")? };
@@ -4948,6 +5007,7 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_IsUIControllable: Symbol<DtwainisuicontrollableFunc> = unsafe { library.get(b"DTWAIN_IsUIControllable")? };
         let DTWAIN_IsUIEnabled: Symbol<DtwainisuienabledFunc> = unsafe { library.get(b"DTWAIN_IsUIEnabled")? };
         let DTWAIN_IsUIOnlySupported: Symbol<DtwainisuionlysupportedFunc> = unsafe { library.get(b"DTWAIN_IsUIOnlySupported")? };
+        let DTWAIN_IsWindowMsgNotifyEnabled: Symbol<DtwainiswindowmsgnotifyenabledFunc> = unsafe { library.get(b"DTWAIN_IsWindowMsgNotifyEnabled")? };
         let DTWAIN_LoadCustomStringResources: Symbol<DtwainloadcustomstringresourcesFunc> = unsafe { library.get(b"DTWAIN_LoadCustomStringResources")? };
         let DTWAIN_LoadCustomStringResourcesA: Symbol<DtwainloadcustomstringresourcesaFunc> = unsafe { library.get(b"DTWAIN_LoadCustomStringResourcesA")? };
         let DTWAIN_LoadCustomStringResourcesEx: Symbol<DtwainloadcustomstringresourcesexFunc> = unsafe { library.get(b"DTWAIN_LoadCustomStringResourcesEx")? };
@@ -5099,6 +5159,9 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_SetCaption: Symbol<DtwainsetcaptionFunc> = unsafe { library.get(b"DTWAIN_SetCaption")? };
         let DTWAIN_SetCaptionA: Symbol<DtwainsetcaptionaFunc> = unsafe { library.get(b"DTWAIN_SetCaptionA")? };
         let DTWAIN_SetCaptionW: Symbol<DtwainsetcaptionwFunc> = unsafe { library.get(b"DTWAIN_SetCaptionW")? };
+        let DTWAIN_SetComponentPath: Symbol<DtwainsetcomponentpathFunc> = unsafe { library.get(b"DTWAIN_SetComponentPath")? };
+        let DTWAIN_SetComponentPathA: Symbol<DtwainsetcomponentpathaFunc> = unsafe { library.get(b"DTWAIN_SetComponentPathA")? };
+        let DTWAIN_SetComponentPathW: Symbol<DtwainsetcomponentpathwFunc> = unsafe { library.get(b"DTWAIN_SetComponentPathW")? };
         let DTWAIN_SetCompressionType: Symbol<DtwainsetcompressiontypeFunc> = unsafe { library.get(b"DTWAIN_SetCompressionType")? };
         let DTWAIN_SetContrast: Symbol<DtwainsetcontrastFunc> = unsafe { library.get(b"DTWAIN_SetContrast")? };
         let DTWAIN_SetContrastString: Symbol<DtwainsetcontraststringFunc> = unsafe { library.get(b"DTWAIN_SetContrastString")? };
@@ -5144,6 +5207,8 @@ impl<'a> DTwainAPI<'a>
         let DTWAIN_SetHighlightStringW: Symbol<DtwainsethighlightstringwFunc> = unsafe { library.get(b"DTWAIN_SetHighlightStringW")? };
         let DTWAIN_SetJobControl: Symbol<DtwainsetjobcontrolFunc> = unsafe { library.get(b"DTWAIN_SetJobControl")? };
         let DTWAIN_SetJpegValues: Symbol<DtwainsetjpegvaluesFunc> = unsafe { library.get(b"DTWAIN_SetJpegValues")? };
+        let DTWAIN_SetJpegXLQuality: Symbol<DtwainsetjpegxlqualityFunc> = unsafe { library.get(b"DTWAIN_SetJpegXLQuality")? };
+        let DTWAIN_SetJpegXLThreadCount: Symbol<DtwainsetjpegxlthreadcountFunc> = unsafe { library.get(b"DTWAIN_SetJpegXLThreadCount")? };
         let DTWAIN_SetJpegXRValues: Symbol<DtwainsetjpegxrvaluesFunc> = unsafe { library.get(b"DTWAIN_SetJpegXRValues")? };
         let DTWAIN_SetLanguage: Symbol<DtwainsetlanguageFunc> = unsafe { library.get(b"DTWAIN_SetLanguage")? };
         let DTWAIN_SetLastError: Symbol<DtwainsetlasterrorFunc> = unsafe { library.get(b"DTWAIN_SetLastError")? };
@@ -5472,6 +5537,7 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_ClearErrorBufferFunc: DTWAIN_ClearErrorBuffer,
             DTWAIN_ClearPDFTextElementsFunc: DTWAIN_ClearPDFTextElements,
             DTWAIN_ClearPageFunc: DTWAIN_ClearPage,
+            DTWAIN_CloseOCRInterfaceFunc: DTWAIN_CloseOCRInterface,
             DTWAIN_CloseSourceFunc: DTWAIN_CloseSource,
             DTWAIN_CloseSourceUIFunc: DTWAIN_CloseSourceUI,
             DTWAIN_ConvertDIBToBitmapFunc: DTWAIN_ConvertDIBToBitmap,
@@ -5510,6 +5576,7 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_EnablePrinterFunc: DTWAIN_EnablePrinter,
             DTWAIN_EnableThumbnailFunc: DTWAIN_EnableThumbnail,
             DTWAIN_EnableTripletsNotifyFunc: DTWAIN_EnableTripletsNotify,
+            DTWAIN_EnableWindowMsgNotifyFunc: DTWAIN_EnableWindowMsgNotify,
             DTWAIN_EndThreadFunc: DTWAIN_EndThread,
             DTWAIN_EndTwainSessionFunc: DTWAIN_EndTwainSession,
             DTWAIN_EnumAlarmVolumesFunc: DTWAIN_EnumAlarmVolumes,
@@ -5580,6 +5647,8 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_EnumMaxBuffersExFunc: DTWAIN_EnumMaxBuffersEx,
             DTWAIN_EnumNoiseFiltersFunc: DTWAIN_EnumNoiseFilters,
             DTWAIN_EnumNoiseFiltersExFunc: DTWAIN_EnumNoiseFiltersEx,
+            DTWAIN_EnumOCREnginesFunc: DTWAIN_EnumOCREngines,
+            DTWAIN_EnumOCREnginesExFunc: DTWAIN_EnumOCREnginesEx,
             DTWAIN_EnumOCRInterfacesFunc: DTWAIN_EnumOCRInterfaces,
             DTWAIN_EnumOCRInterfacesExFunc: DTWAIN_EnumOCRInterfacesEx,
             DTWAIN_EnumOCRSupportedCapsFunc: DTWAIN_EnumOCRSupportedCaps,
@@ -5739,6 +5808,9 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_GetCaptionFunc: DTWAIN_GetCaption,
             DTWAIN_GetCaptionAFunc: DTWAIN_GetCaptionA,
             DTWAIN_GetCaptionWFunc: DTWAIN_GetCaptionW,
+            DTWAIN_GetComponentPathFunc: DTWAIN_GetComponentPath,
+            DTWAIN_GetComponentPathAFunc: DTWAIN_GetComponentPathA,
+            DTWAIN_GetComponentPathWFunc: DTWAIN_GetComponentPathW,
             DTWAIN_GetCompressionSizeFunc: DTWAIN_GetCompressionSize,
             DTWAIN_GetCompressionTypeFunc: DTWAIN_GetCompressionType,
             DTWAIN_GetCompressionTypeExFunc: DTWAIN_GetCompressionTypeEx,
@@ -5764,6 +5836,7 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_GetCurrentPageNumFunc: DTWAIN_GetCurrentPageNum,
             DTWAIN_GetCurrentRetryCountFunc: DTWAIN_GetCurrentRetryCount,
             DTWAIN_GetCurrentTwainTripletFunc: DTWAIN_GetCurrentTwainTriplet,
+            DTWAIN_GetCurrentTwainTripletExFunc: DTWAIN_GetCurrentTwainTripletEx,
             DTWAIN_GetCustomDSDataFunc: DTWAIN_GetCustomDSData,
             DTWAIN_GetDSMFullNameFunc: DTWAIN_GetDSMFullName,
             DTWAIN_GetDSMFullNameAFunc: DTWAIN_GetDSMFullNameA,
@@ -5828,6 +5901,8 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_GetJobControlFunc: DTWAIN_GetJobControl,
             DTWAIN_GetJobControlExFunc: DTWAIN_GetJobControlEx,
             DTWAIN_GetJpegValuesFunc: DTWAIN_GetJpegValues,
+            DTWAIN_GetJpegXLQualityFunc: DTWAIN_GetJpegXLQuality,
+            DTWAIN_GetJpegXLThreadCountFunc: DTWAIN_GetJpegXLThreadCount,
             DTWAIN_GetJpegXRValuesFunc: DTWAIN_GetJpegXRValues,
             DTWAIN_GetLanguageFunc: DTWAIN_GetLanguage,
             DTWAIN_GetLastCapEnumIndicesFunc: DTWAIN_GetLastCapEnumIndices,
@@ -6055,6 +6130,7 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_IsFeederSensitiveFunc: DTWAIN_IsFeederSensitive,
             DTWAIN_IsFeederSupportedFunc: DTWAIN_IsFeederSupported,
             DTWAIN_IsFileSystemSupportedFunc: DTWAIN_IsFileSystemSupported,
+            DTWAIN_IsFileTypeSupportedFunc: DTWAIN_IsFileTypeSupported,
             DTWAIN_IsFileXferSupportedFunc: DTWAIN_IsFileXferSupported,
             DTWAIN_IsGetMessageLoopDetectionOnFunc: DTWAIN_IsGetMessageLoopDetectionOn,
             DTWAIN_IsGetMessageLoopEnabledFunc: DTWAIN_IsGetMessageLoopEnabled,
@@ -6092,6 +6168,7 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_IsMsgNotifyEnabledFunc: DTWAIN_IsMsgNotifyEnabled,
             DTWAIN_IsNotifyTripletsEnabledFunc: DTWAIN_IsNotifyTripletsEnabled,
             DTWAIN_IsOCREngineActivatedFunc: DTWAIN_IsOCREngineActivated,
+            DTWAIN_IsOCRInterfaceInitializedFunc: DTWAIN_IsOCRInterfaceInitialized,
             DTWAIN_IsOpenSourcesOnSelectFunc: DTWAIN_IsOpenSourcesOnSelect,
             DTWAIN_IsOrientationSupportedFunc: DTWAIN_IsOrientationSupported,
             DTWAIN_IsOverscanSupportedFunc: DTWAIN_IsOverscanSupported,
@@ -6122,6 +6199,7 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_IsUIControllableFunc: DTWAIN_IsUIControllable,
             DTWAIN_IsUIEnabledFunc: DTWAIN_IsUIEnabled,
             DTWAIN_IsUIOnlySupportedFunc: DTWAIN_IsUIOnlySupported,
+            DTWAIN_IsWindowMsgNotifyEnabledFunc: DTWAIN_IsWindowMsgNotifyEnabled,
             DTWAIN_LoadCustomStringResourcesFunc: DTWAIN_LoadCustomStringResources,
             DTWAIN_LoadCustomStringResourcesAFunc: DTWAIN_LoadCustomStringResourcesA,
             DTWAIN_LoadCustomStringResourcesExFunc: DTWAIN_LoadCustomStringResourcesEx,
@@ -6273,6 +6351,9 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_SetCaptionFunc: DTWAIN_SetCaption,
             DTWAIN_SetCaptionAFunc: DTWAIN_SetCaptionA,
             DTWAIN_SetCaptionWFunc: DTWAIN_SetCaptionW,
+            DTWAIN_SetComponentPathFunc: DTWAIN_SetComponentPath,
+            DTWAIN_SetComponentPathAFunc: DTWAIN_SetComponentPathA,
+            DTWAIN_SetComponentPathWFunc: DTWAIN_SetComponentPathW,
             DTWAIN_SetCompressionTypeFunc: DTWAIN_SetCompressionType,
             DTWAIN_SetContrastFunc: DTWAIN_SetContrast,
             DTWAIN_SetContrastStringFunc: DTWAIN_SetContrastString,
@@ -6318,6 +6399,8 @@ impl<'a> DTwainAPI<'a>
             DTWAIN_SetHighlightStringWFunc: DTWAIN_SetHighlightStringW,
             DTWAIN_SetJobControlFunc: DTWAIN_SetJobControl,
             DTWAIN_SetJpegValuesFunc: DTWAIN_SetJpegValues,
+            DTWAIN_SetJpegXLQualityFunc: DTWAIN_SetJpegXLQuality,
+            DTWAIN_SetJpegXLThreadCountFunc: DTWAIN_SetJpegXLThreadCount,
             DTWAIN_SetJpegXRValuesFunc: DTWAIN_SetJpegXRValues,
             DTWAIN_SetLanguageFunc: DTWAIN_SetLanguage,
             DTWAIN_SetLastErrorFunc: DTWAIN_SetLastError,
@@ -7186,6 +7269,10 @@ impl<'a> DTwainAPI<'a>
         unsafe { return (self.DTWAIN_ClearPageFunc)(Source);  }
     }
 
+    pub fn DTWAIN_CloseOCRInterface(&self) -> i32 {
+        unsafe { return (self.DTWAIN_CloseOCRInterfaceFunc)();  }
+    }
+
     pub fn DTWAIN_CloseSource(&self, Source: *mut c_void) -> i32 {
         unsafe { return (self.DTWAIN_CloseSourceFunc)(Source);  }
     }
@@ -7336,6 +7423,10 @@ impl<'a> DTwainAPI<'a>
 
     pub fn DTWAIN_EnableTripletsNotify(&self, bSet: i32) -> i32 {
         unsafe { return (self.DTWAIN_EnableTripletsNotifyFunc)(bSet);  }
+    }
+
+    pub fn DTWAIN_EnableWindowMsgNotify(&self, bSet: i32) -> i32 {
+        unsafe { return (self.DTWAIN_EnableWindowMsgNotifyFunc)(bSet);  }
     }
 
     pub fn DTWAIN_EndThread(&self, DLLHandle: *mut c_void) -> i32 {
@@ -7616,6 +7707,14 @@ impl<'a> DTwainAPI<'a>
 
     pub fn DTWAIN_EnumNoiseFiltersEx(&self, Source: *mut c_void) -> *mut c_void {
         unsafe { return (self.DTWAIN_EnumNoiseFiltersExFunc)(Source);  }
+    }
+
+    pub fn DTWAIN_EnumOCREngines(&self, OCRInterfaces: *mut *mut c_void) -> i32 {
+        unsafe { return (self.DTWAIN_EnumOCREnginesFunc)(OCRInterfaces);  }
+    }
+
+    pub fn DTWAIN_EnumOCREnginesEx(&self) -> *mut c_void {
+        unsafe { return (self.DTWAIN_EnumOCREnginesExFunc)();  }
     }
 
     pub fn DTWAIN_EnumOCRInterfaces(&self, OCRInterfaces: *mut *mut c_void) -> i32 {
@@ -8254,6 +8353,18 @@ impl<'a> DTwainAPI<'a>
         unsafe { return (self.DTWAIN_GetCaptionWFunc)(Source, Caption);  }
     }
 
+    pub fn DTWAIN_GetComponentPath(&self, nComponent: i32, lpszOut: *mut u16, nSize: i32) -> i32 {
+        unsafe { return (self.DTWAIN_GetComponentPathFunc)(nComponent, lpszOut, nSize);  }
+    }
+
+    pub fn DTWAIN_GetComponentPathA(&self, nComponent: i32, lpszOut: *mut c_char, nSize: i32) -> i32 {
+        unsafe { return (self.DTWAIN_GetComponentPathAFunc)(nComponent, lpszOut, nSize);  }
+    }
+
+    pub fn DTWAIN_GetComponentPathW(&self, nComponent: i32, lpszOut: *mut u16, nSize: i32) -> i32 {
+        unsafe { return (self.DTWAIN_GetComponentPathWFunc)(nComponent, lpszOut, nSize);  }
+    }
+
     pub fn DTWAIN_GetCompressionSize(&self, Source: *mut c_void, lBytes: *mut u32) -> i32 {
         unsafe { return (self.DTWAIN_GetCompressionSizeFunc)(Source, lBytes);  }
     }
@@ -8352,6 +8463,10 @@ impl<'a> DTwainAPI<'a>
 
     pub fn DTWAIN_GetCurrentTwainTriplet(&self, pAppID: *mut *mut c_void, pSourceID: *mut *mut c_void, lpDG: *mut i32, lpDAT: *mut i32, lpMsg: *mut i32, lpMemRef: *mut i64) -> i32 {
         unsafe { return (self.DTWAIN_GetCurrentTwainTripletFunc)(pAppID, pSourceID, lpDG, lpDAT, lpMsg, lpMemRef);  }
+    }
+
+    pub fn DTWAIN_GetCurrentTwainTripletEx(&self, pAppID: *mut c_void, pSourceID: *mut c_void, lpDG: *mut i32, lpDAT: *mut i32, lpMsg: *mut i32, lpMemRef: *mut i64) -> i32 {
+        unsafe { return (self.DTWAIN_GetCurrentTwainTripletExFunc)(pAppID, pSourceID, lpDG, lpDAT, lpMsg, lpMemRef);  }
     }
 
     pub fn DTWAIN_GetCustomDSData(&self, Source: *mut c_void, Data: *mut u8, dSize: u32, pActualSize: *mut u32, nFlags: i32) -> *mut c_void {
@@ -8608,6 +8723,14 @@ impl<'a> DTwainAPI<'a>
 
     pub fn DTWAIN_GetJpegValues(&self, Source: *mut c_void, pQuality: *mut i32, Progressive: *mut i32) -> i32 {
         unsafe { return (self.DTWAIN_GetJpegValuesFunc)(Source, pQuality, Progressive);  }
+    }
+
+    pub fn DTWAIN_GetJpegXLQuality(&self, Source: *mut c_void, pQuality: *mut i32) -> i32 {
+        unsafe { return (self.DTWAIN_GetJpegXLQualityFunc)(Source, pQuality);  }
+    }
+
+    pub fn DTWAIN_GetJpegXLThreadCount(&self) -> i32 {
+        unsafe { return (self.DTWAIN_GetJpegXLThreadCountFunc)();  }
     }
 
     pub fn DTWAIN_GetJpegXRValues(&self, Source: *mut c_void, pQuality: *mut i32, Progressive: *mut i32) -> i32 {
@@ -9518,6 +9641,10 @@ impl<'a> DTwainAPI<'a>
         unsafe { return (self.DTWAIN_IsFileSystemSupportedFunc)(Source);  }
     }
 
+    pub fn DTWAIN_IsFileTypeSupported(&self, fileType: i32) -> i32 {
+        unsafe { return (self.DTWAIN_IsFileTypeSupportedFunc)(fileType);  }
+    }
+
     pub fn DTWAIN_IsFileXferSupported(&self, Source: *mut c_void, lFileType: i32) -> i32 {
         unsafe { return (self.DTWAIN_IsFileXferSupportedFunc)(Source, lFileType);  }
     }
@@ -9666,6 +9793,10 @@ impl<'a> DTwainAPI<'a>
         unsafe { return (self.DTWAIN_IsOCREngineActivatedFunc)(OCREngine);  }
     }
 
+    pub fn DTWAIN_IsOCRInterfaceInitialized(&self) -> i32 {
+        unsafe { return (self.DTWAIN_IsOCRInterfaceInitializedFunc)();  }
+    }
+
     pub fn DTWAIN_IsOpenSourcesOnSelect(&self) -> i32 {
         unsafe { return (self.DTWAIN_IsOpenSourcesOnSelectFunc)();  }
     }
@@ -9784,6 +9915,10 @@ impl<'a> DTwainAPI<'a>
 
     pub fn DTWAIN_IsUIOnlySupported(&self, Source: *mut c_void) -> i32 {
         unsafe { return (self.DTWAIN_IsUIOnlySupportedFunc)(Source);  }
+    }
+
+    pub fn DTWAIN_IsWindowMsgNotifyEnabled(&self) -> i32 {
+        unsafe { return (self.DTWAIN_IsWindowMsgNotifyEnabledFunc)();  }
     }
 
     pub fn DTWAIN_LoadCustomStringResources(&self, sLangDLL: *const u16) -> i32 {
@@ -10390,6 +10525,18 @@ impl<'a> DTwainAPI<'a>
         unsafe { return (self.DTWAIN_SetCaptionWFunc)(Source, Caption);  }
     }
 
+    pub fn DTWAIN_SetComponentPath(&self, nComponent: i32, sFilePath: *const u16) -> i32 {
+        unsafe { return (self.DTWAIN_SetComponentPathFunc)(nComponent, sFilePath);  }
+    }
+
+    pub fn DTWAIN_SetComponentPathA(&self, nComponent: i32, szFilePath: *const c_char) -> i32 {
+        unsafe { return (self.DTWAIN_SetComponentPathAFunc)(nComponent, szFilePath);  }
+    }
+
+    pub fn DTWAIN_SetComponentPathW(&self, nComponent: i32, sFilePath: *const u16) -> i32 {
+        unsafe { return (self.DTWAIN_SetComponentPathWFunc)(nComponent, sFilePath);  }
+    }
+
     pub fn DTWAIN_SetCompressionType(&self, Source: *mut c_void, lCompression: i32, bSetCurrent: i32) -> i32 {
         unsafe { return (self.DTWAIN_SetCompressionTypeFunc)(Source, lCompression, bSetCurrent);  }
     }
@@ -10568,6 +10715,14 @@ impl<'a> DTwainAPI<'a>
 
     pub fn DTWAIN_SetJpegValues(&self, Source: *mut c_void, Quality: i32, Progressive: i32) -> i32 {
         unsafe { return (self.DTWAIN_SetJpegValuesFunc)(Source, Quality, Progressive);  }
+    }
+
+    pub fn DTWAIN_SetJpegXLQuality(&self, Source: *mut c_void, Quality: i32) -> i32 {
+        unsafe { return (self.DTWAIN_SetJpegXLQualityFunc)(Source, Quality);  }
+    }
+
+    pub fn DTWAIN_SetJpegXLThreadCount(&self, ThreadCount: i32) -> i32 {
+        unsafe { return (self.DTWAIN_SetJpegXLThreadCountFunc)(ThreadCount);  }
     }
 
     pub fn DTWAIN_SetJpegXRValues(&self, Source: *mut c_void, Quality: i32, Progressive: i32) -> i32 {

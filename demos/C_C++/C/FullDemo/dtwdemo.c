@@ -29,6 +29,7 @@ ATOM                MyRegisterClass(HINSTANCE hInstance);
 BOOL                InitInstance(HINSTANCE, int);
 LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
 LRESULT CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
+LRESULT CALLBACK DisplayOptionsProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 
 
 // Global Variables
@@ -49,8 +50,8 @@ void EnableSourceItems(BOOL bEnable);
 void EnableSelectSourceItems(BOOL bEnable);
 void EnableAllMenuItems(BOOL bEnable);
 void EnableBarcodeMenuItem(DTWAIN_SOURCE source);
-DTWAIN_SOURCE DisplayGetNameDlg();
-DTWAIN_SOURCE DisplayCustomDlg();
+DTWAIN_SOURCE DisplayGetNameDlg(LONG* result);
+DTWAIN_SOURCE DisplayCustomDlg(LONG* result);
 void DisplaySourceProps();
 void SetCaptionToSourceName();
 void AcquireNative();
@@ -68,6 +69,7 @@ void DisplayBlankThresholdOptions();
 void DisableFileXFerSubItems();
 BOOL IsAcquirePDFEncrypted(int PDFType);
 BOOL IsAcquirePDF(int PDFType);
+void DisplayOptions();
 
 INT_PTR DisplayGetFileNameDlg();
 INT_PTR DisplayPDFOptionsDlg(BOOL bUseEncryption);
@@ -94,6 +96,7 @@ LRESULT CALLBACK DisplayTestCapProc(HWND hDlg, UINT message, WPARAM wParam, LPAR
 LRESULT CALLBACK EnterFileNameProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 LRESULT CALLBACK PDFSettingsProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
 INT_PTR DisplayOneDibPage(HINSTANCE hInstance, HANDLE hDib, UINT resID, HWND wndHandle);
+void PromptUserToCorrectJxlInstallation();
 
 
 // File types structure
@@ -179,11 +182,12 @@ AllFileTypes g_allDTWAINFileTypes[] = {
         {IDM_ACQUIREFILE_DCX                    ,  DTWAIN_DCX },
         {IDM_ACQUIREFILE_ENHANCEDMETAFILE       ,  DTWAIN_EMF },
         {IDM_ACQUIREFILE_GIF                    ,  DTWAIN_GIF },
-        {IDM_ACQUIREFILE_ICO                    ,  DTWAIN_ICO_RESIZED },
+        {IDM_ACQUIREFILE_ICO                    ,  DTWAIN_ICO },
         {IDM_ACQUIREFILE_ICOVISTA               ,  DTWAIN_ICO_VISTA },
         {IDM_ACQUIREFILE_JPEG                   ,  DTWAIN_JPEG },
         {IDM_ACQUIREFILE_JPEG2000               ,  DTWAIN_JPEG2000 },
         {IDM_ACQUIREFILE_JPEGXR                 ,  DTWAIN_JPEGXR },
+        {IDM_ACQUIREFILE_JPEGXL                 ,  DTWAIN_JPEGXL },
         {IDM_ACQUIREFILE_PAINTSHOP              ,  DTWAIN_PSD },
         {IDM_ACQUIREFILE_PCX                    ,  DTWAIN_PCX },
         {IDM_ACQUIREFILE_PDF                    ,  DTWAIN_PDFMULTI },
@@ -217,7 +221,7 @@ const UINT nFirstAcquireSourceID = IDM_ACQUIREFILESOURCE_WINDOWSBMP;
 const UINT nLastAcquireSourceID = IDM_ACQUIREFILESOURCE_DEJAVU;
 
 const UINT nFirstAcquireFileID = IDM_ACQUIREFILE_BIGTIFF_NOCOMPRESSION;
-const UINT nLastAcquireFileID = IDM_ACQUIREFILE_PDF_ASCII85;
+const UINT nLastAcquireFileID = IDM_ACQUIREFILE_JPEGXL;
 const UINT numDTWAINFileTypes = sizeof(g_allDTWAINFileTypes) / sizeof(g_allDTWAINFileTypes[0]);
 
 
@@ -238,6 +242,7 @@ UINT g_AllMenuItems[] = { IDM_SELECT_SOURCE,
                           IDM_SHOW_BARCODEINFO };
 
 TCHAR g_CustomLanguage[256];
+TCHAR g_JPEGXLPath[_MAX_PATH];
 
 DTWAIN_PDFTEXTELEMENT g_PDFTextElement;
 int g_BlankThresholdPct = 98;
@@ -253,6 +258,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
         MessageBoxA(NULL, TWAINDLLS " was not found!\r\nExiting...", "Error", MB_ICONSTOP);
         return FALSE;
     }
+
 
     // Initialize global strings
     LoadString(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
@@ -283,15 +289,17 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
             return 0;
     }
 
-    LONG major, minor, versiontype, patch;
-    DTWAIN_GetVersionEx(&major, &minor, &versiontype, &patch);
+    g_JPEGXLPath[0] = 0;
 
     DTWAIN_SetAppInfoA("1.0","Demo Program Menu", "Demo Program Family", "Demo Program Name");
 
     /* Allow DTWAIN messages to be sent directly to our Window proc */
     DTWAIN_StartTwainSession(g_hWnd, NULL);
-    // DTWAIN_SetTwainMode(DTWAIN_MODELESS);
+
     DTWAIN_EnableMsgNotify(TRUE);
+
+    /* Enable the OCR interface */
+    DTWAIN_InitOCRInterface();
 
     /* Also allow DTWAIN messages to be sent to our callback */
     DTWAIN_SetCallback(TwainCallbackProc,0);
@@ -386,7 +394,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             wmId    = LOWORD(wParam);
             wmEvent = HIWORD(wParam);
 
-            /* See if the acquisition is to a file using source mode */
             UINT i;
             if (wmId >= nFirstAcquireSourceID && wmId <= nLastAcquireFileID)
             {
@@ -396,6 +403,32 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                     {
                         EnableAllMenuItems(FALSE);
                         g_FileType = g_allDTWAINFileTypes[i].dtwainType;
+
+                        /* If JPEG-XL, make sure that the JPEG-XL components are installed */
+                        if ( g_FileType == DTWAIN_JPEGXL )
+                        {
+                            if ( !DTWAIN_IsFileTypeSupported(DTWAIN_JPEGXL) )
+                            {
+                                // Display a dialog explaining that the JPEG XL
+                                // components are unavailable.
+                                PromptUserToCorrectJxlInstallation();
+                                EnableAllMenuItems(TRUE);
+                                return 0;
+                            }
+                        }
+                        else
+                        /* Check if TEXT type is acquired */
+                        if ( g_FileType == DTWAIN_TEXTMULTI )
+                        {
+                            /* Initialize the OCR engine if it's available */
+                            if (!DTWAIN_IsFileTypeSupported(DTWAIN_TEXTMULTI) )
+                            {
+                                MessageBox(g_hWnd, _T("Text mode requires OCR engine installed"), _T("No OCR engines detected"), MB_ICONSTOP);
+                                EnableAllMenuItems(TRUE);
+                                return 0;
+                            }
+                        }
+
                         AcquireFile(g_allDTWAINFileTypes[i].resourceId < nFirstAcquireFileID, 
                                               g_allDTWAINFileTypes[i].resourceId, 
                                               g_allDTWAINFileTypes[i].dtwainType);
@@ -412,6 +445,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                 case IDM_ABOUT:
                    DialogBox(hInst, (LPCTSTR)IDD_ABOUTBOX, hWnd, (DLGPROC)About);
                    break;
+
+                case IDM_HELP_OPTIONS:
+                    DisplayOptions();
+                    break;
 
                 case IDM_SELECT_SOURCE:
                 case IDM_SELECT_SOURCE_BY_NAME:
@@ -596,6 +633,7 @@ BOOL IsMenuItemEnabled(UINT resID)
 void SelectTheSource(int nWhich)
 {
     DTWAIN_SOURCE tempSource=NULL;
+    LONG customSelectionRetCode = 0;
     if ( g_CurrentSource )
     {
         int nReturn = MessageBox(g_hWnd, _T("For this demo, only one Source can be opened.\r\n")
@@ -625,11 +663,11 @@ void SelectTheSource(int nWhich)
         break;
 
         case IDM_SELECT_SOURCE_BY_NAME:
-            tempSource = DisplayGetNameDlg();
+            tempSource = DisplayGetNameDlg(&customSelectionRetCode);
         break;
 
         case IDM_SELECT_SOURCE_CUSTOM:
-            tempSource = DisplayCustomDlg();
+            tempSource = DisplayCustomDlg(&customSelectionRetCode);
         break;
     }
     EnableSelectSourceItems(TRUE);
@@ -665,11 +703,24 @@ void SelectTheSource(int nWhich)
         DisableFileXFerSubItems();
 
         LONG lastError = DTWAIN_GetLastError();
-        wchar_t szCancelMsg[256];
+        if ( lastError == DTWAIN_ERR_SOURCESELECTION_CANCELED || customSelectionRetCode == IDCANCEL)
+        {
+            lastError = DTWAIN_ERR_SOURCESELECTION_CANCELED;
+            TCHAR sMsg[1024];
+            LONG len = DTWAIN_GetErrorString(lastError, sMsg, 1024);
+            if ( len == 0 )
+                MessageBox(g_hWnd, _T("Source selection cancelled"),_T("Information"), MB_ICONINFORMATION);
+            else
+                MessageBox(g_hWnd, sMsg,_T("Information"), MB_ICONINFORMATION);
+        }
+        else
+        {
+            wchar_t szCancelMsg[256];
 
-        // We will use the wide version, to ensure we get the proper UTF-8 string
-        DTWAIN_GetErrorStringW(lastError, szCancelMsg, 256);
-        MessageBoxW(g_hWnd, szCancelMsg, L"Information", MB_ICONSTOP);
+            // We will use the wide version, to ensure we get the proper UTF-8 string
+            DTWAIN_GetErrorStringW(lastError, szCancelMsg, 256);
+            MessageBoxW(g_hWnd, szCancelMsg, L"Information", MB_ICONSTOP);
+        }
     }
 }
 
@@ -811,6 +862,12 @@ void AcquireFile(BOOL bUseSource, LONG resourceID, LONG fileType)
 
     if (IsAcquirePDFEncrypted(resourceID))
     {
+        /* Set all encryption / encoding options to "off" */
+        DTWAIN_SetPDFEncryptionA(g_CurrentSource, FALSE, NULL, NULL, 0, 0);
+        DTWAIN_SetPDFAESEncryption(g_CurrentSource, DTWAIN_PDF_AES128, FALSE);
+        DTWAIN_SetPDFAESEncryption(g_CurrentSource, DTWAIN_PDF_AES256, FALSE);
+        DTWAIN_SetPDFASCIICompression(g_CurrentSource, FALSE);
+
         BOOL bUseStrong = FALSE;
         switch (resourceID)
         {
@@ -850,19 +907,10 @@ void AcquireFile(BOOL bUseSource, LONG resourceID, LONG fileType)
     /* Check if TEXT type is acquired */
     if ( fileType == DTWAIN_TEXTMULTI )
     {
-        /* Initialize the OCR engine if it's available */
-        if (!DTWAIN_InitOCRInterface() )
+        if ( !DTWAIN_SelectDefaultOCREngine() )
         {
-            MessageBox(g_hWnd, _T("Text mode requires OCR engine installed"), _T("No OCR engines detected"), MB_ICONSTOP);
+            MessageBox(g_hWnd, _T("OCR engine could not be selected"), _T("OCR engine error"), MB_ICONSTOP);
             return;
-        }
-        else
-        {
-            if ( !DTWAIN_SelectDefaultOCREngine() )
-            {
-                MessageBox(g_hWnd, _T("OCR engine could not be selected"), _T("OCR engine error"), MB_ICONSTOP);
-                return;
-            }
         }
     }
 
@@ -905,10 +953,10 @@ void AcquireFile(BOOL bUseSource, LONG resourceID, LONG fileType)
 }
 
 
-DTWAIN_SOURCE DisplayGetNameDlg()
+DTWAIN_SOURCE DisplayGetNameDlg(LONG *result)
 {
     g_NamedSource = NULL;
-    DialogBox(g_hInstance, (LPCTSTR)IDD_dlgEnterSourceName, g_hWnd, (DLGPROC)EnterSourceNameProc);
+    *result = DialogBox(g_hInstance, (LPCTSTR)IDD_dlgEnterSourceName, g_hWnd, (DLGPROC)EnterSourceNameProc);
     return g_NamedSource;
 }
 
@@ -933,11 +981,19 @@ void DisplayBarCodeInfo()
     DialogBox(g_hInstance, (LPCTSTR)IDD_dlgBarCodes, g_hWnd, (DLGPROC)DisplayBarCodeInfoProc);
 }
 
-DTWAIN_SOURCE DisplayCustomDlg()
+DTWAIN_SOURCE DisplayCustomDlg(LONG* result)
 {
     g_NamedSource = NULL;
-    DialogBox(g_hInstance, (LPCTSTR)IDD_dlgSelectCustom, g_hWnd, (DLGPROC)DisplayCustomSelectProc);
+    *result = DialogBox(g_hInstance, (LPCTSTR)IDD_dlgSelectCustom, g_hWnd, (DLGPROC)DisplayCustomSelectProc);
     return g_NamedSource;
+}
+
+void DisplayOptions()
+{
+    if ( DialogBox(g_hInstance, (LPCTSTR)IDD_dlgOptions, g_hWnd, (DLGPROC)DisplayOptionsProc) == IDOK)
+    {
+        DTWAIN_SetComponentPath(DTWAIN_COMPONENT_JPEGXL, g_JPEGXLPath);
+    }
 }
 
 void DisplaySourceProps()
@@ -953,7 +1009,7 @@ void DisplayBlankThresholdOptions()
 
 void DisplayLoggingOptions()
 {
-    LONG LogFlags = DTWAIN_LOG_ALL &~ (DTWAIN_LOG_ISTWAINMSG | DTWAIN_LOG_USEFILE | DTWAIN_LOG_DEBUGMONITOR | DTWAIN_LOG_CONSOLE);
+    LONG LogFlags = DTWAIN_LOG_ALL &~ (DTWAIN_LOG_ISTWAINMSG | DTWAIN_LOG_DECODE_TWEVENT | DTWAIN_LOG_USEFILE | DTWAIN_LOG_DEBUGMONITOR | DTWAIN_LOG_CONSOLE);
     if ( DialogBox(g_hInstance, (LPCTSTR)IDD_dlgDebug, g_hWnd, (DLGPROC)DisplayLoggingProc) == IDOK )
     {
         // Make sure we make this exclusive by turning off all logging
@@ -1427,6 +1483,46 @@ LRESULT CALLBACK DisplayBarCodeInfoProc(HWND hDlg, UINT message, WPARAM wParam, 
     return FALSE;
 }
 
+LRESULT CALLBACK DisplayOptionsProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
+{
+    switch (message)
+    {
+        case WM_INITDIALOG:
+        {
+            /* Populate the JPEG-XL path edit control */
+            HWND hWndJXLPath = GetDlgItem(hDlg, IDC_edJXLPath);
+            SetWindowText(hWndJXLPath, g_JPEGXLPath);
+            return TRUE;
+        }
+        break;
+        case WM_COMMAND:
+        {
+            int nControl = LOWORD(wParam);
+            int nNotification = HIWORD(wParam);
+
+            switch (nControl)
+            {
+               /* Quit the dialog */
+                case IDOK:
+                {
+                    HWND hWndJXLPath = GetDlgItem(hDlg, IDC_edJXLPath);
+                    GetWindowText(hWndJXLPath, g_JPEGXLPath, _MAX_PATH);
+                    EndDialog(hDlg, LOWORD(wParam));
+                    return TRUE;
+                }
+                break;
+
+                case IDCANCEL:
+                    EndDialog(hDlg, LOWORD(wParam));
+                    return TRUE;
+                    break;
+            }
+        }
+        break;
+    }
+    return FALSE;
+}
+
 LRESULT CALLBACK DisplayCustomSelectProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
     switch (message)
@@ -1486,7 +1582,7 @@ LRESULT CALLBACK DisplayCustomSelectProc(HWND hDlg, UINT message, WPARAM wParam,
                     if ( tempSource )
                     {
                         g_NamedSource = tempSource;
-                        EndDialog(hDlg, 1);
+                        EndDialog(hDlg, LOWORD(wParam));
                     }
                     else
                     {
@@ -1606,6 +1702,12 @@ void WaitLoop()
             }
         }
     }
+}
+
+void PromptUserToCorrectJxlInstallation()
+{
+    MessageBox(g_hWnd, _T("JPEG-XL library not found or one or more JPEG-XL dependencies were not found.\r\n\r\nPlease install JPEG-XL components now (choose Help -> Options...) and select JPEG-XL again..."), 
+             _T("JPEG-XL error"), MB_OKCANCEL);
 }
 
 LRESULT CALLBACK TwainCallbackProc(WPARAM wParam, LPARAM lParam, LONG_PTR UserData)

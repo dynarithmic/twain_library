@@ -314,6 +314,7 @@ class DTWAINAPI
    attr_reader :DTWAIN_ClearErrorBuffer
    attr_reader :DTWAIN_ClearPDFTextElements
    attr_reader :DTWAIN_ClearPage
+   attr_reader :DTWAIN_CloseOCRInterface
    attr_reader :DTWAIN_CloseSource
    attr_reader :DTWAIN_CloseSourceUI
    attr_reader :DTWAIN_ConvertDIBToBitmap
@@ -352,6 +353,7 @@ class DTWAINAPI
    attr_reader :DTWAIN_EnablePrinter
    attr_reader :DTWAIN_EnableThumbnail
    attr_reader :DTWAIN_EnableTripletsNotify
+   attr_reader :DTWAIN_EnableWindowMsgNotify
    attr_reader :DTWAIN_EndThread
    attr_reader :DTWAIN_EndTwainSession
    attr_reader :DTWAIN_EnumAlarmVolumes
@@ -422,6 +424,8 @@ class DTWAINAPI
    attr_reader :DTWAIN_EnumMaxBuffersEx
    attr_reader :DTWAIN_EnumNoiseFilters
    attr_reader :DTWAIN_EnumNoiseFiltersEx
+   attr_reader :DTWAIN_EnumOCREngines
+   attr_reader :DTWAIN_EnumOCREnginesEx
    attr_reader :DTWAIN_EnumOCRInterfaces
    attr_reader :DTWAIN_EnumOCRInterfacesEx
    attr_reader :DTWAIN_EnumOCRSupportedCaps
@@ -581,6 +585,9 @@ class DTWAINAPI
    attr_reader :DTWAIN_GetCaption
    attr_reader :DTWAIN_GetCaptionA
    attr_reader :DTWAIN_GetCaptionW
+   attr_reader :DTWAIN_GetComponentPath
+   attr_reader :DTWAIN_GetComponentPathA
+   attr_reader :DTWAIN_GetComponentPathW
    attr_reader :DTWAIN_GetCompressionSize
    attr_reader :DTWAIN_GetCompressionType
    attr_reader :DTWAIN_GetCompressionTypeEx
@@ -606,6 +613,7 @@ class DTWAINAPI
    attr_reader :DTWAIN_GetCurrentPageNum
    attr_reader :DTWAIN_GetCurrentRetryCount
    attr_reader :DTWAIN_GetCurrentTwainTriplet
+   attr_reader :DTWAIN_GetCurrentTwainTripletEx
    attr_reader :DTWAIN_GetCustomDSData
    attr_reader :DTWAIN_GetDSMFullName
    attr_reader :DTWAIN_GetDSMFullNameA
@@ -670,6 +678,8 @@ class DTWAINAPI
    attr_reader :DTWAIN_GetJobControl
    attr_reader :DTWAIN_GetJobControlEx
    attr_reader :DTWAIN_GetJpegValues
+   attr_reader :DTWAIN_GetJpegXLQuality
+   attr_reader :DTWAIN_GetJpegXLThreadCount
    attr_reader :DTWAIN_GetJpegXRValues
    attr_reader :DTWAIN_GetLanguage
    attr_reader :DTWAIN_GetLastCapEnumIndices
@@ -897,6 +907,7 @@ class DTWAINAPI
    attr_reader :DTWAIN_IsFeederSensitive
    attr_reader :DTWAIN_IsFeederSupported
    attr_reader :DTWAIN_IsFileSystemSupported
+   attr_reader :DTWAIN_IsFileTypeSupported
    attr_reader :DTWAIN_IsFileXferSupported
    attr_reader :DTWAIN_IsGetMessageLoopDetectionOn
    attr_reader :DTWAIN_IsGetMessageLoopEnabled
@@ -934,6 +945,7 @@ class DTWAINAPI
    attr_reader :DTWAIN_IsMsgNotifyEnabled
    attr_reader :DTWAIN_IsNotifyTripletsEnabled
    attr_reader :DTWAIN_IsOCREngineActivated
+   attr_reader :DTWAIN_IsOCRInterfaceInitialized
    attr_reader :DTWAIN_IsOpenSourcesOnSelect
    attr_reader :DTWAIN_IsOrientationSupported
    attr_reader :DTWAIN_IsOverscanSupported
@@ -964,6 +976,7 @@ class DTWAINAPI
    attr_reader :DTWAIN_IsUIControllable
    attr_reader :DTWAIN_IsUIEnabled
    attr_reader :DTWAIN_IsUIOnlySupported
+   attr_reader :DTWAIN_IsWindowMsgNotifyEnabled
    attr_reader :DTWAIN_LoadCustomStringResources
    attr_reader :DTWAIN_LoadCustomStringResourcesA
    attr_reader :DTWAIN_LoadCustomStringResourcesEx
@@ -1115,6 +1128,9 @@ class DTWAINAPI
    attr_reader :DTWAIN_SetCaption
    attr_reader :DTWAIN_SetCaptionA
    attr_reader :DTWAIN_SetCaptionW
+   attr_reader :DTWAIN_SetComponentPath
+   attr_reader :DTWAIN_SetComponentPathA
+   attr_reader :DTWAIN_SetComponentPathW
    attr_reader :DTWAIN_SetCompressionType
    attr_reader :DTWAIN_SetContrast
    attr_reader :DTWAIN_SetContrastString
@@ -1160,6 +1176,8 @@ class DTWAINAPI
    attr_reader :DTWAIN_SetHighlightStringW
    attr_reader :DTWAIN_SetJobControl
    attr_reader :DTWAIN_SetJpegValues
+   attr_reader :DTWAIN_SetJpegXLQuality
+   attr_reader :DTWAIN_SetJpegXLThreadCount
    attr_reader :DTWAIN_SetJpegXRValues
    attr_reader :DTWAIN_SetLanguage
    attr_reader :DTWAIN_SetLastError
@@ -1465,6 +1483,7 @@ class DTWAINAPI
    DTWAIN_JPEGXR = 12000
    DTWAIN_SVG = 13000
    DTWAIN_SVGZ = 13001
+   DTWAIN_JPEGXL = 14000
    DTWAIN_INCHES = 0
    DTWAIN_CENTIMETERS = 1
    DTWAIN_PICAS = 2
@@ -1686,6 +1705,7 @@ class DTWAINAPI
    DTWAIN_TN_QUERYUPDATEDIBORIG = 1308
    DTWAIN_TN_QUERYUPDATEDIBRESAMPLED = 1309
    DTWAIN_TN_PENDINGXFERSRETRIEVED = 1310
+   DTWAIN_TN_STRIPALIGNMENTFAILURE = 1311
    DTWAIN_PDFOCR_CLEANTEXT1 = 1
    DTWAIN_PDFOCR_CLEANTEXT2 = 2
    DTWAIN_MODAL = 0
@@ -2048,6 +2068,10 @@ class DTWAINAPI
    DTWAIN_ERR_ACTIVE_TWAINSESSION = (-1091)
    DTWAIN_ERR_DSMVERSION_NOTSUPPORTED = (-1092)
    DTWAIN_ERR_TWENUMERATOR_NOTUSED = (-1093)
+   DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094)
+   DTWAIN_ERR_JXL_ALREADYLOADED = (-1095)
+   DTWAIN_ERR_INVALID_PATH = (-1096)
+   DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097)
    TWAIN_ERR_LOW_MEMORY = (-1100)
    TWAIN_ERR_FALSE_ALARM = (-1101)
    TWAIN_ERR_BUMMER = (-1102)
@@ -2177,7 +2201,9 @@ class DTWAINAPI
    DTWAIN_ERR_OCR_INVALIDPIXELTYPE = (-2105)
    DTWAIN_ERR_OCR_INVALIDBITDEPTH = (-2106)
    DTWAIN_ERR_OCR_RECOGNITIONERROR = (-2107)
-   DTWAIN_ERR_OCR_LAST = (-2108)
+   DTWAIN_ERR_OCR_SHUTDOWNFAILURE = (-2108)
+   DTWAIN_ERR_OCR_INITFAILURE = (-2109)
+   DTWAIN_ERR_OCR_LAST = (-2110)
    DTWAIN_ERR_LAST = DTWAIN_ERR_OCR_LAST
    DTWAIN_ERR_SOURCE_COULD_NOT_OPEN = (-2500)
    DTWAIN_ERR_SOURCE_COULD_NOT_CLOSE = (-2501)
@@ -2988,6 +3014,9 @@ class DTWAINAPI
    DTWAIN_CHECKDLLVERLESSEQ = 3
    DTWAIN_CHECKDLLVERGREATEREQ = 4
    DTWAIN_RESOURCE_COPYRIGHT = 9700
+   DTWAIN_COMPONENT_JPEGXL = 1
+   DTWAIN_COMPONENT_RESOURCES = 2
+   DTWAIN_COMPONENT_TRANSYMOCR = 3
    @isinit = false
 
    def isInitialized()
@@ -3233,6 +3262,7 @@ class DTWAINAPI
        @DTWAIN_ClearErrorBuffer = Fiddle::Function::new(dtwain_dll['DTWAIN_ClearErrorBuffer'],[],Fiddle::TYPE_INT)
        @DTWAIN_ClearPDFTextElements = Fiddle::Function::new(dtwain_dll['DTWAIN_ClearPDFTextElements'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_ClearPage = Fiddle::Function::new(dtwain_dll['DTWAIN_ClearPage'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_CloseOCRInterface = Fiddle::Function::new(dtwain_dll['DTWAIN_CloseOCRInterface'],[],Fiddle::TYPE_INT)
        @DTWAIN_CloseSource = Fiddle::Function::new(dtwain_dll['DTWAIN_CloseSource'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_CloseSourceUI = Fiddle::Function::new(dtwain_dll['DTWAIN_CloseSourceUI'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_ConvertDIBToBitmap = Fiddle::Function::new(dtwain_dll['DTWAIN_ConvertDIBToBitmap'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_VOIDP)
@@ -3271,6 +3301,7 @@ class DTWAINAPI
        @DTWAIN_EnablePrinter = Fiddle::Function::new(dtwain_dll['DTWAIN_EnablePrinter'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_EnableThumbnail = Fiddle::Function::new(dtwain_dll['DTWAIN_EnableThumbnail'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_EnableTripletsNotify = Fiddle::Function::new(dtwain_dll['DTWAIN_EnableTripletsNotify'],[Fiddle::TYPE_INT],Fiddle::TYPE_INT)
+       @DTWAIN_EnableWindowMsgNotify = Fiddle::Function::new(dtwain_dll['DTWAIN_EnableWindowMsgNotify'],[Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_EndThread = Fiddle::Function::new(dtwain_dll['DTWAIN_EndThread'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_EndTwainSession = Fiddle::Function::new(dtwain_dll['DTWAIN_EndTwainSession'],[],Fiddle::TYPE_INT)
        @DTWAIN_EnumAlarmVolumes = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumAlarmVolumes'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
@@ -3341,6 +3372,8 @@ class DTWAINAPI
        @DTWAIN_EnumMaxBuffersEx = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumMaxBuffersEx'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_VOIDP)
        @DTWAIN_EnumNoiseFilters = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumNoiseFilters'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_EnumNoiseFiltersEx = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumNoiseFiltersEx'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_VOIDP)
+       @DTWAIN_EnumOCREngines = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumOCREngines'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_EnumOCREnginesEx = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumOCREnginesEx'],[],Fiddle::TYPE_VOIDP)
        @DTWAIN_EnumOCRInterfaces = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumOCRInterfaces'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_EnumOCRInterfacesEx = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumOCRInterfacesEx'],[],Fiddle::TYPE_VOIDP)
        @DTWAIN_EnumOCRSupportedCaps = Fiddle::Function::new(dtwain_dll['DTWAIN_EnumOCRSupportedCaps'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
@@ -3500,6 +3533,9 @@ class DTWAINAPI
        @DTWAIN_GetCaption = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCaption'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_GetCaptionA = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCaptionA'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_GetCaptionW = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCaptionW'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_GetComponentPath = Fiddle::Function::new(dtwain_dll['DTWAIN_GetComponentPath'],[Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG],Fiddle::TYPE_LONG)
+       @DTWAIN_GetComponentPathA = Fiddle::Function::new(dtwain_dll['DTWAIN_GetComponentPathA'],[Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG],Fiddle::TYPE_LONG)
+       @DTWAIN_GetComponentPathW = Fiddle::Function::new(dtwain_dll['DTWAIN_GetComponentPathW'],[Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG],Fiddle::TYPE_LONG)
        @DTWAIN_GetCompressionSize = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCompressionSize'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_GetCompressionType = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCompressionType'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_GetCompressionTypeEx = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCompressionTypeEx'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_LONG)
@@ -3525,6 +3561,7 @@ class DTWAINAPI
        @DTWAIN_GetCurrentPageNum = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCurrentPageNum'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_LONG)
        @DTWAIN_GetCurrentRetryCount = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCurrentRetryCount'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_LONG)
        @DTWAIN_GetCurrentTwainTriplet = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCurrentTwainTriplet'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_GetCurrentTwainTripletEx = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCurrentTwainTripletEx'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_GetCustomDSData = Fiddle::Function::new(dtwain_dll['DTWAIN_GetCustomDSData'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_UINT, Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG],Fiddle::TYPE_VOIDP)
        @DTWAIN_GetDSMFullName = Fiddle::Function::new(dtwain_dll['DTWAIN_GetDSMFullName'],[Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP],Fiddle::TYPE_LONG)
        @DTWAIN_GetDSMFullNameA = Fiddle::Function::new(dtwain_dll['DTWAIN_GetDSMFullNameA'],[Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP],Fiddle::TYPE_LONG)
@@ -3589,6 +3626,8 @@ class DTWAINAPI
        @DTWAIN_GetJobControl = Fiddle::Function::new(dtwain_dll['DTWAIN_GetJobControl'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_GetJobControlEx = Fiddle::Function::new(dtwain_dll['DTWAIN_GetJobControlEx'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_LONG)
        @DTWAIN_GetJpegValues = Fiddle::Function::new(dtwain_dll['DTWAIN_GetJpegValues'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_GetJpegXLQuality = Fiddle::Function::new(dtwain_dll['DTWAIN_GetJpegXLQuality'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_GetJpegXLThreadCount = Fiddle::Function::new(dtwain_dll['DTWAIN_GetJpegXLThreadCount'],[],Fiddle::TYPE_LONG)
        @DTWAIN_GetJpegXRValues = Fiddle::Function::new(dtwain_dll['DTWAIN_GetJpegXRValues'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_GetLanguage = Fiddle::Function::new(dtwain_dll['DTWAIN_GetLanguage'],[],Fiddle::TYPE_LONG)
        @DTWAIN_GetLastCapEnumIndices = Fiddle::Function::new(dtwain_dll['DTWAIN_GetLastCapEnumIndices'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
@@ -3816,6 +3855,7 @@ class DTWAINAPI
        @DTWAIN_IsFeederSensitive = Fiddle::Function::new(dtwain_dll['DTWAIN_IsFeederSensitive'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_IsFeederSupported = Fiddle::Function::new(dtwain_dll['DTWAIN_IsFeederSupported'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_IsFileSystemSupported = Fiddle::Function::new(dtwain_dll['DTWAIN_IsFileSystemSupported'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_IsFileTypeSupported = Fiddle::Function::new(dtwain_dll['DTWAIN_IsFileTypeSupported'],[Fiddle::TYPE_LONG],Fiddle::TYPE_INT)
        @DTWAIN_IsFileXferSupported = Fiddle::Function::new(dtwain_dll['DTWAIN_IsFileXferSupported'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG],Fiddle::TYPE_INT)
        @DTWAIN_IsGetMessageLoopDetectionOn = Fiddle::Function::new(dtwain_dll['DTWAIN_IsGetMessageLoopDetectionOn'],[],Fiddle::TYPE_INT)
        @DTWAIN_IsGetMessageLoopEnabled = Fiddle::Function::new(dtwain_dll['DTWAIN_IsGetMessageLoopEnabled'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
@@ -3853,6 +3893,7 @@ class DTWAINAPI
        @DTWAIN_IsMsgNotifyEnabled = Fiddle::Function::new(dtwain_dll['DTWAIN_IsMsgNotifyEnabled'],[],Fiddle::TYPE_INT)
        @DTWAIN_IsNotifyTripletsEnabled = Fiddle::Function::new(dtwain_dll['DTWAIN_IsNotifyTripletsEnabled'],[],Fiddle::TYPE_INT)
        @DTWAIN_IsOCREngineActivated = Fiddle::Function::new(dtwain_dll['DTWAIN_IsOCREngineActivated'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_IsOCRInterfaceInitialized = Fiddle::Function::new(dtwain_dll['DTWAIN_IsOCRInterfaceInitialized'],[],Fiddle::TYPE_INT)
        @DTWAIN_IsOpenSourcesOnSelect = Fiddle::Function::new(dtwain_dll['DTWAIN_IsOpenSourcesOnSelect'],[],Fiddle::TYPE_INT)
        @DTWAIN_IsOrientationSupported = Fiddle::Function::new(dtwain_dll['DTWAIN_IsOrientationSupported'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG],Fiddle::TYPE_INT)
        @DTWAIN_IsOverscanSupported = Fiddle::Function::new(dtwain_dll['DTWAIN_IsOverscanSupported'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG],Fiddle::TYPE_INT)
@@ -3883,6 +3924,7 @@ class DTWAINAPI
        @DTWAIN_IsUIControllable = Fiddle::Function::new(dtwain_dll['DTWAIN_IsUIControllable'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_IsUIEnabled = Fiddle::Function::new(dtwain_dll['DTWAIN_IsUIEnabled'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_IsUIOnlySupported = Fiddle::Function::new(dtwain_dll['DTWAIN_IsUIOnlySupported'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_IsWindowMsgNotifyEnabled = Fiddle::Function::new(dtwain_dll['DTWAIN_IsWindowMsgNotifyEnabled'],[],Fiddle::TYPE_INT)
        @DTWAIN_LoadCustomStringResources = Fiddle::Function::new(dtwain_dll['DTWAIN_LoadCustomStringResources'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_LoadCustomStringResourcesA = Fiddle::Function::new(dtwain_dll['DTWAIN_LoadCustomStringResourcesA'],[Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_LoadCustomStringResourcesEx = Fiddle::Function::new(dtwain_dll['DTWAIN_LoadCustomStringResourcesEx'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
@@ -4034,6 +4076,9 @@ class DTWAINAPI
        @DTWAIN_SetCaption = Fiddle::Function::new(dtwain_dll['DTWAIN_SetCaption'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_SetCaptionA = Fiddle::Function::new(dtwain_dll['DTWAIN_SetCaptionA'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_SetCaptionW = Fiddle::Function::new(dtwain_dll['DTWAIN_SetCaptionW'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_SetComponentPath = Fiddle::Function::new(dtwain_dll['DTWAIN_SetComponentPath'],[Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_SetComponentPathA = Fiddle::Function::new(dtwain_dll['DTWAIN_SetComponentPathA'],[Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
+       @DTWAIN_SetComponentPathW = Fiddle::Function::new(dtwain_dll['DTWAIN_SetComponentPathW'],[Fiddle::TYPE_LONG, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_SetCompressionType = Fiddle::Function::new(dtwain_dll['DTWAIN_SetCompressionType'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_SetContrast = Fiddle::Function::new(dtwain_dll['DTWAIN_SetContrast'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_DOUBLE],Fiddle::TYPE_INT)
        @DTWAIN_SetContrastString = Fiddle::Function::new(dtwain_dll['DTWAIN_SetContrastString'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
@@ -4079,6 +4124,8 @@ class DTWAINAPI
        @DTWAIN_SetHighlightStringW = Fiddle::Function::new(dtwain_dll['DTWAIN_SetHighlightStringW'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_VOIDP],Fiddle::TYPE_INT)
        @DTWAIN_SetJobControl = Fiddle::Function::new(dtwain_dll['DTWAIN_SetJobControl'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG, Fiddle::TYPE_INT],Fiddle::TYPE_INT)
        @DTWAIN_SetJpegValues = Fiddle::Function::new(dtwain_dll['DTWAIN_SetJpegValues'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG, Fiddle::TYPE_LONG],Fiddle::TYPE_INT)
+       @DTWAIN_SetJpegXLQuality = Fiddle::Function::new(dtwain_dll['DTWAIN_SetJpegXLQuality'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG],Fiddle::TYPE_INT)
+       @DTWAIN_SetJpegXLThreadCount = Fiddle::Function::new(dtwain_dll['DTWAIN_SetJpegXLThreadCount'],[Fiddle::TYPE_LONG],Fiddle::TYPE_INT)
        @DTWAIN_SetJpegXRValues = Fiddle::Function::new(dtwain_dll['DTWAIN_SetJpegXRValues'],[Fiddle::TYPE_VOIDP, Fiddle::TYPE_LONG, Fiddle::TYPE_LONG],Fiddle::TYPE_INT)
        @DTWAIN_SetLanguage = Fiddle::Function::new(dtwain_dll['DTWAIN_SetLanguage'],[Fiddle::TYPE_LONG],Fiddle::TYPE_INT)
        @DTWAIN_SetLastError = Fiddle::Function::new(dtwain_dll['DTWAIN_SetLastError'],[Fiddle::TYPE_LONG],Fiddle::TYPE_LONG)

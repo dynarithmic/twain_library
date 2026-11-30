@@ -216,6 +216,7 @@ DTWAIN_BIGTIFFJPEGMULTI = 11016
 DTWAIN_JPEGXR = 12000
 DTWAIN_SVG = 13000
 DTWAIN_SVGZ = 13001
+DTWAIN_JPEGXL = 14000
 DTWAIN_INCHES = 0
 DTWAIN_CENTIMETERS = 1
 DTWAIN_PICAS = 2
@@ -437,6 +438,7 @@ DTWAIN_TN_ACQUIREPAGESSTOPPED = 1307
 DTWAIN_TN_QUERYUPDATEDIBORIG = 1308
 DTWAIN_TN_QUERYUPDATEDIBRESAMPLED = 1309
 DTWAIN_TN_PENDINGXFERSRETRIEVED = 1310
+DTWAIN_TN_STRIPALIGNMENTFAILURE = 1311
 DTWAIN_PDFOCR_CLEANTEXT1 = 1
 DTWAIN_PDFOCR_CLEANTEXT2 = 2
 DTWAIN_MODAL = 0
@@ -799,6 +801,10 @@ DTWAIN_ERR_DTWAINDLL_VERSION = (-1090)
 DTWAIN_ERR_ACTIVE_TWAINSESSION = (-1091)
 DTWAIN_ERR_DSMVERSION_NOTSUPPORTED = (-1092)
 DTWAIN_ERR_TWENUMERATOR_NOTUSED = (-1093)
+DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094)
+DTWAIN_ERR_JXL_ALREADYLOADED = (-1095)
+DTWAIN_ERR_INVALID_PATH = (-1096)
+DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097)
 TWAIN_ERR_LOW_MEMORY = (-1100)
 TWAIN_ERR_FALSE_ALARM = (-1101)
 TWAIN_ERR_BUMMER = (-1102)
@@ -928,7 +934,9 @@ DTWAIN_ERR_OCR_INVALIDFILETYPE = (-2104)
 DTWAIN_ERR_OCR_INVALIDPIXELTYPE = (-2105)
 DTWAIN_ERR_OCR_INVALIDBITDEPTH = (-2106)
 DTWAIN_ERR_OCR_RECOGNITIONERROR = (-2107)
-DTWAIN_ERR_OCR_LAST = (-2108)
+DTWAIN_ERR_OCR_SHUTDOWNFAILURE = (-2108)
+DTWAIN_ERR_OCR_INITFAILURE = (-2109)
+DTWAIN_ERR_OCR_LAST = (-2110)
 DTWAIN_ERR_LAST = DTWAIN_ERR_OCR_LAST
 DTWAIN_ERR_SOURCE_COULD_NOT_OPEN = (-2500)
 DTWAIN_ERR_SOURCE_COULD_NOT_CLOSE = (-2501)
@@ -1739,6 +1747,9 @@ DTWAIN_CHECKDLLVERGREATER = 2
 DTWAIN_CHECKDLLVERLESSEQ = 3
 DTWAIN_CHECKDLLVERGREATEREQ = 4
 DTWAIN_RESOURCE_COPYRIGHT = 9700
+DTWAIN_COMPONENT_JPEGXL = 1
+DTWAIN_COMPONENT_RESOURCES = 2
+DTWAIN_COMPONENT_TRANSYMOCR = 3
 
 # Example:
 # load the 64-bit unicode version of the dtwain dll
@@ -1827,16 +1838,16 @@ def setup_windll(theDLL, isAnsi):
 def setup_unicode(theDLL):
      # set up the callback types
      from ctypes.wintypes import WPARAM, LPARAM
-     theDLL.SETCALLBACK_TYPE = ct.CFUNCTYPE(ct.c_long, WPARAM, LPARAM, ct.c_long)
-     theDLL.SETCALLBACK64_TYPE = ct.CFUNCTYPE(ct.c_long, WPARAM, LPARAM, ct.c_int64)
-     theDLL.SETERRORPROC_TYPE = ct.CFUNCTYPE(ct.c_long, ct.c_long, ct.c_long)
-     theDLL.SETERRORPROC64_TYPE = ct.CFUNCTYPE(ct.c_long, ct.c_long, ct.c_int64)
-     theDLL.SETLOGGERPROC_TYPE = ct.CFUNCTYPE(ct.c_long, ct.c_wchar_p, ct.c_int64)
-     theDLL.SETLOGGERPROCA_TYPE = ct.CFUNCTYPE(ct.c_long, ct.c_char_p, ct.c_int64)
-     theDLL.SETLOGGERPROCW_TYPE = ct.CFUNCTYPE(ct.c_long, ct.c_wchar_p, ct.c_int64)
-     theDLL.ERRORPROC_TYPE = ct.CFUNCTYPE(ct.c_long, ct.c_long, ct.c_long)
-     theDLL.ERRORPROC64_TYPE = ct.CFUNCTYPE(ct.c_long, ct.c_long, ct.c_int64)
-     theDLL.DIBUPDATEPROC_TYPE = ct.CFUNCTYPE(ct.c_void_p, ct.c_void_p, ct.c_long, ct.c_void_p)
+     theDLL.SETCALLBACK_TYPE = ct.WINFUNCTYPE(ct.c_long, WPARAM, LPARAM, ct.c_long)
+     theDLL.SETCALLBACK64_TYPE = ct.WINFUNCTYPE(ct.c_long, WPARAM, LPARAM, ct.c_int64)
+     theDLL.SETERRORPROC_TYPE = ct.WINFUNCTYPE(ct.c_long, ct.c_long, ct.c_long)
+     theDLL.SETERRORPROC64_TYPE = ct.WINFUNCTYPE(ct.c_long, ct.c_long, ct.c_int64)
+     theDLL.SETLOGGERPROC_TYPE = ct.WINFUNCTYPE(ct.c_long, ct.c_wchar_p, ct.c_int64)
+     theDLL.SETLOGGERPROCA_TYPE = ct.WINFUNCTYPE(ct.c_long, ct.c_char_p, ct.c_int64)
+     theDLL.SETLOGGERPROCW_TYPE = ct.WINFUNCTYPE(ct.c_long, ct.c_wchar_p, ct.c_int64)
+     theDLL.ERRORPROC_TYPE = ct.WINFUNCTYPE(ct.c_long, ct.c_long, ct.c_long)
+     theDLL.ERRORPROC64_TYPE = ct.WINFUNCTYPE(ct.c_long, ct.c_long, ct.c_int64)
+     theDLL.DIBUPDATEPROC_TYPE = ct.WINFUNCTYPE(ct.c_void_p, ct.c_void_p, ct.c_long, ct.c_void_p)
 
      #set up the return types
      theDLL.DTWAIN_AcquireAudioFile.restype = ct.c_long
@@ -2018,6 +2029,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_ClearErrorBuffer.restype = ct.c_long
      theDLL.DTWAIN_ClearPDFTextElements.restype = ct.c_long
      theDLL.DTWAIN_ClearPage.restype = ct.c_long
+     theDLL.DTWAIN_CloseOCRInterface.restype = ct.c_long
      theDLL.DTWAIN_CloseSource.restype = ct.c_long
      theDLL.DTWAIN_CloseSourceUI.restype = ct.c_long
      theDLL.DTWAIN_ConvertDIBToBitmap.restype = ct.c_void_p
@@ -2056,6 +2068,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_EnablePrinter.restype = ct.c_long
      theDLL.DTWAIN_EnableThumbnail.restype = ct.c_long
      theDLL.DTWAIN_EnableTripletsNotify.restype = ct.c_long
+     theDLL.DTWAIN_EnableWindowMsgNotify.restype = ct.c_long
      theDLL.DTWAIN_EndThread.restype = ct.c_long
      theDLL.DTWAIN_EndTwainSession.restype = ct.c_long
      theDLL.DTWAIN_EnumAlarmVolumes.restype = ct.c_long
@@ -2126,6 +2139,8 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_EnumMaxBuffersEx.restype = ct.c_void_p
      theDLL.DTWAIN_EnumNoiseFilters.restype = ct.c_long
      theDLL.DTWAIN_EnumNoiseFiltersEx.restype = ct.c_void_p
+     theDLL.DTWAIN_EnumOCREngines.restype = ct.c_long
+     theDLL.DTWAIN_EnumOCREnginesEx.restype = ct.c_void_p
      theDLL.DTWAIN_EnumOCRInterfaces.restype = ct.c_long
      theDLL.DTWAIN_EnumOCRInterfacesEx.restype = ct.c_void_p
      theDLL.DTWAIN_EnumOCRSupportedCaps.restype = ct.c_long
@@ -2285,6 +2300,9 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_GetCaption.restype = ct.c_long
      theDLL.DTWAIN_GetCaptionA.restype = ct.c_long
      theDLL.DTWAIN_GetCaptionW.restype = ct.c_long
+     theDLL.DTWAIN_GetComponentPath.restype = ct.c_long
+     theDLL.DTWAIN_GetComponentPathA.restype = ct.c_long
+     theDLL.DTWAIN_GetComponentPathW.restype = ct.c_long
      theDLL.DTWAIN_GetCompressionSize.restype = ct.c_long
      theDLL.DTWAIN_GetCompressionType.restype = ct.c_long
      theDLL.DTWAIN_GetCompressionTypeEx.restype = ct.c_long
@@ -2310,6 +2328,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_GetCurrentPageNum.restype = ct.c_long
      theDLL.DTWAIN_GetCurrentRetryCount.restype = ct.c_long
      theDLL.DTWAIN_GetCurrentTwainTriplet.restype = ct.c_long
+     theDLL.DTWAIN_GetCurrentTwainTripletEx.restype = ct.c_long
      theDLL.DTWAIN_GetCustomDSData.restype = ct.c_void_p
      theDLL.DTWAIN_GetDSMFullName.restype = ct.c_long
      theDLL.DTWAIN_GetDSMFullNameA.restype = ct.c_long
@@ -2374,6 +2393,8 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_GetJobControl.restype = ct.c_long
      theDLL.DTWAIN_GetJobControlEx.restype = ct.c_long
      theDLL.DTWAIN_GetJpegValues.restype = ct.c_long
+     theDLL.DTWAIN_GetJpegXLQuality.restype = ct.c_long
+     theDLL.DTWAIN_GetJpegXLThreadCount.restype = ct.c_long
      theDLL.DTWAIN_GetJpegXRValues.restype = ct.c_long
      theDLL.DTWAIN_GetLanguage.restype = ct.c_long
      theDLL.DTWAIN_GetLastCapEnumIndices.restype = ct.c_long
@@ -2601,6 +2622,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_IsFeederSensitive.restype = ct.c_long
      theDLL.DTWAIN_IsFeederSupported.restype = ct.c_long
      theDLL.DTWAIN_IsFileSystemSupported.restype = ct.c_long
+     theDLL.DTWAIN_IsFileTypeSupported.restype = ct.c_long
      theDLL.DTWAIN_IsFileXferSupported.restype = ct.c_long
      theDLL.DTWAIN_IsGetMessageLoopDetectionOn.restype = ct.c_long
      theDLL.DTWAIN_IsGetMessageLoopEnabled.restype = ct.c_long
@@ -2638,6 +2660,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_IsMsgNotifyEnabled.restype = ct.c_long
      theDLL.DTWAIN_IsNotifyTripletsEnabled.restype = ct.c_long
      theDLL.DTWAIN_IsOCREngineActivated.restype = ct.c_long
+     theDLL.DTWAIN_IsOCRInterfaceInitialized.restype = ct.c_long
      theDLL.DTWAIN_IsOpenSourcesOnSelect.restype = ct.c_long
      theDLL.DTWAIN_IsOrientationSupported.restype = ct.c_long
      theDLL.DTWAIN_IsOverscanSupported.restype = ct.c_long
@@ -2668,6 +2691,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_IsUIControllable.restype = ct.c_long
      theDLL.DTWAIN_IsUIEnabled.restype = ct.c_long
      theDLL.DTWAIN_IsUIOnlySupported.restype = ct.c_long
+     theDLL.DTWAIN_IsWindowMsgNotifyEnabled.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResources.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResourcesA.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResourcesEx.restype = ct.c_long
@@ -2819,6 +2843,9 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_SetCaption.restype = ct.c_long
      theDLL.DTWAIN_SetCaptionA.restype = ct.c_long
      theDLL.DTWAIN_SetCaptionW.restype = ct.c_long
+     theDLL.DTWAIN_SetComponentPath.restype = ct.c_long
+     theDLL.DTWAIN_SetComponentPathA.restype = ct.c_long
+     theDLL.DTWAIN_SetComponentPathW.restype = ct.c_long
      theDLL.DTWAIN_SetCompressionType.restype = ct.c_long
      theDLL.DTWAIN_SetContrast.restype = ct.c_long
      theDLL.DTWAIN_SetContrastString.restype = ct.c_long
@@ -2864,6 +2891,8 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_SetHighlightStringW.restype = ct.c_long
      theDLL.DTWAIN_SetJobControl.restype = ct.c_long
      theDLL.DTWAIN_SetJpegValues.restype = ct.c_long
+     theDLL.DTWAIN_SetJpegXLQuality.restype = ct.c_long
+     theDLL.DTWAIN_SetJpegXLThreadCount.restype = ct.c_long
      theDLL.DTWAIN_SetJpegXRValues.restype = ct.c_long
      theDLL.DTWAIN_SetLanguage.restype = ct.c_long
      theDLL.DTWAIN_SetLastError.restype = ct.c_long
@@ -3227,6 +3256,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_EnablePrinter.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnableThumbnail.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnableTripletsNotify.argtypes = [ct.c_long]
+     theDLL.DTWAIN_EnableWindowMsgNotify.argtypes = [ct.c_long]
      theDLL.DTWAIN_EndThread.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_EnumAlarmVolumes.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p), ct.c_long]
      theDLL.DTWAIN_EnumAlarmVolumesEx.argtypes = [ct.c_void_p, ct.c_long]
@@ -3296,6 +3326,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_EnumMaxBuffersEx.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnumNoiseFilters.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p)]
      theDLL.DTWAIN_EnumNoiseFiltersEx.argtypes = [ct.c_void_p]
+     theDLL.DTWAIN_EnumOCREngines.argtypes = [ct.POINTER(ct.c_void_p)]
      theDLL.DTWAIN_EnumOCRInterfaces.argtypes = [ct.POINTER(ct.c_void_p)]
      theDLL.DTWAIN_EnumOCRSupportedCaps.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p)]
      theDLL.DTWAIN_EnumOrientations.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p)]
@@ -3448,6 +3479,9 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_GetCaption.argtypes = [ct.c_void_p, ct.c_wchar_p]
      theDLL.DTWAIN_GetCaptionA.argtypes = [ct.c_void_p, ct.c_char_p]
      theDLL.DTWAIN_GetCaptionW.argtypes = [ct.c_void_p, ct.c_wchar_p]
+     theDLL.DTWAIN_GetComponentPath.argtypes = [ct.c_long, ct.c_wchar_p, ct.c_long]
+     theDLL.DTWAIN_GetComponentPathA.argtypes = [ct.c_long, ct.c_char_p, ct.c_long]
+     theDLL.DTWAIN_GetComponentPathW.argtypes = [ct.c_long, ct.c_wchar_p, ct.c_long]
      theDLL.DTWAIN_GetCompressionSize.argtypes = [ct.c_void_p, ct.POINTER(ct.c_ulong)]
      theDLL.DTWAIN_GetCompressionType.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.c_long]
      theDLL.DTWAIN_GetCompressionTypeEx.argtypes = [ct.c_void_p, ct.c_long]
@@ -3472,6 +3506,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_GetCurrentPageNum.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_GetCurrentRetryCount.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_GetCurrentTwainTriplet.argtypes = [ct.POINTER(TW_IDENTITY), ct.POINTER(TW_IDENTITY), ct.POINTER(ct.c_long), ct.POINTER(ct.c_long), ct.POINTER(ct.c_long), ct.POINTER(ct.c_int64)]
+     theDLL.DTWAIN_GetCurrentTwainTripletEx.argtypes = [ct.c_void_p, ct.c_void_p, ct.POINTER(ct.c_long), ct.POINTER(ct.c_long), ct.POINTER(ct.c_long), ct.POINTER(ct.c_int64)]
      theDLL.DTWAIN_GetCustomDSData.argtypes = [ct.c_void_p, ct.POINTER(ct.c_ubyte), ct.c_ulong, ct.POINTER(ct.c_ulong), ct.c_long]
      theDLL.DTWAIN_GetDSMFullName.argtypes = [ct.c_long, ct.c_wchar_p, ct.c_long, ct.POINTER(ct.c_long)]
      theDLL.DTWAIN_GetDSMFullNameA.argtypes = [ct.c_long, ct.c_char_p, ct.c_long, ct.POINTER(ct.c_long)]
@@ -3531,6 +3566,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_GetJobControl.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.c_long]
      theDLL.DTWAIN_GetJobControlEx.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_GetJpegValues.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.POINTER(ct.c_long)]
+     theDLL.DTWAIN_GetJpegXLQuality.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long)]
      theDLL.DTWAIN_GetJpegXRValues.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.POINTER(ct.c_long)]
      theDLL.DTWAIN_GetLastCapEnumIndices.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.POINTER(ct.c_long)]
      theDLL.DTWAIN_GetLastTwainError.argtypes = [ct.POINTER(ct.c_ulong), ct.POINTER(ct.c_ulong)]
@@ -3746,6 +3782,7 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_IsFeederSensitive.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_IsFeederSupported.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_IsFileSystemSupported.argtypes = [ct.c_void_p]
+     theDLL.DTWAIN_IsFileTypeSupported.argtypes = [ct.c_long]
      theDLL.DTWAIN_IsFileXferSupported.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_IsGetMessageLoopEnabled.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_IsIAFieldALastPageSupported.argtypes = [ct.c_void_p]
@@ -3953,6 +3990,9 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_SetCaption.argtypes = [ct.c_void_p, ct.c_wchar_p]
      theDLL.DTWAIN_SetCaptionA.argtypes = [ct.c_void_p, ct.c_char_p]
      theDLL.DTWAIN_SetCaptionW.argtypes = [ct.c_void_p, ct.c_wchar_p]
+     theDLL.DTWAIN_SetComponentPath.argtypes = [ct.c_long, ct.c_wchar_p]
+     theDLL.DTWAIN_SetComponentPathA.argtypes = [ct.c_long, ct.c_char_p]
+     theDLL.DTWAIN_SetComponentPathW.argtypes = [ct.c_long, ct.c_wchar_p]
      theDLL.DTWAIN_SetCompressionType.argtypes = [ct.c_void_p, ct.c_long, ct.c_long]
      theDLL.DTWAIN_SetContrast.argtypes = [ct.c_void_p, ct.c_double]
      theDLL.DTWAIN_SetContrastString.argtypes = [ct.c_void_p, ct.c_wchar_p]
@@ -3998,6 +4038,8 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_SetHighlightStringW.argtypes = [ct.c_void_p, ct.c_wchar_p]
      theDLL.DTWAIN_SetJobControl.argtypes = [ct.c_void_p, ct.c_long, ct.c_long]
      theDLL.DTWAIN_SetJpegValues.argtypes = [ct.c_void_p, ct.c_long, ct.c_long]
+     theDLL.DTWAIN_SetJpegXLQuality.argtypes = [ct.c_void_p, ct.c_long]
+     theDLL.DTWAIN_SetJpegXLThreadCount.argtypes = [ct.c_long]
      theDLL.DTWAIN_SetJpegXRValues.argtypes = [ct.c_void_p, ct.c_long, ct.c_long]
      theDLL.DTWAIN_SetLanguage.argtypes = [ct.c_long]
      theDLL.DTWAIN_SetLastError.argtypes = [ct.c_long]
@@ -4338,6 +4380,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_ClearErrorBuffer.restype = ct.c_long
      theDLL.DTWAIN_ClearPDFTextElements.restype = ct.c_long
      theDLL.DTWAIN_ClearPage.restype = ct.c_long
+     theDLL.DTWAIN_CloseOCRInterface.restype = ct.c_long
      theDLL.DTWAIN_CloseSource.restype = ct.c_long
      theDLL.DTWAIN_CloseSourceUI.restype = ct.c_long
      theDLL.DTWAIN_ConvertDIBToBitmap.restype = ct.c_void_p
@@ -4376,6 +4419,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_EnablePrinter.restype = ct.c_long
      theDLL.DTWAIN_EnableThumbnail.restype = ct.c_long
      theDLL.DTWAIN_EnableTripletsNotify.restype = ct.c_long
+     theDLL.DTWAIN_EnableWindowMsgNotify.restype = ct.c_long
      theDLL.DTWAIN_EndThread.restype = ct.c_long
      theDLL.DTWAIN_EndTwainSession.restype = ct.c_long
      theDLL.DTWAIN_EnumAlarmVolumes.restype = ct.c_long
@@ -4446,6 +4490,8 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_EnumMaxBuffersEx.restype = ct.c_void_p
      theDLL.DTWAIN_EnumNoiseFilters.restype = ct.c_long
      theDLL.DTWAIN_EnumNoiseFiltersEx.restype = ct.c_void_p
+     theDLL.DTWAIN_EnumOCREngines.restype = ct.c_long
+     theDLL.DTWAIN_EnumOCREnginesEx.restype = ct.c_void_p
      theDLL.DTWAIN_EnumOCRInterfaces.restype = ct.c_long
      theDLL.DTWAIN_EnumOCRInterfacesEx.restype = ct.c_void_p
      theDLL.DTWAIN_EnumOCRSupportedCaps.restype = ct.c_long
@@ -4605,6 +4651,9 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_GetCaption.restype = ct.c_long
      theDLL.DTWAIN_GetCaptionA.restype = ct.c_long
      theDLL.DTWAIN_GetCaptionW.restype = ct.c_long
+     theDLL.DTWAIN_GetComponentPath.restype = ct.c_long
+     theDLL.DTWAIN_GetComponentPathA.restype = ct.c_long
+     theDLL.DTWAIN_GetComponentPathW.restype = ct.c_long
      theDLL.DTWAIN_GetCompressionSize.restype = ct.c_long
      theDLL.DTWAIN_GetCompressionType.restype = ct.c_long
      theDLL.DTWAIN_GetCompressionTypeEx.restype = ct.c_long
@@ -4630,6 +4679,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_GetCurrentPageNum.restype = ct.c_long
      theDLL.DTWAIN_GetCurrentRetryCount.restype = ct.c_long
      theDLL.DTWAIN_GetCurrentTwainTriplet.restype = ct.c_long
+     theDLL.DTWAIN_GetCurrentTwainTripletEx.restype = ct.c_long
      theDLL.DTWAIN_GetCustomDSData.restype = ct.c_void_p
      theDLL.DTWAIN_GetDSMFullName.restype = ct.c_long
      theDLL.DTWAIN_GetDSMFullNameA.restype = ct.c_long
@@ -4694,6 +4744,8 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_GetJobControl.restype = ct.c_long
      theDLL.DTWAIN_GetJobControlEx.restype = ct.c_long
      theDLL.DTWAIN_GetJpegValues.restype = ct.c_long
+     theDLL.DTWAIN_GetJpegXLQuality.restype = ct.c_long
+     theDLL.DTWAIN_GetJpegXLThreadCount.restype = ct.c_long
      theDLL.DTWAIN_GetJpegXRValues.restype = ct.c_long
      theDLL.DTWAIN_GetLanguage.restype = ct.c_long
      theDLL.DTWAIN_GetLastCapEnumIndices.restype = ct.c_long
@@ -4921,6 +4973,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_IsFeederSensitive.restype = ct.c_long
      theDLL.DTWAIN_IsFeederSupported.restype = ct.c_long
      theDLL.DTWAIN_IsFileSystemSupported.restype = ct.c_long
+     theDLL.DTWAIN_IsFileTypeSupported.restype = ct.c_long
      theDLL.DTWAIN_IsFileXferSupported.restype = ct.c_long
      theDLL.DTWAIN_IsGetMessageLoopDetectionOn.restype = ct.c_long
      theDLL.DTWAIN_IsGetMessageLoopEnabled.restype = ct.c_long
@@ -4958,6 +5011,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_IsMsgNotifyEnabled.restype = ct.c_long
      theDLL.DTWAIN_IsNotifyTripletsEnabled.restype = ct.c_long
      theDLL.DTWAIN_IsOCREngineActivated.restype = ct.c_long
+     theDLL.DTWAIN_IsOCRInterfaceInitialized.restype = ct.c_long
      theDLL.DTWAIN_IsOpenSourcesOnSelect.restype = ct.c_long
      theDLL.DTWAIN_IsOrientationSupported.restype = ct.c_long
      theDLL.DTWAIN_IsOverscanSupported.restype = ct.c_long
@@ -4988,6 +5042,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_IsUIControllable.restype = ct.c_long
      theDLL.DTWAIN_IsUIEnabled.restype = ct.c_long
      theDLL.DTWAIN_IsUIOnlySupported.restype = ct.c_long
+     theDLL.DTWAIN_IsWindowMsgNotifyEnabled.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResources.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResourcesA.restype = ct.c_long
      theDLL.DTWAIN_LoadCustomStringResourcesEx.restype = ct.c_long
@@ -5139,6 +5194,9 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_SetCaption.restype = ct.c_long
      theDLL.DTWAIN_SetCaptionA.restype = ct.c_long
      theDLL.DTWAIN_SetCaptionW.restype = ct.c_long
+     theDLL.DTWAIN_SetComponentPath.restype = ct.c_long
+     theDLL.DTWAIN_SetComponentPathA.restype = ct.c_long
+     theDLL.DTWAIN_SetComponentPathW.restype = ct.c_long
      theDLL.DTWAIN_SetCompressionType.restype = ct.c_long
      theDLL.DTWAIN_SetContrast.restype = ct.c_long
      theDLL.DTWAIN_SetContrastString.restype = ct.c_long
@@ -5184,6 +5242,8 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_SetHighlightStringW.restype = ct.c_long
      theDLL.DTWAIN_SetJobControl.restype = ct.c_long
      theDLL.DTWAIN_SetJpegValues.restype = ct.c_long
+     theDLL.DTWAIN_SetJpegXLQuality.restype = ct.c_long
+     theDLL.DTWAIN_SetJpegXLThreadCount.restype = ct.c_long
      theDLL.DTWAIN_SetJpegXRValues.restype = ct.c_long
      theDLL.DTWAIN_SetLanguage.restype = ct.c_long
      theDLL.DTWAIN_SetLastError.restype = ct.c_long
@@ -5547,6 +5607,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_EnablePrinter.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnableThumbnail.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnableTripletsNotify.argtypes = [ct.c_long]
+     theDLL.DTWAIN_EnableWindowMsgNotify.argtypes = [ct.c_long]
      theDLL.DTWAIN_EndThread.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_EnumAlarmVolumes.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p), ct.c_long]
      theDLL.DTWAIN_EnumAlarmVolumesEx.argtypes = [ct.c_void_p, ct.c_long]
@@ -5616,6 +5677,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_EnumMaxBuffersEx.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_EnumNoiseFilters.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p)]
      theDLL.DTWAIN_EnumNoiseFiltersEx.argtypes = [ct.c_void_p]
+     theDLL.DTWAIN_EnumOCREngines.argtypes = [ct.POINTER(ct.c_void_p)]
      theDLL.DTWAIN_EnumOCRInterfaces.argtypes = [ct.POINTER(ct.c_void_p)]
      theDLL.DTWAIN_EnumOCRSupportedCaps.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p)]
      theDLL.DTWAIN_EnumOrientations.argtypes = [ct.c_void_p, ct.POINTER(ct.c_void_p)]
@@ -5768,6 +5830,9 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_GetCaption.argtypes = [ct.c_void_p, ct.c_char_p]
      theDLL.DTWAIN_GetCaptionA.argtypes = [ct.c_void_p, ct.c_char_p]
      theDLL.DTWAIN_GetCaptionW.argtypes = [ct.c_void_p, ct.c_wchar_p]
+     theDLL.DTWAIN_GetComponentPath.argtypes = [ct.c_long, ct.c_char_p, ct.c_long]
+     theDLL.DTWAIN_GetComponentPathA.argtypes = [ct.c_long, ct.c_char_p, ct.c_long]
+     theDLL.DTWAIN_GetComponentPathW.argtypes = [ct.c_long, ct.c_wchar_p, ct.c_long]
      theDLL.DTWAIN_GetCompressionSize.argtypes = [ct.c_void_p, ct.POINTER(ct.c_ulong)]
      theDLL.DTWAIN_GetCompressionType.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.c_long]
      theDLL.DTWAIN_GetCompressionTypeEx.argtypes = [ct.c_void_p, ct.c_long]
@@ -5792,6 +5857,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_GetCurrentPageNum.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_GetCurrentRetryCount.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_GetCurrentTwainTriplet.argtypes = [ct.POINTER(TW_IDENTITY), ct.POINTER(TW_IDENTITY), ct.POINTER(ct.c_long), ct.POINTER(ct.c_long), ct.POINTER(ct.c_long), ct.POINTER(ct.c_int64)]
+     theDLL.DTWAIN_GetCurrentTwainTripletEx.argtypes = [ct.c_void_p, ct.c_void_p, ct.POINTER(ct.c_long), ct.POINTER(ct.c_long), ct.POINTER(ct.c_long), ct.POINTER(ct.c_int64)]
      theDLL.DTWAIN_GetCustomDSData.argtypes = [ct.c_void_p, ct.POINTER(ct.c_ubyte), ct.c_ulong, ct.POINTER(ct.c_ulong), ct.c_long]
      theDLL.DTWAIN_GetDSMFullName.argtypes = [ct.c_long, ct.c_char_p, ct.c_long, ct.POINTER(ct.c_long)]
      theDLL.DTWAIN_GetDSMFullNameA.argtypes = [ct.c_long, ct.c_char_p, ct.c_long, ct.POINTER(ct.c_long)]
@@ -5851,6 +5917,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_GetJobControl.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.c_long]
      theDLL.DTWAIN_GetJobControlEx.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_GetJpegValues.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.POINTER(ct.c_long)]
+     theDLL.DTWAIN_GetJpegXLQuality.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long)]
      theDLL.DTWAIN_GetJpegXRValues.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.POINTER(ct.c_long)]
      theDLL.DTWAIN_GetLastCapEnumIndices.argtypes = [ct.c_void_p, ct.POINTER(ct.c_long), ct.POINTER(ct.c_long)]
      theDLL.DTWAIN_GetLastTwainError.argtypes = [ct.POINTER(ct.c_ulong), ct.POINTER(ct.c_ulong)]
@@ -6066,6 +6133,7 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_IsFeederSensitive.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_IsFeederSupported.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_IsFileSystemSupported.argtypes = [ct.c_void_p]
+     theDLL.DTWAIN_IsFileTypeSupported.argtypes = [ct.c_long]
      theDLL.DTWAIN_IsFileXferSupported.argtypes = [ct.c_void_p, ct.c_long]
      theDLL.DTWAIN_IsGetMessageLoopEnabled.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_IsIAFieldALastPageSupported.argtypes = [ct.c_void_p]
@@ -6273,6 +6341,9 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_SetCaption.argtypes = [ct.c_void_p, ct.c_char_p]
      theDLL.DTWAIN_SetCaptionA.argtypes = [ct.c_void_p, ct.c_char_p]
      theDLL.DTWAIN_SetCaptionW.argtypes = [ct.c_void_p, ct.c_wchar_p]
+     theDLL.DTWAIN_SetComponentPath.argtypes = [ct.c_long, ct.c_char_p]
+     theDLL.DTWAIN_SetComponentPathA.argtypes = [ct.c_long, ct.c_char_p]
+     theDLL.DTWAIN_SetComponentPathW.argtypes = [ct.c_long, ct.c_wchar_p]
      theDLL.DTWAIN_SetCompressionType.argtypes = [ct.c_void_p, ct.c_long, ct.c_long]
      theDLL.DTWAIN_SetContrast.argtypes = [ct.c_void_p, ct.c_double]
      theDLL.DTWAIN_SetContrastString.argtypes = [ct.c_void_p, ct.c_char_p]
@@ -6318,6 +6389,8 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_SetHighlightStringW.argtypes = [ct.c_void_p, ct.c_wchar_p]
      theDLL.DTWAIN_SetJobControl.argtypes = [ct.c_void_p, ct.c_long, ct.c_long]
      theDLL.DTWAIN_SetJpegValues.argtypes = [ct.c_void_p, ct.c_long, ct.c_long]
+     theDLL.DTWAIN_SetJpegXLQuality.argtypes = [ct.c_void_p, ct.c_long]
+     theDLL.DTWAIN_SetJpegXLThreadCount.argtypes = [ct.c_long]
      theDLL.DTWAIN_SetJpegXRValues.argtypes = [ct.c_void_p, ct.c_long, ct.c_long]
      theDLL.DTWAIN_SetLanguage.argtypes = [ct.c_long]
      theDLL.DTWAIN_SetLastError.argtypes = [ct.c_long]

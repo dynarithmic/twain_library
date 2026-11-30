@@ -256,6 +256,7 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_ClearErrorBuffer();
         DTWAIN_BOOL DTWAIN_ClearPDFTextElements(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_ClearPage(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_CloseOCRInterface();
         DTWAIN_BOOL DTWAIN_CloseSource(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_CloseSourceUI(DTWAIN_SOURCE Source);
         HANDLE DTWAIN_ConvertDIBToBitmap(HANDLE hDib, HANDLE hPalette);
@@ -294,6 +295,7 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_EnablePrinter(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableThumbnail(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableTripletsNotify(DTWAIN_BOOL bSet);
+        DTWAIN_BOOL DTWAIN_EnableWindowMsgNotify(DTWAIN_BOOL bSet);
         DTWAIN_BOOL DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle);
         DTWAIN_BOOL DTWAIN_EndTwainSession();
         DTWAIN_BOOL DTWAIN_EnumAlarmVolumes(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray, DTWAIN_BOOL expandIfRange);
@@ -364,6 +366,8 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_ARRAY DTWAIN_EnumMaxBuffersEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bExpandRange);
         DTWAIN_BOOL DTWAIN_EnumNoiseFilters(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray);
         DTWAIN_ARRAY DTWAIN_EnumNoiseFiltersEx(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_EnumOCREngines(LPDTWAIN_ARRAY OCRInterfaces);
+        DTWAIN_ARRAY DTWAIN_EnumOCREnginesEx();
         DTWAIN_BOOL DTWAIN_EnumOCRInterfaces(LPDTWAIN_ARRAY OCRInterfaces);
         DTWAIN_ARRAY DTWAIN_EnumOCRInterfacesEx();
         DTWAIN_BOOL DTWAIN_EnumOCRSupportedCaps(DTWAIN_OCRENGINE Engine, LPDTWAIN_ARRAY SupportedCaps);
@@ -523,6 +527,9 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_GetCaption(DTWAIN_SOURCE Source, DTWAIN_CHARPTRTYPE Caption);
         DTWAIN_BOOL DTWAIN_GetCaptionA(DTWAIN_SOURCE Source, LPSTR Caption);
         DTWAIN_BOOL DTWAIN_GetCaptionW(DTWAIN_SOURCE Source, LPWSTR Caption);
+        LONG DTWAIN_GetComponentPath(LONG nComponent, DTWAIN_CHARPTRTYPE lpszOut, LONG nSize);
+        LONG DTWAIN_GetComponentPathA(LONG nComponent, LPSTR lpszOut, LONG nSize);
+        LONG DTWAIN_GetComponentPathW(LONG nComponent, LPWSTR lpszOut, LONG nSize);
         DTWAIN_BOOL DTWAIN_GetCompressionSize(DTWAIN_SOURCE Source, LPDWORD lBytes);
         DTWAIN_BOOL DTWAIN_GetCompressionType(DTWAIN_SOURCE Source, LPLONG lpCompression, DTWAIN_BOOL bCurrent);
         LONG DTWAIN_GetCompressionTypeEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bCurrent);
@@ -547,6 +554,7 @@ function load32bitAnsi(DLLToLoad)
         LONG DTWAIN_GetCurrentFileNameW(DTWAIN_SOURCE Source, LPWSTR szName, LONG MaxLen);
         LONG DTWAIN_GetCurrentPageNum(DTWAIN_SOURCE Source);
         LONG DTWAIN_GetCurrentRetryCount(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_GetCurrentTwainTripletEx(TWAIN_IDENTITY pAppID, TWAIN_IDENTITY pSourceID, LPLONG lpDG, LPLONG lpDAT, LPLONG lpMsg, LPLONG64 lpMemRef);
         HANDLE DTWAIN_GetCustomDSData(DTWAIN_SOURCE Source, LPBYTE Data, DWORD dSize, LPDWORD pActualSize, LONG nFlags);
         LONG DTWAIN_GetDSMFullName(LONG DSMType, DTWAIN_CHARPTRTYPE szDLLName, LONG nMaxLen, LPLONG pWhichSearch);
         LONG DTWAIN_GetDSMFullNameA(LONG DSMType, LPSTR szDLLName, LONG nMaxLen, LPLONG pWhichSearch);
@@ -611,6 +619,8 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_GetJobControl(DTWAIN_SOURCE Source, LPLONG pJobControl, DTWAIN_BOOL bCurrent);
         LONG DTWAIN_GetJobControlEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bGetCurrent);
         DTWAIN_BOOL DTWAIN_GetJpegValues(DTWAIN_SOURCE Source, LPLONG pQuality, LPLONG Progressive);
+        DTWAIN_BOOL DTWAIN_GetJpegXLQuality(DTWAIN_SOURCE Source, LPLONG pQuality);
+        LONG DTWAIN_GetJpegXLThreadCount();
         DTWAIN_BOOL DTWAIN_GetJpegXRValues(DTWAIN_SOURCE Source, LPLONG pQuality, LPLONG Progressive);
         LONG DTWAIN_GetLanguage();
         DTWAIN_BOOL DTWAIN_GetLastCapEnumIndices(DTWAIN_SOURCE Source, LPLONG pCurrentIndex, LPLONG pDefaultIndex);
@@ -836,6 +846,7 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsFeederSensitive(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsFeederSupported(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsFileSystemSupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsFileTypeSupported(LONG fileType);
         DTWAIN_BOOL DTWAIN_IsFileXferSupported(DTWAIN_SOURCE Source, LONG lFileType);
         DTWAIN_BOOL DTWAIN_IsGetMessageLoopDetectionOn();
         DTWAIN_BOOL DTWAIN_IsGetMessageLoopEnabled(DTWAIN_SOURCE Source);
@@ -873,6 +884,7 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_IsNotifyTripletsEnabled();
         DTWAIN_BOOL DTWAIN_IsOCREngineActivated(DTWAIN_OCRENGINE OCREngine);
+        DTWAIN_BOOL DTWAIN_IsOCRInterfaceInitialized();
         DTWAIN_BOOL DTWAIN_IsOpenSourcesOnSelect();
         DTWAIN_BOOL DTWAIN_IsOrientationSupported(DTWAIN_SOURCE Source, LONG Orientation);
         DTWAIN_BOOL DTWAIN_IsOverscanSupported(DTWAIN_SOURCE Source, LONG SupportValue);
@@ -903,6 +915,7 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIControllable(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
@@ -1054,6 +1067,9 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetCaption(DTWAIN_SOURCE Source, DTWAIN_CCHARPTRTYPE Caption);
         DTWAIN_BOOL DTWAIN_SetCaptionA(DTWAIN_SOURCE Source, LPCSTR Caption);
         DTWAIN_BOOL DTWAIN_SetCaptionW(DTWAIN_SOURCE Source, LPCWSTR Caption);
+        DTWAIN_BOOL DTWAIN_SetComponentPath(LONG nComponent, DTWAIN_CCHARPTRTYPE sFilePath);
+        DTWAIN_BOOL DTWAIN_SetComponentPathA(LONG nComponent, LPCSTR szFilePath);
+        DTWAIN_BOOL DTWAIN_SetComponentPathW(LONG nComponent, LPCWSTR sFilePath);
         DTWAIN_BOOL DTWAIN_SetCompressionType(DTWAIN_SOURCE Source, LONG lCompression, DTWAIN_BOOL bSetCurrent);
         DTWAIN_BOOL DTWAIN_SetContrast(DTWAIN_SOURCE Source, DTWAIN_FLOAT Contrast);
         DTWAIN_BOOL DTWAIN_SetContrastString(DTWAIN_SOURCE Source, DTWAIN_CCHARPTRTYPE Contrast);
@@ -1099,6 +1115,8 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetHighlightStringW(DTWAIN_SOURCE Source, LPCWSTR Highlight);
         DTWAIN_BOOL DTWAIN_SetJobControl(DTWAIN_SOURCE Source, LONG JobControl, DTWAIN_BOOL bSetCurrent);
         DTWAIN_BOOL DTWAIN_SetJpegValues(DTWAIN_SOURCE Source, LONG Quality, LONG Progressive);
+        DTWAIN_BOOL DTWAIN_SetJpegXLQuality(DTWAIN_SOURCE Source, LONG Quality);
+        DTWAIN_BOOL DTWAIN_SetJpegXLThreadCount(LONG ThreadCount);
         DTWAIN_BOOL DTWAIN_SetJpegXRValues(DTWAIN_SOURCE Source, LONG Quality, LONG Progressive);
         DTWAIN_BOOL DTWAIN_SetLanguage(LONG nLanguage);
         LONG DTWAIN_SetLastError(LONG nError);
@@ -1486,6 +1504,7 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_ClearErrorBuffer();
         DTWAIN_BOOL DTWAIN_ClearPDFTextElements(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_ClearPage(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_CloseOCRInterface();
         DTWAIN_BOOL DTWAIN_CloseSource(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_CloseSourceUI(DTWAIN_SOURCE Source);
         HANDLE DTWAIN_ConvertDIBToBitmap(HANDLE hDib, HANDLE hPalette);
@@ -1524,6 +1543,7 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_EnablePrinter(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableThumbnail(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableTripletsNotify(DTWAIN_BOOL bSet);
+        DTWAIN_BOOL DTWAIN_EnableWindowMsgNotify(DTWAIN_BOOL bSet);
         DTWAIN_BOOL DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle);
         DTWAIN_BOOL DTWAIN_EndTwainSession();
         DTWAIN_BOOL DTWAIN_EnumAlarmVolumes(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray, DTWAIN_BOOL expandIfRange);
@@ -1594,6 +1614,8 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_ARRAY DTWAIN_EnumMaxBuffersEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bExpandRange);
         DTWAIN_BOOL DTWAIN_EnumNoiseFilters(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray);
         DTWAIN_ARRAY DTWAIN_EnumNoiseFiltersEx(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_EnumOCREngines(LPDTWAIN_ARRAY OCRInterfaces);
+        DTWAIN_ARRAY DTWAIN_EnumOCREnginesEx();
         DTWAIN_BOOL DTWAIN_EnumOCRInterfaces(LPDTWAIN_ARRAY OCRInterfaces);
         DTWAIN_ARRAY DTWAIN_EnumOCRInterfacesEx();
         DTWAIN_BOOL DTWAIN_EnumOCRSupportedCaps(DTWAIN_OCRENGINE Engine, LPDTWAIN_ARRAY SupportedCaps);
@@ -1753,6 +1775,9 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_GetCaption(DTWAIN_SOURCE Source, DTWAIN_CHARPTRTYPE Caption);
         DTWAIN_BOOL DTWAIN_GetCaptionA(DTWAIN_SOURCE Source, LPSTR Caption);
         DTWAIN_BOOL DTWAIN_GetCaptionW(DTWAIN_SOURCE Source, LPWSTR Caption);
+        LONG DTWAIN_GetComponentPath(LONG nComponent, DTWAIN_CHARPTRTYPE lpszOut, LONG nSize);
+        LONG DTWAIN_GetComponentPathA(LONG nComponent, LPSTR lpszOut, LONG nSize);
+        LONG DTWAIN_GetComponentPathW(LONG nComponent, LPWSTR lpszOut, LONG nSize);
         DTWAIN_BOOL DTWAIN_GetCompressionSize(DTWAIN_SOURCE Source, LPDWORD lBytes);
         DTWAIN_BOOL DTWAIN_GetCompressionType(DTWAIN_SOURCE Source, LPLONG lpCompression, DTWAIN_BOOL bCurrent);
         LONG DTWAIN_GetCompressionTypeEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bCurrent);
@@ -1777,6 +1802,7 @@ function load32bitUnicode(DLLToLoad)
         LONG DTWAIN_GetCurrentFileNameW(DTWAIN_SOURCE Source, LPWSTR szName, LONG MaxLen);
         LONG DTWAIN_GetCurrentPageNum(DTWAIN_SOURCE Source);
         LONG DTWAIN_GetCurrentRetryCount(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_GetCurrentTwainTripletEx(TWAIN_IDENTITY pAppID, TWAIN_IDENTITY pSourceID, LPLONG lpDG, LPLONG lpDAT, LPLONG lpMsg, LPLONG64 lpMemRef);
         HANDLE DTWAIN_GetCustomDSData(DTWAIN_SOURCE Source, LPBYTE Data, DWORD dSize, LPDWORD pActualSize, LONG nFlags);
         LONG DTWAIN_GetDSMFullName(LONG DSMType, DTWAIN_CHARPTRTYPE szDLLName, LONG nMaxLen, LPLONG pWhichSearch);
         LONG DTWAIN_GetDSMFullNameA(LONG DSMType, LPSTR szDLLName, LONG nMaxLen, LPLONG pWhichSearch);
@@ -1841,6 +1867,8 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_GetJobControl(DTWAIN_SOURCE Source, LPLONG pJobControl, DTWAIN_BOOL bCurrent);
         LONG DTWAIN_GetJobControlEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bGetCurrent);
         DTWAIN_BOOL DTWAIN_GetJpegValues(DTWAIN_SOURCE Source, LPLONG pQuality, LPLONG Progressive);
+        DTWAIN_BOOL DTWAIN_GetJpegXLQuality(DTWAIN_SOURCE Source, LPLONG pQuality);
+        LONG DTWAIN_GetJpegXLThreadCount();
         DTWAIN_BOOL DTWAIN_GetJpegXRValues(DTWAIN_SOURCE Source, LPLONG pQuality, LPLONG Progressive);
         LONG DTWAIN_GetLanguage();
         DTWAIN_BOOL DTWAIN_GetLastCapEnumIndices(DTWAIN_SOURCE Source, LPLONG pCurrentIndex, LPLONG pDefaultIndex);
@@ -2066,6 +2094,7 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsFeederSensitive(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsFeederSupported(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsFileSystemSupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsFileTypeSupported(LONG fileType);
         DTWAIN_BOOL DTWAIN_IsFileXferSupported(DTWAIN_SOURCE Source, LONG lFileType);
         DTWAIN_BOOL DTWAIN_IsGetMessageLoopDetectionOn();
         DTWAIN_BOOL DTWAIN_IsGetMessageLoopEnabled(DTWAIN_SOURCE Source);
@@ -2103,6 +2132,7 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_IsNotifyTripletsEnabled();
         DTWAIN_BOOL DTWAIN_IsOCREngineActivated(DTWAIN_OCRENGINE OCREngine);
+        DTWAIN_BOOL DTWAIN_IsOCRInterfaceInitialized();
         DTWAIN_BOOL DTWAIN_IsOpenSourcesOnSelect();
         DTWAIN_BOOL DTWAIN_IsOrientationSupported(DTWAIN_SOURCE Source, LONG Orientation);
         DTWAIN_BOOL DTWAIN_IsOverscanSupported(DTWAIN_SOURCE Source, LONG SupportValue);
@@ -2133,6 +2163,7 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIControllable(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
@@ -2284,6 +2315,9 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetCaption(DTWAIN_SOURCE Source, DTWAIN_CCHARPTRTYPE Caption);
         DTWAIN_BOOL DTWAIN_SetCaptionA(DTWAIN_SOURCE Source, LPCSTR Caption);
         DTWAIN_BOOL DTWAIN_SetCaptionW(DTWAIN_SOURCE Source, LPCWSTR Caption);
+        DTWAIN_BOOL DTWAIN_SetComponentPath(LONG nComponent, DTWAIN_CCHARPTRTYPE sFilePath);
+        DTWAIN_BOOL DTWAIN_SetComponentPathA(LONG nComponent, LPCSTR szFilePath);
+        DTWAIN_BOOL DTWAIN_SetComponentPathW(LONG nComponent, LPCWSTR sFilePath);
         DTWAIN_BOOL DTWAIN_SetCompressionType(DTWAIN_SOURCE Source, LONG lCompression, DTWAIN_BOOL bSetCurrent);
         DTWAIN_BOOL DTWAIN_SetContrast(DTWAIN_SOURCE Source, DTWAIN_FLOAT Contrast);
         DTWAIN_BOOL DTWAIN_SetContrastString(DTWAIN_SOURCE Source, DTWAIN_CCHARPTRTYPE Contrast);
@@ -2329,6 +2363,8 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetHighlightStringW(DTWAIN_SOURCE Source, LPCWSTR Highlight);
         DTWAIN_BOOL DTWAIN_SetJobControl(DTWAIN_SOURCE Source, LONG JobControl, DTWAIN_BOOL bSetCurrent);
         DTWAIN_BOOL DTWAIN_SetJpegValues(DTWAIN_SOURCE Source, LONG Quality, LONG Progressive);
+        DTWAIN_BOOL DTWAIN_SetJpegXLQuality(DTWAIN_SOURCE Source, LONG Quality);
+        DTWAIN_BOOL DTWAIN_SetJpegXLThreadCount(LONG ThreadCount);
         DTWAIN_BOOL DTWAIN_SetJpegXRValues(DTWAIN_SOURCE Source, LONG Quality, LONG Progressive);
         DTWAIN_BOOL DTWAIN_SetLanguage(LONG nLanguage);
         LONG DTWAIN_SetLastError(LONG nError);
@@ -2716,6 +2752,7 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_ClearErrorBuffer();
         DTWAIN_BOOL DTWAIN_ClearPDFTextElements(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_ClearPage(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_CloseOCRInterface();
         DTWAIN_BOOL DTWAIN_CloseSource(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_CloseSourceUI(DTWAIN_SOURCE Source);
         HANDLE DTWAIN_ConvertDIBToBitmap(HANDLE hDib, HANDLE hPalette);
@@ -2754,6 +2791,7 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_EnablePrinter(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableThumbnail(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableTripletsNotify(DTWAIN_BOOL bSet);
+        DTWAIN_BOOL DTWAIN_EnableWindowMsgNotify(DTWAIN_BOOL bSet);
         DTWAIN_BOOL DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle);
         DTWAIN_BOOL DTWAIN_EndTwainSession();
         DTWAIN_BOOL DTWAIN_EnumAlarmVolumes(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray, DTWAIN_BOOL expandIfRange);
@@ -2824,6 +2862,8 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_ARRAY DTWAIN_EnumMaxBuffersEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bExpandRange);
         DTWAIN_BOOL DTWAIN_EnumNoiseFilters(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray);
         DTWAIN_ARRAY DTWAIN_EnumNoiseFiltersEx(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_EnumOCREngines(LPDTWAIN_ARRAY OCRInterfaces);
+        DTWAIN_ARRAY DTWAIN_EnumOCREnginesEx();
         DTWAIN_BOOL DTWAIN_EnumOCRInterfaces(LPDTWAIN_ARRAY OCRInterfaces);
         DTWAIN_ARRAY DTWAIN_EnumOCRInterfacesEx();
         DTWAIN_BOOL DTWAIN_EnumOCRSupportedCaps(DTWAIN_OCRENGINE Engine, LPDTWAIN_ARRAY SupportedCaps);
@@ -2983,6 +3023,9 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_GetCaption(DTWAIN_SOURCE Source, DTWAIN_CHARPTRTYPE Caption);
         DTWAIN_BOOL DTWAIN_GetCaptionA(DTWAIN_SOURCE Source, LPSTR Caption);
         DTWAIN_BOOL DTWAIN_GetCaptionW(DTWAIN_SOURCE Source, LPWSTR Caption);
+        LONG DTWAIN_GetComponentPath(LONG nComponent, DTWAIN_CHARPTRTYPE lpszOut, LONG nSize);
+        LONG DTWAIN_GetComponentPathA(LONG nComponent, LPSTR lpszOut, LONG nSize);
+        LONG DTWAIN_GetComponentPathW(LONG nComponent, LPWSTR lpszOut, LONG nSize);
         DTWAIN_BOOL DTWAIN_GetCompressionSize(DTWAIN_SOURCE Source, LPDWORD lBytes);
         DTWAIN_BOOL DTWAIN_GetCompressionType(DTWAIN_SOURCE Source, LPLONG lpCompression, DTWAIN_BOOL bCurrent);
         LONG DTWAIN_GetCompressionTypeEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bCurrent);
@@ -3007,6 +3050,7 @@ function load64bitAnsi(DLLToLoad)
         LONG DTWAIN_GetCurrentFileNameW(DTWAIN_SOURCE Source, LPWSTR szName, LONG MaxLen);
         LONG DTWAIN_GetCurrentPageNum(DTWAIN_SOURCE Source);
         LONG DTWAIN_GetCurrentRetryCount(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_GetCurrentTwainTripletEx(TWAIN_IDENTITY pAppID, TWAIN_IDENTITY pSourceID, LPLONG lpDG, LPLONG lpDAT, LPLONG lpMsg, LPLONG64 lpMemRef);
         HANDLE DTWAIN_GetCustomDSData(DTWAIN_SOURCE Source, LPBYTE Data, DWORD dSize, LPDWORD pActualSize, LONG nFlags);
         LONG DTWAIN_GetDSMFullName(LONG DSMType, DTWAIN_CHARPTRTYPE szDLLName, LONG nMaxLen, LPLONG pWhichSearch);
         LONG DTWAIN_GetDSMFullNameA(LONG DSMType, LPSTR szDLLName, LONG nMaxLen, LPLONG pWhichSearch);
@@ -3071,6 +3115,8 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_GetJobControl(DTWAIN_SOURCE Source, LPLONG pJobControl, DTWAIN_BOOL bCurrent);
         LONG DTWAIN_GetJobControlEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bGetCurrent);
         DTWAIN_BOOL DTWAIN_GetJpegValues(DTWAIN_SOURCE Source, LPLONG pQuality, LPLONG Progressive);
+        DTWAIN_BOOL DTWAIN_GetJpegXLQuality(DTWAIN_SOURCE Source, LPLONG pQuality);
+        LONG DTWAIN_GetJpegXLThreadCount();
         DTWAIN_BOOL DTWAIN_GetJpegXRValues(DTWAIN_SOURCE Source, LPLONG pQuality, LPLONG Progressive);
         LONG DTWAIN_GetLanguage();
         DTWAIN_BOOL DTWAIN_GetLastCapEnumIndices(DTWAIN_SOURCE Source, LPLONG pCurrentIndex, LPLONG pDefaultIndex);
@@ -3296,6 +3342,7 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsFeederSensitive(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsFeederSupported(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsFileSystemSupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsFileTypeSupported(LONG fileType);
         DTWAIN_BOOL DTWAIN_IsFileXferSupported(DTWAIN_SOURCE Source, LONG lFileType);
         DTWAIN_BOOL DTWAIN_IsGetMessageLoopDetectionOn();
         DTWAIN_BOOL DTWAIN_IsGetMessageLoopEnabled(DTWAIN_SOURCE Source);
@@ -3333,6 +3380,7 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_IsNotifyTripletsEnabled();
         DTWAIN_BOOL DTWAIN_IsOCREngineActivated(DTWAIN_OCRENGINE OCREngine);
+        DTWAIN_BOOL DTWAIN_IsOCRInterfaceInitialized();
         DTWAIN_BOOL DTWAIN_IsOpenSourcesOnSelect();
         DTWAIN_BOOL DTWAIN_IsOrientationSupported(DTWAIN_SOURCE Source, LONG Orientation);
         DTWAIN_BOOL DTWAIN_IsOverscanSupported(DTWAIN_SOURCE Source, LONG SupportValue);
@@ -3363,6 +3411,7 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIControllable(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
@@ -3514,6 +3563,9 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetCaption(DTWAIN_SOURCE Source, DTWAIN_CCHARPTRTYPE Caption);
         DTWAIN_BOOL DTWAIN_SetCaptionA(DTWAIN_SOURCE Source, LPCSTR Caption);
         DTWAIN_BOOL DTWAIN_SetCaptionW(DTWAIN_SOURCE Source, LPCWSTR Caption);
+        DTWAIN_BOOL DTWAIN_SetComponentPath(LONG nComponent, DTWAIN_CCHARPTRTYPE sFilePath);
+        DTWAIN_BOOL DTWAIN_SetComponentPathA(LONG nComponent, LPCSTR szFilePath);
+        DTWAIN_BOOL DTWAIN_SetComponentPathW(LONG nComponent, LPCWSTR sFilePath);
         DTWAIN_BOOL DTWAIN_SetCompressionType(DTWAIN_SOURCE Source, LONG lCompression, DTWAIN_BOOL bSetCurrent);
         DTWAIN_BOOL DTWAIN_SetContrast(DTWAIN_SOURCE Source, DTWAIN_FLOAT Contrast);
         DTWAIN_BOOL DTWAIN_SetContrastString(DTWAIN_SOURCE Source, DTWAIN_CCHARPTRTYPE Contrast);
@@ -3559,6 +3611,8 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetHighlightStringW(DTWAIN_SOURCE Source, LPCWSTR Highlight);
         DTWAIN_BOOL DTWAIN_SetJobControl(DTWAIN_SOURCE Source, LONG JobControl, DTWAIN_BOOL bSetCurrent);
         DTWAIN_BOOL DTWAIN_SetJpegValues(DTWAIN_SOURCE Source, LONG Quality, LONG Progressive);
+        DTWAIN_BOOL DTWAIN_SetJpegXLQuality(DTWAIN_SOURCE Source, LONG Quality);
+        DTWAIN_BOOL DTWAIN_SetJpegXLThreadCount(LONG ThreadCount);
         DTWAIN_BOOL DTWAIN_SetJpegXRValues(DTWAIN_SOURCE Source, LONG Quality, LONG Progressive);
         DTWAIN_BOOL DTWAIN_SetLanguage(LONG nLanguage);
         LONG DTWAIN_SetLastError(LONG nError);
@@ -3946,6 +4000,7 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_ClearErrorBuffer();
         DTWAIN_BOOL DTWAIN_ClearPDFTextElements(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_ClearPage(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_CloseOCRInterface();
         DTWAIN_BOOL DTWAIN_CloseSource(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_CloseSourceUI(DTWAIN_SOURCE Source);
         HANDLE DTWAIN_ConvertDIBToBitmap(HANDLE hDib, HANDLE hPalette);
@@ -3984,6 +4039,7 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_EnablePrinter(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableThumbnail(DTWAIN_SOURCE Source, DTWAIN_BOOL bEnable);
         DTWAIN_BOOL DTWAIN_EnableTripletsNotify(DTWAIN_BOOL bSet);
+        DTWAIN_BOOL DTWAIN_EnableWindowMsgNotify(DTWAIN_BOOL bSet);
         DTWAIN_BOOL DTWAIN_EndThread(DTWAIN_HANDLE DLLHandle);
         DTWAIN_BOOL DTWAIN_EndTwainSession();
         DTWAIN_BOOL DTWAIN_EnumAlarmVolumes(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray, DTWAIN_BOOL expandIfRange);
@@ -4054,6 +4110,8 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_ARRAY DTWAIN_EnumMaxBuffersEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bExpandRange);
         DTWAIN_BOOL DTWAIN_EnumNoiseFilters(DTWAIN_SOURCE Source, LPDTWAIN_ARRAY pArray);
         DTWAIN_ARRAY DTWAIN_EnumNoiseFiltersEx(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_EnumOCREngines(LPDTWAIN_ARRAY OCRInterfaces);
+        DTWAIN_ARRAY DTWAIN_EnumOCREnginesEx();
         DTWAIN_BOOL DTWAIN_EnumOCRInterfaces(LPDTWAIN_ARRAY OCRInterfaces);
         DTWAIN_ARRAY DTWAIN_EnumOCRInterfacesEx();
         DTWAIN_BOOL DTWAIN_EnumOCRSupportedCaps(DTWAIN_OCRENGINE Engine, LPDTWAIN_ARRAY SupportedCaps);
@@ -4213,6 +4271,9 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_GetCaption(DTWAIN_SOURCE Source, DTWAIN_CHARPTRTYPE Caption);
         DTWAIN_BOOL DTWAIN_GetCaptionA(DTWAIN_SOURCE Source, LPSTR Caption);
         DTWAIN_BOOL DTWAIN_GetCaptionW(DTWAIN_SOURCE Source, LPWSTR Caption);
+        LONG DTWAIN_GetComponentPath(LONG nComponent, DTWAIN_CHARPTRTYPE lpszOut, LONG nSize);
+        LONG DTWAIN_GetComponentPathA(LONG nComponent, LPSTR lpszOut, LONG nSize);
+        LONG DTWAIN_GetComponentPathW(LONG nComponent, LPWSTR lpszOut, LONG nSize);
         DTWAIN_BOOL DTWAIN_GetCompressionSize(DTWAIN_SOURCE Source, LPDWORD lBytes);
         DTWAIN_BOOL DTWAIN_GetCompressionType(DTWAIN_SOURCE Source, LPLONG lpCompression, DTWAIN_BOOL bCurrent);
         LONG DTWAIN_GetCompressionTypeEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bCurrent);
@@ -4237,6 +4298,7 @@ function load64bitUnicode(DLLToLoad)
         LONG DTWAIN_GetCurrentFileNameW(DTWAIN_SOURCE Source, LPWSTR szName, LONG MaxLen);
         LONG DTWAIN_GetCurrentPageNum(DTWAIN_SOURCE Source);
         LONG DTWAIN_GetCurrentRetryCount(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_GetCurrentTwainTripletEx(TWAIN_IDENTITY pAppID, TWAIN_IDENTITY pSourceID, LPLONG lpDG, LPLONG lpDAT, LPLONG lpMsg, LPLONG64 lpMemRef);
         HANDLE DTWAIN_GetCustomDSData(DTWAIN_SOURCE Source, LPBYTE Data, DWORD dSize, LPDWORD pActualSize, LONG nFlags);
         LONG DTWAIN_GetDSMFullName(LONG DSMType, DTWAIN_CHARPTRTYPE szDLLName, LONG nMaxLen, LPLONG pWhichSearch);
         LONG DTWAIN_GetDSMFullNameA(LONG DSMType, LPSTR szDLLName, LONG nMaxLen, LPLONG pWhichSearch);
@@ -4301,6 +4363,8 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_GetJobControl(DTWAIN_SOURCE Source, LPLONG pJobControl, DTWAIN_BOOL bCurrent);
         LONG DTWAIN_GetJobControlEx(DTWAIN_SOURCE Source, DTWAIN_BOOL bGetCurrent);
         DTWAIN_BOOL DTWAIN_GetJpegValues(DTWAIN_SOURCE Source, LPLONG pQuality, LPLONG Progressive);
+        DTWAIN_BOOL DTWAIN_GetJpegXLQuality(DTWAIN_SOURCE Source, LPLONG pQuality);
+        LONG DTWAIN_GetJpegXLThreadCount();
         DTWAIN_BOOL DTWAIN_GetJpegXRValues(DTWAIN_SOURCE Source, LPLONG pQuality, LPLONG Progressive);
         LONG DTWAIN_GetLanguage();
         DTWAIN_BOOL DTWAIN_GetLastCapEnumIndices(DTWAIN_SOURCE Source, LPLONG pCurrentIndex, LPLONG pDefaultIndex);
@@ -4526,6 +4590,7 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsFeederSensitive(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsFeederSupported(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsFileSystemSupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsFileTypeSupported(LONG fileType);
         DTWAIN_BOOL DTWAIN_IsFileXferSupported(DTWAIN_SOURCE Source, LONG lFileType);
         DTWAIN_BOOL DTWAIN_IsGetMessageLoopDetectionOn();
         DTWAIN_BOOL DTWAIN_IsGetMessageLoopEnabled(DTWAIN_SOURCE Source);
@@ -4563,6 +4628,7 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_IsNotifyTripletsEnabled();
         DTWAIN_BOOL DTWAIN_IsOCREngineActivated(DTWAIN_OCRENGINE OCREngine);
+        DTWAIN_BOOL DTWAIN_IsOCRInterfaceInitialized();
         DTWAIN_BOOL DTWAIN_IsOpenSourcesOnSelect();
         DTWAIN_BOOL DTWAIN_IsOrientationSupported(DTWAIN_SOURCE Source, LONG Orientation);
         DTWAIN_BOOL DTWAIN_IsOverscanSupported(DTWAIN_SOURCE Source, LONG SupportValue);
@@ -4593,6 +4659,7 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIControllable(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
+        DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
         DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
         DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
@@ -4744,6 +4811,9 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetCaption(DTWAIN_SOURCE Source, DTWAIN_CCHARPTRTYPE Caption);
         DTWAIN_BOOL DTWAIN_SetCaptionA(DTWAIN_SOURCE Source, LPCSTR Caption);
         DTWAIN_BOOL DTWAIN_SetCaptionW(DTWAIN_SOURCE Source, LPCWSTR Caption);
+        DTWAIN_BOOL DTWAIN_SetComponentPath(LONG nComponent, DTWAIN_CCHARPTRTYPE sFilePath);
+        DTWAIN_BOOL DTWAIN_SetComponentPathA(LONG nComponent, LPCSTR szFilePath);
+        DTWAIN_BOOL DTWAIN_SetComponentPathW(LONG nComponent, LPCWSTR sFilePath);
         DTWAIN_BOOL DTWAIN_SetCompressionType(DTWAIN_SOURCE Source, LONG lCompression, DTWAIN_BOOL bSetCurrent);
         DTWAIN_BOOL DTWAIN_SetContrast(DTWAIN_SOURCE Source, DTWAIN_FLOAT Contrast);
         DTWAIN_BOOL DTWAIN_SetContrastString(DTWAIN_SOURCE Source, DTWAIN_CCHARPTRTYPE Contrast);
@@ -4789,6 +4859,8 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetHighlightStringW(DTWAIN_SOURCE Source, LPCWSTR Highlight);
         DTWAIN_BOOL DTWAIN_SetJobControl(DTWAIN_SOURCE Source, LONG JobControl, DTWAIN_BOOL bSetCurrent);
         DTWAIN_BOOL DTWAIN_SetJpegValues(DTWAIN_SOURCE Source, LONG Quality, LONG Progressive);
+        DTWAIN_BOOL DTWAIN_SetJpegXLQuality(DTWAIN_SOURCE Source, LONG Quality);
+        DTWAIN_BOOL DTWAIN_SetJpegXLThreadCount(LONG ThreadCount);
         DTWAIN_BOOL DTWAIN_SetJpegXRValues(DTWAIN_SOURCE Source, LONG Quality, LONG Progressive);
         DTWAIN_BOOL DTWAIN_SetLanguage(LONG nLanguage);
         LONG DTWAIN_SetLastError(LONG nError);

@@ -6,7 +6,7 @@
 * The DTWAIN Library online help file can be found [here](https://www.dynarithmic.com/onlinehelp/dtwain/newversion/Dynarithmic%20TWAIN%20Library,%20Version%205.x.html), and in .CHM (Windows Help) format [here](https://github.com/dynarithmic/twain_library-helpdocs/tree/main/windows).  
 
     The .CHM file and online-help are being updated to version 5.x on a constant basis.  Updates will be made available in the [help repository](https://github.com/dynarithmic/twain_library-helpdocs/tree/main), as it may have information that pertains to the older commercial version of DTWAIN that will have to be updated or removed.
-* The current version of DTWAIN is [**5.10.0** (See Version History)](https://github.com/dynarithmic/twain_library/tree/master/updates/updates.txt).
+* The current version of DTWAIN is [**5.10.1** (See Version History)](https://github.com/dynarithmic/twain_library/tree/master/updates/updates.txt).
 
 **Please note that the source code and sample programs for the Dynarithmic TWAIN Library has moved to [this repository](https://github.com/dynarithmic/twain_library_source/tree/main)**.
 
@@ -34,15 +34,13 @@
 <a id="anchor-what-is-dtwain"></a>
 ### What is the Dynarithmic TWAIN library? ###
 
-* The Dynarithmic TWAIN Library (also known as DTWAIN) is an open source, powerful programmer's library that will allow you to easily integrate TWAIN image acquisition from any TWAIN scanner or digital camera into your applications.  
+* The Dynarithmic TWAIN Library (also known as DTWAIN) is an open source, powerful programmer's library that will allow you to easily integrate TWAIN image acquisition from any TWAIN scanner or digital camera into your applications.  The images can be acquired to memory (Windows Device Independent Bitmaps) memory compressed images (if the device supports compression) or saved to [various file formats](https://github.com/dynarithmic/twain_library/SupportedFileFormats.md).
 
-* DTWAIN is implemented as a 32-bit and 64-bit Windows Dynamic Link Library (DLL), and to communicate with the DLL, exported functions are provided.  This allows any Windows-based computer language that can call exported DLL functions (directly or indirectly) to be able to use DTWAIN.  This includes C, C++, C#, Visual Basic, Python, Delphi, Lua, Java, Ruby, Rust, Go, F#, and numerous other languages.
+* DTWAIN is implemented as a 32-bit and 64-bit Windows Dynamic Link Library (DLL), and to communicate with the DLL, exported functions are provided.  This allows [any computer language](#otherlanguages) that can call exported Windows DLL functions to be able to use DTWAIN.  This includes C, C++, C#, Visual Basic, Python, Delphi, Lua, Java, Ruby, Rust, Go, F#, and numerous other languages.
 
 * If you are not familiar with the TWAIN standard and image acquisition from TWAIN-enabled devices, please head to the official TWAIN website at [http://www.twain.org](http://www.twain.org) for more information.  If you've ever bought or used a scanner, and came across the words "TWAIN compliant" or "TWAIN driver", well you're on the right track.  If you're interested in getting these devices to work in your **C, C++, C#, D, Delphi, F#, Lua, Java, Visual Basic, Perl, Python, Ruby, Rust, Go** (and other languages) application, you've come to the right place.  
 
 * The DTWAIN library relieves the programmer of having to get into the details of writing low-level code that follows the TWAIN specification to retrieve images from a TWAIN device -- just a few function calls to initialize and acquire images from the TWAIN device is all that's required.  
-
-(There is nothing wrong with understanding the TWAIN specification, as this will enhance your knowledge of how the DTWAIN library works internally.  However the high-level of abstraction of the TWAIN protocol makes this library simple for even the novice programmer to use).
 
 ----------
 ----------
@@ -111,7 +109,11 @@ If you choose option 2), you can get the Visual C++ runtime libraries <a href="h
 
 In addition, the release version of the Programming Database (.PDB) files are available [here for 32-bit](https://github.com/dynarithmic/twain_library/releases/latest/download/DTWAIN-ReleasePDB-x86.zip) and [here for 64-bit](https://github.com/dynarithmic/twain_library/releases/latest/download/DTWAIN-ReleasePDB-x64.zip).  This will aid in debugging any issues involving DTWAIN utilizing the Microsoft Visual Studio debugger and/or the WinDBG Microsoft debugger.
 
-Note: Starting with **DTWAIN 5.9.1**, prebuilt DTWAIN DLLs that had the "no-logging" option, even though a bit smaller than the DLL's that had logging support, are no longer distributed separately.  All standard DTWAIN release DLLs include logging support.  Developers who require no-logging builds may [rebuild DTWAIN from source](https://github.com/dynarithmic/twain_library_source) using the `DTWAIN_ENABLE_LOGCALLSTACK=OFF` in the CMake build options.
+----
+
+Note:  To acquire images to the JPEG-XL format, additional support DLL's are required.  These DLL's can be found in the [jpegxl_binaries.zip]() file and must be installed and accessible.  The `jxl32` folder will contain the 32-bit JPEG-XL libraries, while the 64-bit JPEG-XL libraries are found in the `jxl64` folder.  You can use the `DTWAIN_SetComponentPath` DTWAIN API function to set the path where the DLL's are found, or you can place the DLL's in the same directory as the DTWAIN DLL's).  
+
+More information on acquiring images to the JPEG-XL format, including setup, can be found [here](https://github.com/dynarithmic/twain_library/blob/master/JPEGXL_Installation.md).
 
 ----
 
@@ -418,6 +420,7 @@ DTWAIN includes computer language bindings and demo programs for the following c
   - [C and C++](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/C_CPP_DynamicLoad) -- using no import libraries.
   - [C#](https://github.com/dynarithmic/twain_library/tree/master/demos/C%23)
   - [D](https://github.com/dynarithmic/twain_library/tree/master/demos/D)
+  - [Dart](https://github.com/dynarithmic/twain_library/tree/master/demos/Dart)
   - [Delphi](https://github.com/dynarithmic/twain_library/tree/master/demos/Delphi)
   - [F#](https://github.com/dynarithmic/twain_library/tree/master/demos/F%23)
   - [Go](https://github.com/dynarithmic/twain_library/tree/master/demos/Go)
@@ -522,7 +525,7 @@ The source code and instructions for building DTWAIN are found [here](https://gi
 ----------
 <a name="anchor-linux"></a>
 ### Is DTWAIN compatible with Linux? ###
-Currently, there is no official support for Linux, but things are changing rapidly.
+Currently, there is no official support for Linux.
 
 As some may be aware, the TWAIN standard itself is implemented for Linux, but my opinion is that the support is poor.  There is little in terms of actual TWAIN sources to run tests against, and only certain Linux distributions are "supported" (I put this in quotes, since it is still difficult to find TWAIN drivers to run tests against).
 
@@ -530,7 +533,7 @@ The Linux distribution must have the Data Source Manager (DSM) installed (**usr/
 
 Since there are no pre-built DSM binaries, you can find the DSM source code [here on Github](https://github.com/twain/twain-dsm) and attempt to build the binaries yourself.  However, you may need to change the build scripts, since some of them are hard-coded for certain Ubuntu versions.
 
-Once the DSM is built and installed, the build of DTWAIN can be done using the files in the source directory.  We used the CodeBlocks IDE (using g++ 6.x or higher) to organize the project (we don't currently have a CMake for DTWAIN, but one is in the works).  We also used a custom FreeImage script to do the FreeImage build.  Once done, we found no issues communicating with the Linux DSM with a small test program:
+Once the DSM is built and installed, the build of DTWAIN can be done using the files in the source directory.  We used the CodeBlocks IDE (using g++ 6.x or higher) to organize the project.  Once done, we found no issues communicating with the Linux DSM with a small test program:
 
     #include "dtwain.h"
     int main()

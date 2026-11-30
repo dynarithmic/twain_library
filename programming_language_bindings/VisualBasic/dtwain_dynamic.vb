@@ -421,6 +421,7 @@ Namespace Dynarithmic
         Public Const DTWAIN_JPEGXR As Integer = 12000
         Public Const DTWAIN_SVG As Integer = 13000
         Public Const DTWAIN_SVGZ As Integer = 13001
+        Public Const DTWAIN_JPEGXL As Integer = 14000
         Public Const DTWAIN_INCHES As Integer = 0
         Public Const DTWAIN_CENTIMETERS As Integer = 1
         Public Const DTWAIN_PICAS As Integer = 2
@@ -642,6 +643,7 @@ Namespace Dynarithmic
         Public Const DTWAIN_TN_QUERYUPDATEDIBORIG As Integer = 1308
         Public Const DTWAIN_TN_QUERYUPDATEDIBRESAMPLED As Integer = 1309
         Public Const DTWAIN_TN_PENDINGXFERSRETRIEVED As Integer = 1310
+        Public Const DTWAIN_TN_STRIPALIGNMENTFAILURE As Integer = 1311
         Public Const DTWAIN_PDFOCR_CLEANTEXT1 As Integer = 1
         Public Const DTWAIN_PDFOCR_CLEANTEXT2 As Integer = 2
         Public Const DTWAIN_MODAL As Integer = 0
@@ -1004,6 +1006,10 @@ Namespace Dynarithmic
         Public Const DTWAIN_ERR_ACTIVE_TWAINSESSION As Integer = (-1091)
         Public Const DTWAIN_ERR_DSMVERSION_NOTSUPPORTED As Integer = (-1092)
         Public Const DTWAIN_ERR_TWENUMERATOR_NOTUSED As Integer = (-1093)
+        Public Const DTWAIN_ERR_JXL_NOTAVAILABLE As Integer = (-1094)
+        Public Const DTWAIN_ERR_JXL_ALREADYLOADED As Integer = (-1095)
+        Public Const DTWAIN_ERR_INVALID_PATH As Integer = (-1096)
+        Public Const DTWAIN_ERR_REGISTERWINDOWMESSAGE As Integer = (-1097)
         Public Const TWAIN_ERR_LOW_MEMORY As Integer = (-1100)
         Public Const TWAIN_ERR_FALSE_ALARM As Integer = (-1101)
         Public Const TWAIN_ERR_BUMMER As Integer = (-1102)
@@ -1133,7 +1139,9 @@ Namespace Dynarithmic
         Public Const DTWAIN_ERR_OCR_INVALIDPIXELTYPE As Integer = (-2105)
         Public Const DTWAIN_ERR_OCR_INVALIDBITDEPTH As Integer = (-2106)
         Public Const DTWAIN_ERR_OCR_RECOGNITIONERROR As Integer = (-2107)
-        Public Const DTWAIN_ERR_OCR_LAST As Integer = (-2108)
+        Public Const DTWAIN_ERR_OCR_SHUTDOWNFAILURE As Integer = (-2108)
+        Public Const DTWAIN_ERR_OCR_INITFAILURE As Integer = (-2109)
+        Public Const DTWAIN_ERR_OCR_LAST As Integer = (-2110)
         Public Const DTWAIN_ERR_LAST As Integer = DTWAIN_ERR_OCR_LAST
         Public Const DTWAIN_ERR_SOURCE_COULD_NOT_OPEN As Integer = (-2500)
         Public Const DTWAIN_ERR_SOURCE_COULD_NOT_CLOSE As Integer = (-2501)
@@ -1944,6 +1952,9 @@ Namespace Dynarithmic
         Public Const DTWAIN_CHECKDLLVERLESSEQ As Integer = 3
         Public Const DTWAIN_CHECKDLLVERGREATEREQ As Integer = 4
         Public Const DTWAIN_RESOURCE_COPYRIGHT As Integer = 9700
+        Public Const DTWAIN_COMPONENT_JPEGXL As Integer = 1
+        Public Const DTWAIN_COMPONENT_RESOURCES As Integer = 2
+        Public Const DTWAIN_COMPONENT_TRANSYMOCR As Integer = 3
 
         Public Delegate Function DTwainCallback(WParam As IntPtr, LParam As IntPtr, UserData As IntPtr) As IntPtr
         Public Delegate Function DTwainCallback64(WParam As IntPtr, LParam As IntPtr, UserData As IntPtr) As IntPtr
@@ -2373,6 +2384,9 @@ Namespace Dynarithmic
         Private Delegate Function DTWAIN_ClearPageDelegate(Source As System.IntPtr) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_CloseOCRInterfaceDelegate() As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_CloseSourceDelegate(Source As System.IntPtr) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
@@ -2473,6 +2487,9 @@ Namespace Dynarithmic
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_EnableTripletsNotifyDelegate(bSet As Integer) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_EnableWindowMsgNotifyDelegate(bSet As Integer) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_EndThreadDelegate(DLLHandle As System.IntPtr) As Integer
@@ -2683,6 +2700,12 @@ Namespace Dynarithmic
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_EnumNoiseFiltersExDelegate(Source As System.IntPtr) As System.IntPtr
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_EnumOCREnginesDelegate(ByRef OCRInterfaces As System.IntPtr) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_EnumOCREnginesExDelegate() As System.IntPtr
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_EnumOCRInterfacesDelegate(ByRef OCRInterfaces As System.IntPtr) As Integer
@@ -3047,6 +3070,9 @@ Namespace Dynarithmic
         <UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet:=CharSet.Unicode)>
         Private Delegate Function DTWAIN_GetCaptionDelegate(Source As System.IntPtr, <MarshalAs(UnmanagedType.LPTStr)> Caption As StringBuilder) As Integer
         
+        <UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet:=CharSet.Unicode)>
+        Private Delegate Function DTWAIN_GetComponentPathDelegate(nComponent As Integer, <MarshalAs(UnmanagedType.LPTStr)> lpszOut As StringBuilder, nSize As Integer) As Integer
+        
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_GetCompressionSizeDelegate(Source As System.IntPtr, ByRef lBytes As UInteger) As Integer
         
@@ -3091,6 +3117,9 @@ Namespace Dynarithmic
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_GetCurrentTwainTripletDelegate(ByRef pAppID As TW_IDENTITY, ByRef pSourceID As TW_IDENTITY, ByRef lpDG As Integer, ByRef lpDAT As Integer, ByRef lpMsg As Integer, ByRef lpMemRef As System.Int64) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_GetCurrentTwainTripletExDelegate(pAppID As System.IntPtr, pSourceID As System.IntPtr, ByRef lpDG As Integer, ByRef lpDAT As Integer, ByRef lpMsg As Integer, ByRef lpMemRef As System.Int64) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_GetCustomDSDataDelegate(Source As System.IntPtr, Data As Byte(), dSize As UInteger, ByRef pActualSize As UInteger, nFlags As Integer) As System.IntPtr
@@ -3217,6 +3246,12 @@ Namespace Dynarithmic
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_GetJpegValuesDelegate(Source As System.IntPtr, ByRef pQuality As Integer, ByRef Progressive As Integer) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_GetJpegXLQualityDelegate(Source As System.IntPtr, ByRef pQuality As Integer) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_GetJpegXLThreadCountDelegate() As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_GetJpegXRValuesDelegate(Source As System.IntPtr, ByRef pQuality As Integer, ByRef Progressive As Integer) As Integer
@@ -3669,6 +3704,9 @@ Namespace Dynarithmic
         Private Delegate Function DTWAIN_IsFileSystemSupportedDelegate(Source As System.IntPtr) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_IsFileTypeSupportedDelegate(fileType As Integer) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_IsFileXferSupportedDelegate(Source As System.IntPtr, lFileType As Integer) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
@@ -3780,6 +3818,9 @@ Namespace Dynarithmic
         Private Delegate Function DTWAIN_IsOCREngineActivatedDelegate(OCREngine As System.IntPtr) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_IsOCRInterfaceInitializedDelegate() As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_IsOpenSourcesOnSelectDelegate() As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
@@ -3865,6 +3906,9 @@ Namespace Dynarithmic
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_IsUIOnlySupportedDelegate(Source As System.IntPtr) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_IsWindowMsgNotifyEnabledDelegate() As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet:=CharSet.Unicode)>
         Private Delegate Function DTWAIN_LoadCustomStringResourcesDelegate(sLangDLL As String) As Integer
@@ -4157,6 +4201,9 @@ Namespace Dynarithmic
         <UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet:=CharSet.Unicode)>
         Private Delegate Function DTWAIN_SetCaptionDelegate(Source As System.IntPtr, Caption As String) As Integer
         
+        <UnmanagedFunctionPointer(CallingConvention.StdCall, CharSet:=CharSet.Unicode)>
+        Private Delegate Function DTWAIN_SetComponentPathDelegate(nComponent As Integer, sFilePath As String) As Integer
+        
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_SetCompressionTypeDelegate(Source As System.IntPtr, lCompression As Integer, bSetCurrent As Integer) As Integer
         
@@ -4249,6 +4296,12 @@ Namespace Dynarithmic
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_SetJpegValuesDelegate(Source As System.IntPtr, Quality As Integer, Progressive As Integer) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_SetJpegXLQualityDelegate(Source As System.IntPtr, Quality As Integer) As Integer
+        
+        <UnmanagedFunctionPointer(CallingConvention.StdCall)>
+        Private Delegate Function DTWAIN_SetJpegXLThreadCountDelegate(ThreadCount As Integer) As Integer
         
         <UnmanagedFunctionPointer(CallingConvention.StdCall)>
         Private Delegate Function DTWAIN_SetJpegXRValuesDelegate(Source As System.IntPtr, Quality As Integer, Progressive As Integer) As Integer
@@ -5093,6 +5146,10 @@ Namespace Dynarithmic
         Return api.DTWAIN_ClearPage(Source)
         End Function
         
+        Public Function DTWAIN_CloseOCRInterface() As Integer
+        Return api.DTWAIN_CloseOCRInterface()
+        End Function
+        
         Public Function DTWAIN_CloseSource(Source As System.IntPtr) As Integer
         Return api.DTWAIN_CloseSource(Source)
         End Function
@@ -5227,6 +5284,10 @@ Namespace Dynarithmic
         
         Public Function DTWAIN_EnableTripletsNotify(bSet As Integer) As Integer
         Return api.DTWAIN_EnableTripletsNotify(bSet)
+        End Function
+        
+        Public Function DTWAIN_EnableWindowMsgNotify(bSet As Integer) As Integer
+        Return api.DTWAIN_EnableWindowMsgNotify(bSet)
         End Function
         
         Public Function DTWAIN_EndThread(DLLHandle As System.IntPtr) As Integer
@@ -5507,6 +5568,14 @@ Namespace Dynarithmic
         
         Public Function DTWAIN_EnumNoiseFiltersEx(Source As System.IntPtr) As System.IntPtr
         Return api.DTWAIN_EnumNoiseFiltersEx(Source)
+        End Function
+        
+        Public Function DTWAIN_EnumOCREngines(ByRef OCRInterfaces As System.IntPtr) As Integer
+        Return api.DTWAIN_EnumOCREngines(OCRInterfaces)
+        End Function
+        
+        Public Function DTWAIN_EnumOCREnginesEx() As System.IntPtr
+        Return api.DTWAIN_EnumOCREnginesEx()
         End Function
         
         Public Function DTWAIN_EnumOCRInterfaces(ByRef OCRInterfaces As System.IntPtr) As Integer
@@ -5993,6 +6062,10 @@ Namespace Dynarithmic
         Return api.DTWAIN_GetCaption(Source, Caption)
         End Function
         
+        Public Function DTWAIN_GetComponentPath(nComponent As Integer, <MarshalAs(UnmanagedType.LPTStr)> lpszOut As StringBuilder, nSize As Integer) As Integer
+        Return api.DTWAIN_GetComponentPath(nComponent, lpszOut, nSize)
+        End Function
+        
         Public Function DTWAIN_GetCompressionSize(Source As System.IntPtr, ByRef lBytes As UInteger) As Integer
         Return api.DTWAIN_GetCompressionSize(Source, lBytes)
         End Function
@@ -6051,6 +6124,10 @@ Namespace Dynarithmic
         
         Public Function DTWAIN_GetCurrentTwainTriplet(ByRef pAppID As TW_IDENTITY, ByRef pSourceID As TW_IDENTITY, ByRef lpDG As Integer, ByRef lpDAT As Integer, ByRef lpMsg As Integer, ByRef lpMemRef As System.Int64) As Integer
         Return api.DTWAIN_GetCurrentTwainTriplet(pAppID, pSourceID, lpDG, lpDAT, lpMsg, lpMemRef)
+        End Function
+        
+        Public Function DTWAIN_GetCurrentTwainTripletEx(pAppID As System.IntPtr, pSourceID As System.IntPtr, ByRef lpDG As Integer, ByRef lpDAT As Integer, ByRef lpMsg As Integer, ByRef lpMemRef As System.Int64) As Integer
+        Return api.DTWAIN_GetCurrentTwainTripletEx(pAppID, pSourceID, lpDG, lpDAT, lpMsg, lpMemRef)
         End Function
         
         Public Function DTWAIN_GetCustomDSData(Source As System.IntPtr, Data As Byte(), dSize As UInteger, ByRef pActualSize As UInteger, nFlags As Integer) As System.IntPtr
@@ -6219,6 +6296,14 @@ Namespace Dynarithmic
         
         Public Function DTWAIN_GetJpegValues(Source As System.IntPtr, ByRef pQuality As Integer, ByRef Progressive As Integer) As Integer
         Return api.DTWAIN_GetJpegValues(Source, pQuality, Progressive)
+        End Function
+        
+        Public Function DTWAIN_GetJpegXLQuality(Source As System.IntPtr, ByRef pQuality As Integer) As Integer
+        Return api.DTWAIN_GetJpegXLQuality(Source, pQuality)
+        End Function
+        
+        Public Function DTWAIN_GetJpegXLThreadCount() As Integer
+        Return api.DTWAIN_GetJpegXLThreadCount()
         End Function
         
         Public Function DTWAIN_GetJpegXRValues(Source As System.IntPtr, ByRef pQuality As Integer, ByRef Progressive As Integer) As Integer
@@ -6821,6 +6906,10 @@ Namespace Dynarithmic
         Return api.DTWAIN_IsFileSystemSupported(Source)
         End Function
         
+        Public Function DTWAIN_IsFileTypeSupported(fileType As Integer) As Integer
+        Return api.DTWAIN_IsFileTypeSupported(fileType)
+        End Function
+        
         Public Function DTWAIN_IsFileXferSupported(Source As System.IntPtr, lFileType As Integer) As Integer
         Return api.DTWAIN_IsFileXferSupported(Source, lFileType)
         End Function
@@ -6969,6 +7058,10 @@ Namespace Dynarithmic
         Return api.DTWAIN_IsOCREngineActivated(OCREngine)
         End Function
         
+        Public Function DTWAIN_IsOCRInterfaceInitialized() As Integer
+        Return api.DTWAIN_IsOCRInterfaceInitialized()
+        End Function
+        
         Public Function DTWAIN_IsOpenSourcesOnSelect() As Integer
         Return api.DTWAIN_IsOpenSourcesOnSelect()
         End Function
@@ -7083,6 +7176,10 @@ Namespace Dynarithmic
         
         Public Function DTWAIN_IsUIOnlySupported(Source As System.IntPtr) As Integer
         Return api.DTWAIN_IsUIOnlySupported(Source)
+        End Function
+        
+        Public Function DTWAIN_IsWindowMsgNotifyEnabled() As Integer
+        Return api.DTWAIN_IsWindowMsgNotifyEnabled()
         End Function
         
         Public Function DTWAIN_LoadCustomStringResources(sLangDLL As String) As Integer
@@ -7473,6 +7570,10 @@ Namespace Dynarithmic
         Return api.DTWAIN_SetCaption(Source, Caption)
         End Function
         
+        Public Function DTWAIN_SetComponentPath(nComponent As Integer, sFilePath As String) As Integer
+        Return api.DTWAIN_SetComponentPath(nComponent, sFilePath)
+        End Function
+        
         Public Function DTWAIN_SetCompressionType(Source As System.IntPtr, lCompression As Integer, bSetCurrent As Integer) As Integer
         Return api.DTWAIN_SetCompressionType(Source, lCompression, bSetCurrent)
         End Function
@@ -7595,6 +7696,14 @@ Namespace Dynarithmic
         
         Public Function DTWAIN_SetJpegValues(Source As System.IntPtr, Quality As Integer, Progressive As Integer) As Integer
         Return api.DTWAIN_SetJpegValues(Source, Quality, Progressive)
+        End Function
+        
+        Public Function DTWAIN_SetJpegXLQuality(Source As System.IntPtr, Quality As Integer) As Integer
+        Return api.DTWAIN_SetJpegXLQuality(Source, Quality)
+        End Function
+        
+        Public Function DTWAIN_SetJpegXLThreadCount(ThreadCount As Integer) As Integer
+        Return api.DTWAIN_SetJpegXLThreadCount(ThreadCount)
         End Function
         
         Public Function DTWAIN_SetJpegXRValues(Source As System.IntPtr, Quality As Integer, Progressive As Integer) As Integer
@@ -8120,6 +8229,7 @@ Namespace Dynarithmic
             Public DTWAIN_ClearErrorBuffer As DTWAIN_ClearErrorBufferDelegate
             Public DTWAIN_ClearPDFTextElements As DTWAIN_ClearPDFTextElementsDelegate
             Public DTWAIN_ClearPage As DTWAIN_ClearPageDelegate
+            Public DTWAIN_CloseOCRInterface As DTWAIN_CloseOCRInterfaceDelegate
             Public DTWAIN_CloseSource As DTWAIN_CloseSourceDelegate
             Public DTWAIN_CloseSourceUI As DTWAIN_CloseSourceUIDelegate
             Public DTWAIN_ConvertDIBToBitmap As DTWAIN_ConvertDIBToBitmapDelegate
@@ -8154,6 +8264,7 @@ Namespace Dynarithmic
             Public DTWAIN_EnablePrinter As DTWAIN_EnablePrinterDelegate
             Public DTWAIN_EnableThumbnail As DTWAIN_EnableThumbnailDelegate
             Public DTWAIN_EnableTripletsNotify As DTWAIN_EnableTripletsNotifyDelegate
+            Public DTWAIN_EnableWindowMsgNotify As DTWAIN_EnableWindowMsgNotifyDelegate
             Public DTWAIN_EndThread As DTWAIN_EndThreadDelegate
             Public DTWAIN_EndTwainSession As DTWAIN_EndTwainSessionDelegate
             Public DTWAIN_EnumAlarmVolumes As DTWAIN_EnumAlarmVolumesDelegate
@@ -8224,6 +8335,8 @@ Namespace Dynarithmic
             Public DTWAIN_EnumMaxBuffersEx As DTWAIN_EnumMaxBuffersExDelegate
             Public DTWAIN_EnumNoiseFilters As DTWAIN_EnumNoiseFiltersDelegate
             Public DTWAIN_EnumNoiseFiltersEx As DTWAIN_EnumNoiseFiltersExDelegate
+            Public DTWAIN_EnumOCREngines As DTWAIN_EnumOCREnginesDelegate
+            Public DTWAIN_EnumOCREnginesEx As DTWAIN_EnumOCREnginesExDelegate
             Public DTWAIN_EnumOCRInterfaces As DTWAIN_EnumOCRInterfacesDelegate
             Public DTWAIN_EnumOCRInterfacesEx As DTWAIN_EnumOCRInterfacesExDelegate
             Public DTWAIN_EnumOCRSupportedCaps As DTWAIN_EnumOCRSupportedCapsDelegate
@@ -8345,6 +8458,7 @@ Namespace Dynarithmic
             Public DTWAIN_GetCapValuesEx As DTWAIN_GetCapValuesExDelegate
             Public DTWAIN_GetCapValuesEx2 As DTWAIN_GetCapValuesEx2Delegate
             Public DTWAIN_GetCaption As DTWAIN_GetCaptionDelegate
+            Public DTWAIN_GetComponentPath As DTWAIN_GetComponentPathDelegate
             Public DTWAIN_GetCompressionSize As DTWAIN_GetCompressionSizeDelegate
             Public DTWAIN_GetCompressionType As DTWAIN_GetCompressionTypeDelegate
             Public DTWAIN_GetCompressionTypeEx As DTWAIN_GetCompressionTypeExDelegate
@@ -8360,6 +8474,7 @@ Namespace Dynarithmic
             Public DTWAIN_GetCurrentPageNum As DTWAIN_GetCurrentPageNumDelegate
             Public DTWAIN_GetCurrentRetryCount As DTWAIN_GetCurrentRetryCountDelegate
             Public DTWAIN_GetCurrentTwainTriplet As DTWAIN_GetCurrentTwainTripletDelegate
+            Public DTWAIN_GetCurrentTwainTripletEx As DTWAIN_GetCurrentTwainTripletExDelegate
             Public DTWAIN_GetCustomDSData As DTWAIN_GetCustomDSDataDelegate
             Public DTWAIN_GetDSMFullName As DTWAIN_GetDSMFullNameDelegate
             Public DTWAIN_GetDSMSearchOrder As DTWAIN_GetDSMSearchOrderDelegate
@@ -8402,6 +8517,8 @@ Namespace Dynarithmic
             Public DTWAIN_GetJobControl As DTWAIN_GetJobControlDelegate
             Public DTWAIN_GetJobControlEx As DTWAIN_GetJobControlExDelegate
             Public DTWAIN_GetJpegValues As DTWAIN_GetJpegValuesDelegate
+            Public DTWAIN_GetJpegXLQuality As DTWAIN_GetJpegXLQualityDelegate
+            Public DTWAIN_GetJpegXLThreadCount As DTWAIN_GetJpegXLThreadCountDelegate
             Public DTWAIN_GetJpegXRValues As DTWAIN_GetJpegXRValuesDelegate
             Public DTWAIN_GetLanguage As DTWAIN_GetLanguageDelegate
             Public DTWAIN_GetLastCapEnumIndices As DTWAIN_GetLastCapEnumIndicesDelegate
@@ -8552,6 +8669,7 @@ Namespace Dynarithmic
             Public DTWAIN_IsFeederSensitive As DTWAIN_IsFeederSensitiveDelegate
             Public DTWAIN_IsFeederSupported As DTWAIN_IsFeederSupportedDelegate
             Public DTWAIN_IsFileSystemSupported As DTWAIN_IsFileSystemSupportedDelegate
+            Public DTWAIN_IsFileTypeSupported As DTWAIN_IsFileTypeSupportedDelegate
             Public DTWAIN_IsFileXferSupported As DTWAIN_IsFileXferSupportedDelegate
             Public DTWAIN_IsGetMessageLoopDetectionOn As DTWAIN_IsGetMessageLoopDetectionOnDelegate
             Public DTWAIN_IsGetMessageLoopEnabled As DTWAIN_IsGetMessageLoopEnabledDelegate
@@ -8589,6 +8707,7 @@ Namespace Dynarithmic
             Public DTWAIN_IsMsgNotifyEnabled As DTWAIN_IsMsgNotifyEnabledDelegate
             Public DTWAIN_IsNotifyTripletsEnabled As DTWAIN_IsNotifyTripletsEnabledDelegate
             Public DTWAIN_IsOCREngineActivated As DTWAIN_IsOCREngineActivatedDelegate
+            Public DTWAIN_IsOCRInterfaceInitialized As DTWAIN_IsOCRInterfaceInitializedDelegate
             Public DTWAIN_IsOpenSourcesOnSelect As DTWAIN_IsOpenSourcesOnSelectDelegate
             Public DTWAIN_IsOrientationSupported As DTWAIN_IsOrientationSupportedDelegate
             Public DTWAIN_IsOverscanSupported As DTWAIN_IsOverscanSupportedDelegate
@@ -8618,6 +8737,7 @@ Namespace Dynarithmic
             Public DTWAIN_IsUIControllable As DTWAIN_IsUIControllableDelegate
             Public DTWAIN_IsUIEnabled As DTWAIN_IsUIEnabledDelegate
             Public DTWAIN_IsUIOnlySupported As DTWAIN_IsUIOnlySupportedDelegate
+            Public DTWAIN_IsWindowMsgNotifyEnabled As DTWAIN_IsWindowMsgNotifyEnabledDelegate
             Public DTWAIN_LoadCustomStringResources As DTWAIN_LoadCustomStringResourcesDelegate
             Public DTWAIN_LoadCustomStringResourcesEx As DTWAIN_LoadCustomStringResourcesExDelegate
             Public DTWAIN_LoadLanguageResource As DTWAIN_LoadLanguageResourceDelegate
@@ -8715,6 +8835,7 @@ Namespace Dynarithmic
             Public DTWAIN_SetCapValuesEx As DTWAIN_SetCapValuesExDelegate
             Public DTWAIN_SetCapValuesEx2 As DTWAIN_SetCapValuesEx2Delegate
             Public DTWAIN_SetCaption As DTWAIN_SetCaptionDelegate
+            Public DTWAIN_SetComponentPath As DTWAIN_SetComponentPathDelegate
             Public DTWAIN_SetCompressionType As DTWAIN_SetCompressionTypeDelegate
             Public DTWAIN_SetContrast As DTWAIN_SetContrastDelegate
             Public DTWAIN_SetContrastString As DTWAIN_SetContrastStringDelegate
@@ -8746,6 +8867,8 @@ Namespace Dynarithmic
             Public DTWAIN_SetHighlightString As DTWAIN_SetHighlightStringDelegate
             Public DTWAIN_SetJobControl As DTWAIN_SetJobControlDelegate
             Public DTWAIN_SetJpegValues As DTWAIN_SetJpegValuesDelegate
+            Public DTWAIN_SetJpegXLQuality As DTWAIN_SetJpegXLQualityDelegate
+            Public DTWAIN_SetJpegXLThreadCount As DTWAIN_SetJpegXLThreadCountDelegate
             Public DTWAIN_SetJpegXRValues As DTWAIN_SetJpegXRValuesDelegate
             Public DTWAIN_SetLanguage As DTWAIN_SetLanguageDelegate
             Public DTWAIN_SetLastError As DTWAIN_SetLastErrorDelegate
