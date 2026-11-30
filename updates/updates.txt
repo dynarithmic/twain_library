@@ -14,7 +14,7 @@ Overview:
   - New Dart language binding
   - DTWAIN_TN_FILENAMESAVING notification change
   - Transym TOCR DLL loading / unloading fixes
-  - Updated lipng library
+  - Updated libpng library
   - Setting JPEG-XL library path in the DTWDEMO32U.exe and DTWDEMO64U.exe demo programs.  
  
 ------------------------------------------------------------------------------------------------------------- 
