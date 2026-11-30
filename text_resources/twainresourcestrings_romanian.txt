@@ -320,7 +320,7 @@
 9601 Cod de returnare TWAIN: TWRC_FAILURE
 9602 Cod de returnare TWAIN: TWRC_CHECKSTATUS
 9603 Cod de returnare TWAIN: TWRC_CANCEL
-9604 Cod de returnare TWAIN: TWRC_DSEVENT
+9604 Cod de returnare TWAIN: TWRC_DSEVENT 
 9605 Cod de returnare TWAIN: TWRC_NOTDSEVENT
 9606 Cod de returnare TWAIN: TWRC_XFERDONE
 9607 Cod de returnare TWAIN: TWRC_ENDOFLIST

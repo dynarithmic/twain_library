@@ -273,7 +273,7 @@
 3023 Plus
 3024 Liste des capacités
 3025 Source par défaut
-3026 Journal démarré  
+3026 Journal démarré
 3027 Journal terminé
 3028 Dernière erreur
 9700 DTWAIN Twain Library, v{short_version}, {company_name}, {copyright}
