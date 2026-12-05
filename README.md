@@ -34,7 +34,7 @@
 <a id="anchor-what-is-dtwain"></a>
 ### What is the Dynarithmic TWAIN library? ###
 
-* The Dynarithmic TWAIN Library (also known as DTWAIN) is an open source, powerful programmer's library that will allow you to easily integrate TWAIN image acquisition from any TWAIN scanner or digital camera into your applications.  The images can be acquired to memory (Windows Device Independent Bitmaps) memory compressed images (if the device supports compression) or saved to [various file formats](https://github.com/dynarithmic/twain_library/SupportedFileFormats.md).
+* The Dynarithmic TWAIN Library (also known as DTWAIN) is an open source, powerful programmer's library that will allow you to easily integrate TWAIN image acquisition from any TWAIN scanner or digital camera into your applications.  The images can be acquired to memory (Windows Device Independent Bitmaps) memory compressed images (if the device supports compression) or saved to [various file formats](https://github.com/dynarithmic/twain_library/blob/master/SupportedFileTypes.md).
 
 * DTWAIN is implemented as a 32-bit and 64-bit Windows Dynamic Link Library (DLL), and to communicate with the DLL, exported functions are provided.  This allows [any computer language](#otherlanguages) that can call exported Windows DLL functions to be able to use DTWAIN.  This includes C, C++, C#, Visual Basic, Python, Delphi, Lua, Java, Ruby, Rust, Go, F#, and numerous other languages.
 
@@ -111,7 +111,11 @@ In addition, the release version of the Programming Database (.PDB) files are av
 
 ----
 
-Note:  To acquire images to the JPEG-XL format, additional support DLL's are required.  These DLL's can be found in the [jpegxl_binaries.zip]() file and must be installed and accessible.  The `jxl32` folder will contain the 32-bit JPEG-XL libraries, while the 64-bit JPEG-XL libraries are found in the `jxl64` folder.  You can use the `DTWAIN_SetComponentPath` DTWAIN API function to set the path where the DLL's are found, or you can place the DLL's in the same directory as the DTWAIN DLL's).  
+Note:  To acquire images to the JPEG-XL format, additional support DLL's are required.  These DLL's can be found in the [jpegxl_binaries.zip](https://github.com/dynarithmic/twain_library/releases/latest/download/jpegxl_binaries.zip) file and must be installed and accessible.  
+
+The `jxl32` folder will contain the 32-bit JPEG-XL libraries, while the 64-bit JPEG-XL libraries are found in the `jxl64` folder.  
+
+You can use the `DTWAIN_SetComponentPath` DTWAIN API function to set the path where the DLL's are found, or you can place the DLL's in the same directory as the DTWAIN DLL's).  
 
 More information on acquiring images to the JPEG-XL format, including setup, can be found [here](https://github.com/dynarithmic/twain_library/blob/master/JPEGXL_Installation.md).
 
