@@ -2,6 +2,12 @@
 #include "dtwain32.ch"
 #include "dll.ch"
 
+STATIC snDtwainHandle
+
+// Typed declaration for the retained native callback.
+EXTERN STDCALL UINTEGER DTWAIN_SetCallback( oCallback AS ACALLBACK, ;
+                                           nUserData AS LONG ) IN DTWAIN32.DLL
+
 PROCEDURE Main
   LOCAL TwainSource, nDLLHandle, TwainOK, status, fileOption
   LOCAL cBuffer := Space(260)
@@ -10,12 +16,14 @@ PROCEDURE Main
   LOCAL capValue := 0
   LOCAL strLength := 0
   LOCAL numCapCount := 0
+  LOCAL oCallback
 
   fileOption := DTWAIN_USENATIVE + DTWAIN_USELONGNAME
   status := 0
 
   // Load the DTWAIN DLL
   nDLLHandle := DllLoad( "DTWAIN32.DLL" )
+  snDtwainHandle := nDLLHandle
 
   // Check if TWAIN is available
   TwainOK := DLLCall( nDLLHandle, DLL_STDCALL, "DTWAIN_IsTwainAvailable" )
@@ -23,6 +31,14 @@ PROCEDURE Main
   IF TwainOK == 1
        // Initialize DTWAIN
       DLLCall ( nDLLHandle, DLL_STDCALL, "DTWAIN_SysInitialize" )
+
+      // Register the notification callback (Xbase++ 3.0 lifecycle).
+      oCallback := DllCallback():new( "TwainNotification", ;
+                    DLL_STDCALL + DLL_TYPE_INT32, ;
+                    DLL_TYPE_UINT32, DLL_TYPE_INT32, DLL_TYPE_INT32 )
+      oCallback:create()
+      DTWAIN_SetCallback( oCallback, 0 )
+      DLLCall( nDLLHandle, DLL_STDCALL, "DTWAIN_EnableMsgNotify", 1 )
 
       // Select a TWAIN Source
       TwainSource := DLLCall( nDLLHandle, DLL_STDCALL, "DTWAIN_SelectSource2", 0, ;
@@ -61,11 +77,42 @@ PROCEDURE Main
                       "Test.bmp", DTWAIN_BMP, fileOption, DTWAIN_PT_DEFAULT, 1, 1, 1, @status )
       ENDIF
 
+      // Disable notifications and release the callback.
+      DLLCall( nDLLHandle, DLL_STDCALL, "DTWAIN_EnableMsgNotify", 0 )
+      DLLCall( nDLLHandle, DLL_STDCALL, "DTWAIN_SetCallback", 0, 0 )
+      oCallback:destroy()
+
       // Uninitialize DTWAIN
       DLLCall( nDLLHandle, DLL_STDCALL, "DTWAIN_SysDestroy" )
   ENDIF
 
    // Unload the DLL
    DLLUnload( nDLLHandle )
+   snDtwainHandle := NIL
+   ? ""
+   ? "Press any key to exit..."
+   Inkey(0)
 RETURN
 
+
+// Native notification callback.  The DLL remains loaded by Main.
+FUNCTION TwainNotification( nWParam, nLParam, nUserData )
+  LOCAL cBuffer := Space(256)
+  LOCAL nLength, nZero
+  LOCAL cName := ""
+
+  nLength := DLLCall( snDtwainHandle, DLL_STDCALL, ;
+                     "DTWAIN_GetTwainNameFromConstantA", ;
+                     DTWAIN_CONSTANT_DTWAIN_TN, nWParam, @cBuffer, 256 )
+  IF nLength > 0
+     nZero := At( Chr(0), cBuffer )
+     IF nZero > 0
+        cBuffer := Left( cBuffer, nZero - 1 )
+     ENDIF
+     cName := AllTrim( cBuffer )
+  ENDIF
+  IF Empty( cName )
+     cName := "DTWAIN internal notification"
+  ENDIF
+  ? cName + " (" + AllTrim( Str(nWParam) ) + ")"
+RETURN 1
