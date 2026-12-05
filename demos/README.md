@@ -1,5 +1,9 @@
 ### Demo programs ###
 
+Programmers new to DTWAIN are strongly encouraged to use the demonstration program for their programming language as a starting point. These examples illustrate the recommended sequence of DTWAIN API calls and use the library's default acquisition processing mode. Changing advanced settings without understanding their implications may result in unexpected acquisition behavior.
+
+----
+
 The demo programs for C, C#, F#, and Visual Basic consist of Visual Studio 2019 projects and for Delphi, a simple [Delphi project](https://github.com/dynarithmic/twain_library/tree/master-staging/demos/Delphi/SimpleAcquire).  
 
 ----
