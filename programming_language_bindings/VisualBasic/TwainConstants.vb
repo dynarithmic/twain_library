@@ -1,5 +1,5 @@
 ' Generated from the supplied TWAIN #define-only header. Do not edit manually.
-Namespace DTWAIN
+Namespace Dynarithmic
     Public Module TwainConstants
         Public Const TWON_PROTOCOLMINOR As Long = 5
         Public Const TWON_PROTOCOLMAJOR As Long = 2
