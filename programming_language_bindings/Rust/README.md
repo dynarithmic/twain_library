@@ -19,7 +19,15 @@ libloading = "0.9.0"
 ```
 ----
 
-Here is a Rust example using  [dtwainapi.rs](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/Rust) file that defines the DTWAIN constants and functions.  The program gives an example of selecting a TWAIN device installed on your system, displaying a list of the capabilities available to the device, and acquiring a BMP image.
+Here is a Rust example using  [dtwainapi.rs](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/Rust) file that defines the DTWAIN constants and functions.  
+
+The program gives an example of:
+
+- Selecting a TWAIN device installed on your system 
+- Setting up a callback to process DTWAIN notifications when acquiring images
+- Gets the values for the ICAPPIXELTYPE capability
+- Displaying a list of all the capabilities available to the device
+- Acquiring from the TWAIN device and saved as a BMP image.
 
 ```cpp
 use std::ptr;
@@ -27,6 +35,36 @@ use std::mem;
 use std::ffi::{c_char, CStr, CString, c_void};
 
 use libloading::{Library};
+use std::cell::Cell;
+use dtwainapi::{Dtwaincallbacktype, Dtwaincallbackreturntype};
+
+type NameLookup = unsafe extern "system" fn(i32, i32, *mut c_char, i32) -> i32;
+
+thread_local! {
+    static NAME_LOOKUP: Cell<Option<NameLookup>> = Cell::new(None);
+}
+
+extern "system" fn notification_callback(
+    w_param: Dtwaincallbacktype,
+    _l_param: Dtwaincallbacktype,
+    _user_data: Dtwaincallbacktype,
+) -> Dtwaincallbackreturntype {
+    // Do not allow a Rust panic to cross the native callback boundary.
+    let _ = std::panic::catch_unwind(|| {
+        let mut buffer = [0u8; 256];
+        NAME_LOOKUP.with(|lookup| {
+            if let Some(func) = lookup.get() {
+                unsafe { func(DTwainAPI::DTWAIN_CONSTANT_DTWAIN_TN,
+                              w_param as i32, buffer.as_mut_ptr() as *mut c_char, 256); }
+            }
+        });
+        let end = buffer.iter().position(|&b| b == 0).unwrap_or(buffer.len());
+        let name = String::from_utf8_lossy(&buffer[..end]);
+        let name = if name.is_empty() { "DTWAIN internal notification" } else { name.as_ref() };
+        println!("{} ({})", name, w_param);
+    });
+    1
+}
 use crate::dtwainapi::DTwainAPI;
 
 mod dtwainapi;
@@ -48,7 +86,11 @@ pub fn main() -> Result<(), Box<dyn std::error::Error>>{
     let api_func = dtwainapi::DTwainAPI::new(&library).unwrap();
 
     // Initialize DTWAIN
+    let lookup: NameLookup = unsafe { *library.get::<NameLookup>(b"DTWAIN_GetTwainNameFromConstantA\0")? };
     api_func.DTWAIN_SysInitialize();
+    NAME_LOOKUP.with(|slot| slot.set(Some(lookup)));
+    api_func.DTWAIN_SetCallback(Some(notification_callback), 0);
+    api_func.DTWAIN_EnableMsgNotify(1);
 
     // Select a TWAIN source.  Note that instead of the usual Select Source dialog,
     // we use the specialized "Select Source" dialog that center's itself on the screen,
@@ -103,7 +145,7 @@ pub fn main() -> Result<(), Box<dyn std::error::Error>>{
 
             // Get the pixel types by calling DTWAIN_GetCapValues()
             let mut cap_array = ptr::null_mut();
-            api_func.DTWAIN_GetCapValues(twain_source, DTwainAPI::DTWAIN_CV_ICAPPIXELTYPE, DTwainAPI::DTWAIN_CAPGET, &mut cap_array as *mut *mut c_void);
+            api_func.DTWAIN_GetCapValues(twain_source, DTwainAPI::DTWAIN_CV_ICAPPIXELTYPE,                                              DTwainAPI::DTWAIN_CAPGET, &mut cap_array as *mut *mut c_void);
 
             // Print out the pixel types
             let pixel_count = api_func.DTWAIN_ArrayGetCount(cap_array);
@@ -120,12 +162,15 @@ pub fn main() -> Result<(), Box<dyn std::error::Error>>{
 
             // Now acquire to a bmp file
             c_string = CString::new("rust.bmp").unwrap();
-            api_func.DTWAIN_AcquireFileA(twain_source, c_string.as_ptr(), DTwainAPI::DTWAIN_BMP, DTwainAPI::DTWAIN_USELONGNAME,
-                                         DTwainAPI::DTWAIN_PT_DEFAULT, 1, 1, 1, ptr::null_mut());
+            api_func.DTWAIN_AcquireFileA(twain_source, c_string.as_ptr(), DTwainAPI::DTWAIN_BMP, DTwainAPI::DTWAIN_USELONGNAME, DTwainAPI::DTWAIN_PT_DEFAULT, 1, 1, 1, ptr::null_mut());
         }
-        // Close down DTWAIN
-        api_func.DTWAIN_SysDestroy();
     }
+
+    // Disable and unregister notifications before shutting down DTWAIN.
+    api_func.DTWAIN_EnableMsgNotify(0);
+    api_func.DTWAIN_SetCallback(None, 0);
+    NAME_LOOKUP.with(|slot| slot.set(None));
+    api_func.DTWAIN_SysDestroy();
     Ok(())
 }
 ```
