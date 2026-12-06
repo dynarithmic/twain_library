@@ -1,6 +1,11 @@
 Here is a Perl example using the  [dtwainapi.pl](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/Perl) interface files that defines the DTWAIN constants and functions.  
 
-The program gives an example of selecting a TWAIN device installed on your system, displaying a list of the capabilities available to the device, and acquiring a BMP image.
+The program gives an example of:
+
+- Selecting a TWAIN device installed on your system 
+- Setting up a callback to process DTWAIN notifications when acquiring images
+- Displaying a list of all the capabilities available to the device
+- Acquiring from the TWAIN device and saved as a BMP image.
 
 ```perl
 #!/usr/bin/perl
@@ -8,8 +13,10 @@ use strict;
 use warnings;
 $|++;
 use Win32::API;
+use Win32::API::Callback;
 
 # DTWAIN Constants.  See dtwainapi.pl file for these values
+use constant DTWAIN_CONSTANT_DTWAIN_TN => 73;
 use constant DTWAIN_USENATIVE => 1;
 use constant DTWAIN_BMP => 100;
 use constant DTWAIN_USELONGNAME => 64;
@@ -36,6 +43,29 @@ my $DTWAIN_SelectSource2 = new Win32::API($dtwain_dllName, 'DTWAIN_SelectSource2
 my $DTWAIN_SysDestroy = new Win32::API($dtwain_dllName, 'DTWAIN_SysDestroy', '', 'i');
 my $DTWAIN_SysInitialize = new Win32::API($dtwain_dllName, 'DTWAIN_SysInitialize', '', 'N');
 
+# Notification functions.  K denotes a Win32::API::Callback object.
+my $DTWAIN_SetCallback = new Win32::API($dtwain_dllName, 'DTWAIN_SetCallback', 'Ki', 'N');
+my $DTWAIN_ClearCallback = new Win32::API($dtwain_dllName, 'DTWAIN_SetCallback', 'Ni', 'N');
+my $DTWAIN_EnableMsgNotify = new Win32::API($dtwain_dllName, 'DTWAIN_EnableMsgNotify', 'i', 'i');
+my $DTWAIN_GetTwainNameFromConstantA = new Win32::API($dtwain_dllName, 'DTWAIN_GetTwainNameFromConstantA', 'iiPi', 'i');
+
+# Keep the callback object alive until DTWAIN has finished using it.
+my $notification_callback = Win32::API::Callback->new(
+    sub {
+        my ($wParam, $lParam, $userData) = @_;
+        my $buffer = "\0" x 256;
+
+        $DTWAIN_GetTwainNameFromConstantA->Call(DTWAIN_CONSTANT_DTWAIN_TN, $wParam, $buffer, 256);
+
+        my $notification_name = unpack('Z*', $buffer);
+        if ($notification_name eq '')
+        {
+            $notification_name = 'DTWAIN internal notification';
+        }
+        printf "%s (%d)\n", $notification_name, $wParam;
+        return 1;
+    }, 'Nni', 'n');
+
 # Start to use the DTWAIN functions
 my $isAvail = $DTWAIN_IsTwainAvailable->Call();
 
@@ -44,6 +74,9 @@ if ( $isAvail == 1 )
     my $return = $DTWAIN_SysInitialize->Call();
     if ( $return)
     {
+       $DTWAIN_SetCallback->Call($notification_callback, 0);
+       $DTWAIN_EnableMsgNotify->Call(1);
+
        my $flags = DTWAIN_DLG_CENTER_CURRENT_MONITOR | DTWAIN_DLG_SORTNAMES | DTWAIN_DLG_HIGHLIGHTFIRST;
        my $TwainSource = $DTWAIN_SelectSource2->Call(0,                  # NULL parent HWND
                                                      "Select Source\0",  # ANSI title
@@ -94,9 +127,10 @@ if ( $isAvail == 1 )
             $DTWAIN_ArrayDestroy->Call($dtwain_array);
 
             # Acquire the image
-            $DTWAIN_AcquireFile->Call($TwainSource, 'testperl.bmp', DTWAIN_BMP, DTWAIN_USENATIVE + DTWAIN_USELONGNAME,
-                                      DTWAIN_PT_DEFAULT, 1, 1, 1, 0);
+            $DTWAIN_AcquireFile->Call($TwainSource, 'testperl.bmp', DTWAIN_BMP, DTWAIN_USENATIVE +                                   DTWAIN_USELONGNAME, DTWAIN_PT_DEFAULT, 1, 1, 1, 0);
        }
+       $DTWAIN_EnableMsgNotify->Call(0);
+       $DTWAIN_ClearCallback->Call(0, 0);
    }
    $DTWAIN_SysDestroy->Call();
 }
