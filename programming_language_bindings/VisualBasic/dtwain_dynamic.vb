@@ -189,11 +189,7 @@ Namespace Dynarithmic
                 End If
                 Throw New ArgumentOutOfRangeException(NameOf(dllPath), errMsg)
             End If
-            Try
-                MyBase.Bind(api)
-            Catch ex As Exception
-                Throw ex
-            End Try
+	    MyBase.Bind(api)
         End Sub
 
         Structure DTWAIN_POINTAPI
@@ -418,6 +414,14 @@ Namespace Dynarithmic
         Public Const DTWAIN_BIGTIFFG4MULTI As Integer = 11014
         Public Const DTWAIN_BIGTIFFJPEG As Integer = 11015
         Public Const DTWAIN_BIGTIFFJPEGMULTI As Integer = 11016
+        Public Const DTWAIN_TIFFCCITTRLE As Integer = 806
+        Public Const DTWAIN_TIFFCCITTRLEW As Integer = 807
+        Public Const DTWAIN_TIFFCCITTRLEMULTI As Integer = 909
+        Public Const DTWAIN_TIFFCCITTRLEWMULTI As Integer = 910
+        Public Const DTWAIN_BIGTIFFCCITTRLE As Integer = 11017
+        Public Const DTWAIN_BIGTIFFCCITTRLEMULTI As Integer = 11018
+        Public Const DTWAIN_BIGTIFFCCITTRLEW As Integer = 11019
+        Public Const DTWAIN_BIGTIFFCCITTRLEWMULTI As Integer = 11020
         Public Const DTWAIN_JPEGXR As Integer = 12000
         Public Const DTWAIN_SVG As Integer = 13000
         Public Const DTWAIN_SVGZ As Integer = 13001
