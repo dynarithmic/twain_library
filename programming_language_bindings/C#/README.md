@@ -52,73 +52,7 @@ Using the incorrect or wrong-matching interface file may cause compilation error
 **Additional note: It is recommended to use the Unicode version of DTWAIN (dtwain32u.cs, dtwain32ud.cs, dtwain64u.cs or dtwain64ud.cs) for C# applications.   Although the ANSI version of DTWAIN is usable within a C# application, using the Unicode version ensures that the .NET marshalling of strings between the C# application and DTWAIN is done properly.**
 
 ----
-Here is a bare-bones C# language example of selecting a TWAIN device, displaying the capabilities available on the device, and acquiring a BMP image from the TWAIN device.  The only additional requirement is to add one of the dtwain*.cs files mentioned above to your project:
 
-```csharp
-using System;
-using System.Text;
-// One of the additional dtwain*.cs file needs to be added to your project for these definitions.
-using Dynarithmic; 
-using DTWAIN_ARRAY = System.IntPtr;
-
-namespace Test
-{    
-    class Program
-    {
-        static void Main(string[] args)
-        {
-            // Initialize DTWAIN
-            var TwainHandle = TwainAPI.DTWAIN_SysInitialize();
-            if (TwainHandle == IntPtr.Zero)
-                Console.WriteLine("TWAIN Failed to be initialized.  Exiting...");
-            else
-            {
-                // Select a TWAIN Source from the TWAIN Dialog
-                var SelectedSource = TwainAPI.DTWAIN_SelectSource();
-                if (SelectedSource != IntPtr.Zero)
-                {
-                    // Display the product name of the Source
-                    StringBuilder szInfo = new StringBuilder(256);
-                    TwainAPI.DTWAIN_GetSourceProductName(SelectedSource, szInfo, 256);
-                    Console.WriteLine("The source product name is " + szInfo.ToString());
-
-                    // Get the capabilities the device supports
-                    DTWAIN_ARRAY dtwain_array = IntPtr.Zero;
-                    TwainAPI.DTWAIN_EnumSupportedCaps(SelectedSource, ref dtwain_array);
-
-                    // Get the number of items in the array
-                    int arrcount = TwainAPI.DTWAIN_ArrayGetCount(dtwain_array);
-                    Console.WriteLine("There are " + arrcount + " device capabilities");
-
-                    // Print each capability
-                    for (int curCap = 1; curCap <= arrcount; ++curCap)
-                    {
-                        int int_val = 0;
-                        
-                        // Note that LONG values in the DTWAIN API are 32-bit integers.
-                        TwainAPI.DTWAIN_ArrayGetAtLong(dtwain_array, curCap-1, ref int_val);
-                        TwainAPI.DTWAIN_GetNameFromCap(int_val, szInfo, 256);
-                        Console.WriteLine("Capability " + curCap + ": " + szInfo.ToString() + "  Value: " +                     int_val);
-                    }
-
-                    int status = 0;
-                    // Acquire the BMP file named Test.bmp
-                    TwainAPI.DTWAIN_AcquireFile(SelectedSource,
-                                                "Test.bmp",
-                                                 TwainAPI.DTWAIN_BMP,
-                                                 TwainAPI.DTWAIN_USENATIVE | TwainAPI.DTWAIN_USENAME,
-                                                 TwainAPI.DTWAIN_PT_DEFAULT,
-                                                 1,
-                                                 1,
-                                                 1,
-                                                 ref status);
-                }
-                TwainAPI.DTWAIN_SysDestroy();
-            }
-        }
-    }
-}
-```
 ----
 <a name="use_method_2">
 
@@ -138,78 +72,136 @@ Use Method 2 if:
 
 In this case, you would add to your C# project the interface file **dtwain_dynamic.cs** to your project.
 
-Here is a bare-bones C# language example of selecting a TWAIN device, displaying the capabilities available on the device, and acquiring a BMP image from the TWAIN device.  The only additional requirement is to add the **dtwain_dynamic.cs** file mentioned above to your project:
+----
+----
+Here is a bare-bones C# language example of 
+- Selecting a TWAIN device, 
+- Displaying the capabilities available on the device
+- Setting up a callback for DTWAIN notifications during the image acquisition process
+- Acquiring a BMP image from the TWAIN device.   
+
+The only additional requirement is to add one of the dtwain*.cs files mentioned above to your project.  
+
+Note: If adding `dtwain_dynamic.cs` to allow runtime loading of the DTWAIN DLL, ensure that the `DTWAIN_DYNAMIC` constant is defined for the demo application below.
 
 ```csharp
 using System;
 using System.Text;
-// The additional dtwain_dynamic.cs file needs to be added to your project for these definitions.
+// One of the additional dtwain*.cs file needs to be added to your project for these definitions.
 using Dynarithmic;
+#if !DTWAIN_DYNAMIC
+using Api = Dynarithmic.TwainAPI;
+#endif 
 using DTWAIN_ARRAY = System.IntPtr;
 
 namespace Test
-{
+{    
     class Program
     {
         static void Main(string[] args)
         {
-            // Load either the 32-bit or 64-bit version of DTWAIN
-            // depending on the application type
-            string defaultLib = "dtwain32u.dll";
-            if (IntPtr.Size == 8)
-                defaultLib = "dtwain64u.dll";
+#if DTWAIN_DYNAMIC
+            // Select the DLL that matches the process architecture.
+            using (var api = new TwainAPI(IntPtr.Size == 8 ? "dtwain64u.dll" : "dtwain32u.dll"))
+            {
+                RunDemo(api);
+            }
+#else
+            RunDemo();
+#endif
+        }
 
-            // This will throw an exception if the DLL cannot
-            // be loaded, or if one or more DLL function(s) cannot be resolved
-            // within the DLL
-            var TwainAPI = new Dynarithmic.TwainAPI(defaultLib);
-
-            var TwainHandle = TwainAPI.DTWAIN_SysInitialize();
+#if DTWAIN_DYNAMIC
+        static void RunDemo(TwainAPI api)
+#else
+        static void RunDemo()
+#endif
+        {
+            // Initialize DTWAIN
+            var TwainHandle = Api.DTWAIN_SysInitialize();
             if (TwainHandle == IntPtr.Zero)
                 Console.WriteLine("TWAIN Failed to be initialized.  Exiting...");
             else
             {
-                // Select a TWAIN Source from the TWAIN Dialog
-                var SelectedSource = TwainAPI.DTWAIN_SelectSource();
-                if (SelectedSource != IntPtr.Zero)
+                TwainAPI.DTwainCallback notificationCallback = (wParam, lParam, userData) =>
                 {
-                    // Display the product name of the Source
-                    StringBuilder szInfo = new StringBuilder(256);
-                    TwainAPI.DTWAIN_GetSourceProductName(SelectedSource, szInfo, 256);
-                    Console.WriteLine("The source product name is " + szInfo.ToString());
+                    // Simple callback that displays the name of the callback that was invoked
+                    // by the DTWAIN library during image acquisition.  See the DTWAIN documentation
+                    // for various notifications that are sent during acquisition processing
+                    
+                    // Get the name of the notification
+                    var buffer = new StringBuilder(256);
+                    Api.DTWAIN_GetTwainNameFromConstant(
+                        TwainAPI.DTWAIN_CONSTANT_DTWAIN_TN, (int)wParam, buffer, buffer.Capacity);
+                    string name = buffer.Length == 0 ? "DTWAIN internal notification" : buffer.ToString();
+                    
+                    // Print notification name and the number.
+                    Console.WriteLine("{0} ({1})", name, wParam);
+                    return 1;
+                };
 
-                    // Get the capabilities the device supports
-                    DTWAIN_ARRAY dtwain_array = IntPtr.Zero;
-                    TwainAPI.DTWAIN_EnumSupportedCaps(SelectedSource, ref dtwain_array);
+                try
+                {
+                    // Set up the TWAIN callback for DTWAIN notification processing
+                    Api.DTWAIN_SetCallback(notificationCallback, 0);
+                    Api.DTWAIN_EnableMsgNotify(1);
 
-                    // Get the number of items in the array
-                    int arrcount = TwainAPI.DTWAIN_ArrayGetCount(dtwain_array);
-                    Console.WriteLine("There are " + arrcount + " device capabilities");
-
-                    // Print each capability
-                    for (int curCap = 1; curCap <= arrcount; ++curCap)
+                    // Select a TWAIN Source from the TWAIN Dialog
+                    var SelectedSource = Api.DTWAIN_SelectSource2(
+                        IntPtr.Zero,
+                        "Select Source",
+                        0,
+                        0,
+                        TwainAPI.DTWAIN_DLG_CENTER_CURRENT_MONITOR |
+                        TwainAPI.DTWAIN_DLG_SORTNAMES |
+                        TwainAPI.DTWAIN_DLG_HIGHLIGHTFIRST);
+                    if (SelectedSource != IntPtr.Zero)
                     {
-                        int int_val = 0;
+                        // Display the product name of the Source
+                        StringBuilder szInfo = new StringBuilder(256);
+                        Api.DTWAIN_GetSourceProductName(SelectedSource, szInfo, 256);
+                        Console.WriteLine("The source product name is " + szInfo.ToString());
 
-                        // Note that LONG values in the DTWAIN API are 32-bit integers.
-                        TwainAPI.DTWAIN_ArrayGetAtLong(dtwain_array, curCap - 1, ref int_val);
-                        TwainAPI.DTWAIN_GetNameFromCap(int_val, szInfo, 256);
-                        Console.WriteLine("Capability " + curCap + ": " + szInfo.ToString() + "  Value: " + int_val);
+                        // Get the capabilities the device supports
+                        DTWAIN_ARRAY dtwain_array = IntPtr.Zero;
+                        Api.DTWAIN_EnumSupportedCaps(SelectedSource, ref dtwain_array);
+
+                        // Get the number of items in the array
+                        int arrcount = Api.DTWAIN_ArrayGetCount(dtwain_array);
+                        Console.WriteLine("There are " + arrcount + " device capabilities");
+
+                        // Print each capability
+                        for (int curCap = 1; curCap <= arrcount; ++curCap)
+                        {
+                            int int_val = 0;
+                        
+                            // Note that LONG values in the DTWAIN API are 32-bit integers.
+                            Api.DTWAIN_ArrayGetAtLong(dtwain_array, curCap-1, ref int_val);
+                            Api.DTWAIN_GetNameFromCap(int_val, szInfo, 256);
+                            Console.WriteLine("Capability " + curCap + ": " + szInfo.ToString() + "  Value: " +                     int_val);
+                        }
+
+                        int status = 0;
+                        // Acquire the BMP file named Test.bmp
+                        Api.DTWAIN_AcquireFile(SelectedSource,
+                                                    "Test.bmp",
+                                                     TwainAPI.DTWAIN_BMP,
+                                                     TwainAPI.DTWAIN_USENATIVE | TwainAPI.DTWAIN_USENAME,
+                                                     TwainAPI.DTWAIN_PT_DEFAULT,
+                                                     1,
+                                                     1,
+                                                     1,
+                                                     ref status);
                     }
-
-                    int status = 0;
-                    // Acquire the BMP file named Test.bmp
-                    TwainAPI.DTWAIN_AcquireFile(SelectedSource,
-                                                "Test.bmp",
-                                                 TwainAPI.DTWAIN_BMP,
-                                                 TwainAPI.DTWAIN_USENATIVE | TwainAPI.DTWAIN_USENAME,
-                                                 TwainAPI.DTWAIN_PT_DEFAULT,
-                                                 1,
-                                                 1,
-                                                 1,
-                                                 ref status);
                 }
-                TwainAPI.DTWAIN_SysDestroy();
+                finally
+                {
+                    // Turn off notifications and destroy the DTWAIN instance
+                    Api.DTWAIN_EnableMsgNotify(0);
+                    Api.DTWAIN_SetCallback(null, 0);
+                    Api.DTWAIN_SysDestroy();
+                    GC.KeepAlive(notificationCallback);
+                }
             }
         }
     }
