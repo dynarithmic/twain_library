@@ -301,6 +301,14 @@ namespace Dynarithmic
         public const int DTWAIN_BIGTIFFG4MULTI = 11014;
         public const int DTWAIN_BIGTIFFJPEG = 11015;
         public const int DTWAIN_BIGTIFFJPEGMULTI = 11016;
+        public const int DTWAIN_TIFFCCITTRLE = 806;
+        public const int DTWAIN_TIFFCCITTRLEW = 807;
+        public const int DTWAIN_TIFFCCITTRLEMULTI = 909;
+        public const int DTWAIN_TIFFCCITTRLEWMULTI = 910;
+        public const int DTWAIN_BIGTIFFCCITTRLE = 11017;
+        public const int DTWAIN_BIGTIFFCCITTRLEMULTI = 11018;
+        public const int DTWAIN_BIGTIFFCCITTRLEW = 11019;
+        public const int DTWAIN_BIGTIFFCCITTRLEWMULTI = 11020;
         public const int DTWAIN_JPEGXR = 12000;
         public const int DTWAIN_SVG = 13000;
         public const int DTWAIN_SVGZ = 13001;

@@ -89,30 +89,24 @@
 
                 if (index1 == -1 && index2 == -1)
                     _sysErrorMessage = "DTWAIN DLL file name " + filename +
-                        " is not valid (must be one of the following: [" + joinedNames + "])";
-                if (!String.IsNullOrEmpty(_sysErrorMessage) && is64bit && index1 != -1)
-                _sysErrorMessage = "Cannot load 32-bit DTWAIN DLL in a 64-bit process";
+                        " is not valid (must be one of the following: [" +
+                        joinedNames + "])";
+                else if (is64bit && index1 != -1)
+                    _sysErrorMessage = "Cannot load 32-bit DTWAIN DLL in a 64-bit process";
+                else if (is32bit && index2 != -1)
+                    _sysErrorMessage = "Cannot load 64-bit DTWAIN DLL in a 32-bit process";
 
-            if (!String.IsNullOrEmpty(_sysErrorMessage) && is32bit && index2 != -1)
-                _sysErrorMessage = "Cannot load 64-bit DTWAIN DLL in a 32-bit process";
-            if (String.IsNullOrEmpty(_sysErrorMessage))
-            {
-                _module = LoadLibrary(dllPath);
-                if (_module == IntPtr.Zero)
-                    _sysErrorMessage = "Failed to load " + dllPath + ", error=" + Marshal.GetLastWin32Error();
-                else
+                if (String.IsNullOrEmpty(_sysErrorMessage))
                 {
-                    try
+                    _module = LoadLibrary(dllPath);
+                    if (_module == IntPtr.Zero)
+                        _sysErrorMessage = "Failed to load " + dllPath + ", error=" + Marshal.GetLastWin32Error();
+                    else
                     {
                         BindFunctions();
                     }
-                    catch (Exception ex)
-                    {
-                        throw ex;
-                    }
                 }
             }
-        }
 
         private void BindFunctions()
         {
@@ -318,6 +312,14 @@
         public const int DTWAIN_BIGTIFFG4MULTI = 11014;
         public const int DTWAIN_BIGTIFFJPEG = 11015;
         public const int DTWAIN_BIGTIFFJPEGMULTI = 11016;
+        public const int DTWAIN_TIFFCCITTRLE = 806;
+        public const int DTWAIN_TIFFCCITTRLEW = 807;
+        public const int DTWAIN_TIFFCCITTRLEMULTI = 909;
+        public const int DTWAIN_TIFFCCITTRLEWMULTI = 910;
+        public const int DTWAIN_BIGTIFFCCITTRLE = 11017;
+        public const int DTWAIN_BIGTIFFCCITTRLEMULTI = 11018;
+        public const int DTWAIN_BIGTIFFCCITTRLEW = 11019;
+        public const int DTWAIN_BIGTIFFCCITTRLEWMULTI = 11020;
         public const int DTWAIN_JPEGXR = 12000;
         public const int DTWAIN_SVG = 13000;
         public const int DTWAIN_SVGZ = 13001;
