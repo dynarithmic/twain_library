@@ -12,7 +12,13 @@ failing that handle string parameters.
 ----
 Here is a Go example using the  [dtwainapi.go](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/Go) module that defines the DTWAIN constants and functions.  
 
-The program gives an example of selecting a TWAIN device installed on your system, getting the values defined by the ICAP_PIXELTYPE TWAIN capability, displaying a list of all the capabilities available to the device, and acquiring from the TWAIN device and saved as a BMP image.
+The program gives an example of:
+
+- Selecting a TWAIN device installed on your system 
+- Setting up a callback to process DTWAIN notifications when acquiring images
+- Getting the values defined by the ICAP_PIXELTYPE TWAIN capability 
+- Displaying a list of all the capabilities available to the device
+- Acquiring from the TWAIN device and saved as a BMP image.
 
 ```go
 package main
