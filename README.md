@@ -137,7 +137,7 @@ A breakdown of the main files contained in **DTWAIN-Release-x86.zip** and **DTWA
 
 Please note that the DLL files that have file names that end with "u" are Unicode-aware, for example `dtwain32u.dll` is Unicode-aware.  If your application requires Unicode-based string processing, it is always best to use the "u" versions of the above files.  
 
-For example, if you plan to use the [language text resources](https://github.com/dynarithmic/twain_library/tree/master-staging/additional_language_resources) that use UTF-8 character sequences that have issues displaying properly using the ANSI version of the library (for example, Greek), you should use one of the "u" DLL's listed above.  More info on the language text resources are found later in this README.
+For example, if you plan to use the [language text resources](https://github.com/dynarithmic/twain_library/tree/master/additional_language_resources) that use UTF-8 character sequences that have issues displaying properly using the ANSI version of the library (for example, Greek), you should use one of the "u" DLL's listed above.  More info on the language text resources are found later in this README.
 
 The DTWAIN API has available ANSI-aware functions even in the Unicode versions of the library, in the event your Unicode application needs to process ANSI strings.  This is usually done by the API function ends with "A", for example `DTWAIN_GetSourceProductNameA` for the ANSI version of the function `DTWAIN_GetSourceProductName`.  Similarly, there are Unicode or wide-character functions available for the ANSI version of the DLL's in the event your ANSI-based application needs to process wide/Unicode strings (for example `DTWAIN_GetSourceProductNameW` for the wide-character version of the function `DTWAIN_GetSourceProductName`).
 
@@ -180,7 +180,7 @@ If **DTWAIN_SysInitialize** returns a 0 or null handle, you should call **DTWAIN
 
 ----
 
-In addition, there are [optional string resource files available](https://github.com/dynarithmic/twain_library/tree/master-staging/additional_language_resources).  These files allow you to customize the language used when DTWAIN logs or reports errors.  Note that these files are loaded only after **DTWAIN_SysInitialize** or **DTWAIN_SysInitializeNoBlocking** returns without error.  These files should be placed in the same directory as the DTWAIN DLL's.
+In addition, there are [optional string resource files available](https://github.com/dynarithmic/twain_library/tree/master/additional_language_resources).  These files allow you to customize the language used when DTWAIN logs or reports errors.  Note that these files are loaded only after **DTWAIN_SysInitialize** or **DTWAIN_SysInitializeNoBlocking** returns without error.  These files should be placed in the same directory as the DTWAIN DLL's.
 
 If you want to use a different resource file or even add your own language resource, it is recommended you copy the file in question, rename the file, make the changes required, and then utilize the new file by calling the **DTWAIN_LoadCustomStringResources** API function.  
 
