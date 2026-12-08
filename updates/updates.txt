@@ -196,7 +196,7 @@ Details:
 
     The function can be called repeatedly to detect changes in format availability during application execution.
 
-    Applications can also call this function during acquisition notifications, such as `DTWAIN_TN_QUERYDISCARDPAGE`, to check JPEG XL 
+    Applications can also call this function during acquisition notifications, such as `DTWAIN_TN_QUERYPAGEDISCARD`, to check JPEG XL 
     availability before saving an acquired image.
 
 -------------------------------------------------------------------------------------------------------------
