@@ -51,6 +51,11 @@
 
 * Please note -- since DTWAIN prior to version 5.0 used source code in some modules that could not be released to the general public due to licensing issues, we had to revamp these portions of the codebase so as to allow DTWAIN to become an open source library.  We have made all strives to make sure that these changes to DTWAIN will not cause issues, but as most of you know, bugs can exist.  If bugs are found, we will be addressing them in a short manner.
 
+* DTWAIN may be used and redistributed in free, commercial, open-source, and proprietary applications without licensing fees or royalties. No separate commercial license or prior permission is required.
+
+  For standard redistribution of the unmodified DTWAIN DLLs, simply include the accompanying license and third-party notices with your distribution. Your application's source code may remain proprietary.
+
+  See the [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) files for the applicable licensing terms.
 ----------
 ----------
 <a id="anchor-preliminaries"></a>
