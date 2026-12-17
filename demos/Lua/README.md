@@ -5,9 +5,17 @@ Thus using the DTWAIN binding requires that you are running the [LuaJit compiler
 ----
 Here is a Lua example using the  [dtwainapi.lua and dtwainapi_constants.lua](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/Lua) interface files that defines the DTWAIN constants and functions.  
 
-The program gives an example of selecting a TWAIN device installed on your system, displaying a list of the capabilities available to the device, and acquiring a BMP image.
+The program gives an example of:
+
+- Selecting a TWAIN device installed on your system 
+- Setting up a callback to process DTWAIN notifications when acquiring images
+- Displaying a list of all the capabilities available to the device
+- Acquiring from the TWAIN device and saved as a BMP image.
 
 ```lua
+-- Keep this demo interpreted because DTWAIN can invoke Lua callbacks.
+require("jit").off(true, true)
+
 local dtwain = require("dtwainapi")
 local dconstants = require("dtwainapi_constants")
 
@@ -36,12 +44,40 @@ if dtwain_libinit == nil then
     os.exit(-2)
 end
 
+-- Register a callback to display DTWAIN notification names.
+local notification_callback = ffi.cast("DTWAIN_CALLBACK_PROC",
+    function(wParam, lParam, userData)
+        local buffer = ffi.new("char[256]")
+        local notification = tonumber(wParam)
+        dtwain_lib.DTWAIN_GetTwainNameFromConstantA(
+            dconstants.DTWAIN_CONSTANT_DTWAIN_TN,
+            notification, buffer, 256)
+
+        local notification_name = ffi.string(buffer)
+        if notification_name == "" then
+            notification_name = "DTWAIN internal notification"
+        end
+
+        print(string.format("%s (%d)", notification_name, notification))
+        return 1
+    end)
+
+dtwain_lib.DTWAIN_SetCallback(notification_callback, 0)
+dtwain_lib.DTWAIN_EnableMsgNotify(1)
+
+-- Unregister the callback before releasing the LuaJIT callback object.
+local function cleanup_notifications()
+    dtwain_lib.DTWAIN_SetCallback(nil, 0)
+    notification_callback:free()
+end
+
 -- Select a TWAIN source
 local bit = require("bit")
 local flags = bit.bor(dconstants.DTWAIN_DLG_CENTER_CURRENT_MONITOR, dconstants.DTWAIN_DLG_SORTNAMES, dconstants.DTWAIN_DLG_HIGHLIGHTFIRST)
 local twain_source = dtwain_lib.DTWAIN_SelectSource2A(nil,nil,0,0,flags)
 if twain_source == nil then
     print("No Source was selected")
+    cleanup_notifications()
     dtwain_lib.DTWAIN_SysDestroy()
     os.exit(0)
 end
@@ -88,6 +124,7 @@ dtwain_lib.DTWAIN_ArrayDestroy(supported_caps)
 dtwain_lib.DTWAIN_AcquireFileA(twain_source, "LUATEST.BMP", dconstants.DTWAIN_BMP, dconstants.DTWAIN_USELONGNAME, dconstants.DTWAIN_PT_DEFAULT, 1, 1, 1, nil)
 
 -- Close down DTWAIN                                      
+cleanup_notifications()
 dtwain_lib.DTWAIN_SysDestroy()
 ```
 

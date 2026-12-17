@@ -16,7 +16,7 @@ DTWAIN supports acquiring images to the following single-page file formats. **Al
 - **JPEG (Joint Photographic Experts Group)** — `DTWAIN_JPEG`
 - **JPEG 2000** — `DTWAIN_JPEG2000`
 - **JPEG XL** — `DTWAIN_JPEGXL`
-  - Requires additional [JPEG XL runtime DLLs](https://github.com/dynarithmic/twain_library/JPEGXL_Installation.md) to be installed and accessible.
+  - Requires additional [JPEG XL runtime DLLs](https://github.com/dynarithmic/twain_library/blob/master/JPEGXL_Installation.md) to be installed and accessible.
   - Required libraries include `jxl.dll`, `jxl_threads.dll`, `jxl_cms.dll`, and their dependent libraries, such as the Brotli DLLs (`brotlidec.dll`, `brotlienc.dll`, and `brotlicommon.dll`).
   - Applications can use `DTWAIN_SetComponentPath()` to specify the directory containing the JPEG XL libraries.
   - If no directory is specified, DTWAIN uses the default Windows DLL search mechanism.
@@ -40,15 +40,18 @@ DTWAIN supports acquiring images to the following single-page file formats. **Al
   - LZW compression
   - Flate (Deflate/ZIP) compression
   - JPEG compression
-  - CCITT Group 3 compression
   - PackBits compression
   - CCITT Group 4 compression
+  - CCITT Group 3 compression
+  - CCITT RLE compression
+  - CCITT RLEW compression
+
 - **BigTIFF (Large TIFF Format)** — Supports the same compression methods as standard TIFF.
 - **WebP (Google WebP Image Format)** — `DTWAIN_WEBP`
 - **WBMP (Wireless Bitmap)** — `DTWAIN_WBMP`
 - **TEXT (Plain Text via OCR)** — `DTWAIN_TEXT`
   - Recognizes text from a single acquired page using an available OCR engine and saves the result as a text file.
-  - Unlike image formats, TEXT output requires [OCR support to be configured and available](https://github.com/dynarithmic/twain_library/OCRLibrary_Installation.md).
+  - Unlike image formats, TEXT output requires [OCR support to be configured and available](https://github.com/dynarithmic/twain_library/blob/master/OCRLibrary_Installation.md).
 
 ### Additional Notes
 
@@ -71,15 +74,18 @@ The following multipage formats are supported for all TWAIN devices, regardless 
 - **TIFF (Multipage Tagged Image File Format)**
   - Supports storing multiple acquired images in a single TIFF file.
   - Supports the following compression methods:
-    - No compression
-    - LZW compression
-    - Flate (Deflate/ZIP) compression
-    - JPEG compression
-    - CCITT Group 3 compression
-    - PackBits compression
-    - CCITT Group 4 compression
-  - **Each page in a multipage TIFF file can use a different compression method**, allowing applications to select the most appropriate compression for each acquired image.
-  - Multipage TIFF uses DTWAIN file-type constants corresponding to the single-page TIFF formats.
+      - No compression
+      - LZW compression
+      - Flate (Deflate/ZIP) compression
+      - JPEG compression
+      - PackBits compression
+      - CCITT Group 4 compression
+      - CCITT Group 3 compression
+      - CCITT RLE compression
+      - CCITT RLEW compression   
+  
+  **Each page in a multipage TIFF file can use a different compression method**, allowing applications to select the most appropriate compression for each acquired image.
+  Multipage TIFF uses DTWAIN file-type constants corresponding to the single-page TIFF formats.
 
 - **PDF (Multipage Portable Document Format)**
   - Supports storing multiple acquired images as pages within a single PDF document.
@@ -95,7 +101,7 @@ The following multipage formats are supported for all TWAIN devices, regardless 
 
 - **TEXT (Multipage Plain Text via OCR)** — `DTWAIN_TEXTMULTI`
   - Recognizes text from multiple acquired pages and writes the results into a single text file.
-  - Requires an [available OCR engine](https://github.com/dynarithmic/twain_library/OCRLibrary_Installation.md); the scanner itself does not need to support text output.
+  - Requires an [available OCR engine](https://github.com/dynarithmic/twain_library/blob/master/OCRLibrary_Installation.md); the scanner itself does not need to support text output.
 
 - **DCX (Multipage PCX)** — `DTWAIN_DCX`
   - Supports storing multiple PCX images within a single DCX file.

@@ -1,4 +1,12 @@
-Here is a python example using the [ctypes](https://docs.python.org/3/library/ctypes.html) module and using the [dtwainapi.py](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/Python) file that defines the DTWAIN constants and functions.  The program gives an example of selecting a TWAIN device installed on your system, displaying a list of the capabilities available to the device, and acquiring a BMP image.
+Here is a python example using the [ctypes](https://docs.python.org/3/library/ctypes.html) module and using the [dtwainapi.py](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/Python) file that defines the DTWAIN constants and functions.  
+
+The program gives an example of:
+
+- Selecting a TWAIN device installed on your system 
+- Setting up a callback to process DTWAIN notifications when acquiring images
+- Displaying a list of all the capabilities available to the device
+- Acquiring from the TWAIN device and saved as a BMP image.
+
 
 
 ```python
@@ -20,6 +28,22 @@ def test_dtwain():
     # Initialize DTWAIN
     dtwain_dll.DTWAIN_SysInitialize()
     
+    # Define a notification callback using the type supplied by dtwainapi.
+    @dtwain_dll.SETCALLBACK_TYPE
+    def notification_callback(wParam, lParam, userData):
+        buffer = ct.create_string_buffer(256)
+        dtwain_dll.DTWAIN_GetTwainNameFromConstantA(
+            dtwain.DTWAIN_CONSTANT_DTWAIN_TN, wParam, buffer, len(buffer))
+        notification_name = buffer.value.decode("ascii", errors="replace")
+        if not notification_name:
+            notification_name = "DTWAIN internal notification"
+        print(f"{notification_name} ({wParam})")
+        return 1
+
+    # Keep the callback object alive until notifications are disabled.
+    dtwain_dll.DTWAIN_SetCallback(notification_callback, 0)
+    dtwain_dll.DTWAIN_EnableMsgNotify(1)
+
     # Select a TWAIN source
     TwainSource = dtwain_dll.DTWAIN_SelectSource2(ct.c_void_p(0), "Python Select Source", 0, 0, 
                                                   dtwain.DTWAIN_DLG_CENTER_CURRENT_MONITOR | 
@@ -66,8 +90,13 @@ def test_dtwain():
         # Now Acquire to a BMP file
         dtwain_dll.DTWAIN_AcquireFile(TwainSource, "TEST.BMP", dtwain.DTWAIN_BMP, dtwain.DTWAIN_USELONGNAME,
                                        dtwain.DTWAIN_PT_DEFAULT, 1, 1, 1, None)
+    # Disable notifications and unregister the callback.
+    dtwain_dll.DTWAIN_EnableMsgNotify(0)
+    dtwain_dll.DTWAIN_SetCallback(dtwain_dll.SETCALLBACK_TYPE(), 0)
+
     # Close down DTWAIN                                      
     dtwain_dll.DTWAIN_SysDestroy()
 
 if __name__ == '__main__':
     test_dtwain()
+```

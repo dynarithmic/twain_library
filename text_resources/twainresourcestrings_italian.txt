@@ -319,7 +319,7 @@
 9601 Codice di ritorno TWAIN: TWRC_FAILURE
 9602 Codice di ritorno TWAIN: TWRC_CHECKSTATUS
 9603 Codice di ritorno TWAIN: TWRC_CANCEL
-9604 Codice di ritorno TWAIN: TWRC_DSEVENT
+9604 Codice di ritorno TWAIN: TWRC_DSEVENT 
 9605 Codice di ritorno TWAIN: TWRC_NOTDSEVENT
 9606 Codice di ritorno TWAIN: TWRC_XFERDONE
 9607 Codice di ritorno TWAIN: TWRC_ENDOFLIST

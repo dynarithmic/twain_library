@@ -37,6 +37,31 @@ if __FILE__ == $0
   #dll found and loaded, so start the initialization
   dtwain_dll.DTWAIN_SysInitialize.call
 
+  # Create a native notification callback.
+  notification_callback = Fiddle::Closure::BlockCaller.new(
+    Fiddle::TYPE_INTPTR_T,
+    [Fiddle::TYPE_UINTPTR_T, Fiddle::TYPE_INTPTR_T, Fiddle::TYPE_INTPTR_T]
+  ) do |wParam, lParam, userData|
+    notification_buffer = Fiddle::Pointer.malloc(256, Fiddle::RUBY_FREE)
+    notification_buffer[0, 256] = "\0" * 256
+
+    dtwain_dll.DTWAIN_GetTwainNameFromConstantA.call(
+      DTWAINAPI::DTWAIN_CONSTANT_DTWAIN_TN,
+      wParam, notification_buffer, 256)
+
+    notification_name = notification_buffer.to_s
+    if notification_name.empty?
+      notification_name = "DTWAIN internal notification"
+    end
+
+    puts "#{notification_name} (#{wParam})"
+    1
+  end
+
+  # Keep the closure alive until the callback is unregistered.
+  dtwain_dll.DTWAIN_SetCallback.call(notification_callback, 0)
+  dtwain_dll.DTWAIN_EnableMsgNotify.call(1)
+
   # Select a TWAIN source
   twainSource = dtwain_dll.DTWAIN_SelectSource2A.call(nil, "Test From Ruby", 0, 0,
                                                       DTWAINAPI::DTWAIN_DLG_CENTER_SCREEN |
@@ -45,6 +70,9 @@ if __FILE__ == $0
 
   if twainSource.null?
       puts "No TWAIN source was selected"
+      # Disable notifications and unregister the callback.
+      dtwain_dll.DTWAIN_EnableMsgNotify.call(0)
+      dtwain_dll.DTWAIN_SetCallback.call(nil, 0)
       dtwain_dll.DTWAIN_SysDestroy.call
       return
   end
@@ -97,6 +125,12 @@ if __FILE__ == $0
     # Now Acquire to a BMP file
   dtwain_dll.DTWAIN_AcquireFileA.call(twainSource, "ruby.BMP", DTWAINAPI::DTWAIN_BMP, DTWAINAPI::DTWAIN_USELONGNAME,
                              DTWAINAPI::DTWAIN_PT_DEFAULT, 1, 1, 1, Fiddle::Pointer.new(0))
+
+  # Disable notifications and unregister the callback.
+
+  dtwain_dll.DTWAIN_EnableMsgNotify.call(0)
+
+  dtwain_dll.DTWAIN_SetCallback.call(nil, 0)
 
   dtwain_dll.DTWAIN_SysDestroy.call
 end

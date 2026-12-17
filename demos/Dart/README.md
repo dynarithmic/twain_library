@@ -8,7 +8,12 @@ Basically, only the 64-bit Unicode versions of DTWAIN are compatible with the Da
 ----
 Here is a Dart example using the  [dtwainapi.dart](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/Dart) module that defines the DTWAIN constants and functions.  
 
-The program gives an example of selecting a TWAIN device installed on your system, getting the values defined by the ICAP_PIXELTYPE TWAIN capability, displaying a list of all the capabilities available to the device, and acquiring from the TWAIN device and saved as a BMP image.
+The demo program below gives an example of:
+
+- Selecting a TWAIN device installed on your system 
+- Setting up a callback to process DTWAIN notifications when acquiring images
+- Displaying a list of all the capabilities available to the device
+- Acquiring from the TWAIN device and saved as a BMP image.
 
 Note that the Dart version of the DTWAIN API functions have the same name as the DTWAIN API functions without the `DTWAIN_` prefix.  For example, the DTWAIN function `DTWAIN_SysInitialize` is invoked in Dart by instantiating a "DTWAIN" object, and then invoking the `sysInitialize` function defined by the object.
 
@@ -98,16 +103,12 @@ void main() {
     int onNotification(int wParam, int lParam, int userData) {
       final notificationBuffer = calloc<Uint16>(bufferLength).cast<Utf16>();
       try {
-        final length = dtwain.getTwainNameFromConstant(
-          DTWAIN_CONSTANT_DTWAIN_TN,
-          wParam,
-          notificationBuffer,
-          bufferLength,
-        );
+        final length = dtwain.getTwainNameFromConstant(DTWAIN_CONSTANT_DTWAIN_TN, wParam,          notificationBuffer, bufferLength, );
         final notificationName = length > 0
             ? notificationBuffer.toDartString()
-            : 'Internal DTWAIN notification ($wParam)';
-        print('Notification=$notificationName, lParam=$lParam');
+            : 'DTWAIN internal notification';
+
+        print('$notificationName ($wParam)');
       } finally {
         calloc.free(notificationBuffer);
       }
