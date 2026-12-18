@@ -1,6 +1,6 @@
 /*
 This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-Copyright (c) 2002-2026 Dynarithmic Software.
+Copyright (c) 2002-2027 Dynarithmic Software.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -79,7 +79,7 @@ namespace dynarithmic
             
             static value_type Select2ExA(HWND hWndParent, LPCSTR szTitle, LONG xPos, LONG yPos, LPCSTR szIncludeNames, LPCSTR szExcludeNames, LPCSTR szNameMapping, LONG nOptions)
             {
-                return API_INSTANCE DTWAIN_SelectSource2ExA(hWndParent, szTitle, xPos, yPos, szIncludeNames, szExcludeNames, szNameMapping, nOptions);
+                return API_INSTANCE DTWAIN_SelectSource2A(hWndParent, szTitle, xPos, yPos, nOptions);
             }
 
             static value_type SelectDefault()
@@ -101,7 +101,7 @@ namespace dynarithmic
 
             static value_type Select2ExA(HWND hWndParent, LPCSTR szTitle, LONG xPos, LONG yPos, LPCSTR szIncludeNames, LPCSTR szExcludeNames, LPCSTR szNameMapping, LONG nOptions)
             {
-                return API_INSTANCE DTWAIN_SelectOCREngine2ExA(hWndParent, szTitle, xPos, yPos, szIncludeNames, szExcludeNames, szNameMapping, nOptions);
+                return API_INSTANCE DTWAIN_SelectOCREngine2A(hWndParent, szTitle, xPos, yPos, nOptions);
             }
 
             static value_type SelectDefault()

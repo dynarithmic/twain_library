@@ -1,6 +1,6 @@
 /*
 This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-Copyright (c) 2002-2026 Dynarithmic Software.
+Copyright (c) 2002-2027 Dynarithmic Software.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -456,6 +456,12 @@ namespace dynarithmic
                 API_INSTANCE DTWAIN_SetLastError(DTWAIN_ERR_BAD_SOURCE);
                 return { DTWAIN_ERR_BAD_SOURCE, {} };
             }
+            if ( m_pTwainSourceImpl->m_acquire_characteristics->get_userinterface_options().is_uionly_shown())
+            {
+                auto retval = API_INSTANCE DTWAIN_ShowUIOnly(m_theSource);
+                auto last_error = API_INSTANCE DTWAIN_GetLastError();
+                return { last_error, {} };
+            }
             bool fstatus = true;
             prepare_acquisition();
             if (!m_pTwainSourceImpl->m_acquire_characteristics->get_paperhandling_options().is_feeder_enabled())
@@ -515,7 +521,7 @@ namespace dynarithmic
                 dtwain_transfer_type = DTWAIN_USESOURCEMODE;
             dtwain_transfer_type |= static_cast<LONG>(ftOptions.get_transfer_flags());
 
-            const auto file_type = ftOptions.get_type();
+            auto file_type = ftOptions.get_type();
             if (!file_type_info::is_universal_support(file_type))
             {
                 // Test for file transfer support
@@ -546,6 +552,11 @@ namespace dynarithmic
             {
                 if ( !API_INSTANCE DTWAIN_IsFileXferSupported(m_theSource, file_type) )
                     return { API_INSTANCE DTWAIN_GetLastError(), {} };
+            }
+            else
+            if ( ftOptions.can_multipage() )
+            {
+                file_type = static_cast<uint16_t>(ftOptions.get_multipage_type());
             }
             if (file_type_info::is_multipage_type(file_type))
             {

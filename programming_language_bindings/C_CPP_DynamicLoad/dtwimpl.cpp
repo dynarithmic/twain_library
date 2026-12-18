@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -1213,6 +1213,9 @@
     D_SETTHRESHOLDSTRINGWFUNC                     DYNDTWAIN_API::DTWAIN_SetThresholdStringW = nullptr;
     D_SETTWAINDSMFUNC                             DYNDTWAIN_API::DTWAIN_SetTwainDSM = nullptr;
     D_SETTWAINDIALOGFONTFUNC                      DYNDTWAIN_API::DTWAIN_SetTwainDialogFont = nullptr;
+    D_SETTWAINDIALOGFONTEXFUNC                    DYNDTWAIN_API::DTWAIN_SetTwainDialogFontEx = nullptr;
+    D_SETTWAINDIALOGFONTEXAFUNC                   DYNDTWAIN_API::DTWAIN_SetTwainDialogFontExA = nullptr;
+    D_SETTWAINDIALOGFONTEXWFUNC                   DYNDTWAIN_API::DTWAIN_SetTwainDialogFontExW = nullptr;
     D_SETTWAINLOGFUNC                             DYNDTWAIN_API::DTWAIN_SetTwainLog = nullptr;
     D_SETTWAINLOGAFUNC                            DYNDTWAIN_API::DTWAIN_SetTwainLogA = nullptr;
     D_SETTWAINLOGWFUNC                            DYNDTWAIN_API::DTWAIN_SetTwainLogW = nullptr;
@@ -1238,6 +1241,9 @@
     D_SYSINITIALIZENOBLOCKINGFUNC                 DYNDTWAIN_API::DTWAIN_SysInitializeNoBlocking = nullptr;
     D_SYSINITIALIZENOBLOCKINGEXFUNC               DYNDTWAIN_API::DTWAIN_SysInitializeNoBlockingEx = nullptr;
     D_TESTGETCAPFUNC                              DYNDTWAIN_API::DTWAIN_TestGetCap = nullptr;
+    D_UNLOADCUSTOMSTRINGRESOURCESFUNC             DYNDTWAIN_API::DTWAIN_UnloadCustomStringResources = nullptr;
+    D_UNLOADCUSTOMSTRINGRESOURCESAFUNC            DYNDTWAIN_API::DTWAIN_UnloadCustomStringResourcesA = nullptr;
+    D_UNLOADCUSTOMSTRINGRESOURCESWFUNC            DYNDTWAIN_API::DTWAIN_UnloadCustomStringResourcesW = nullptr;
     D_UNLOCKMEMORYFUNC                            DYNDTWAIN_API::DTWAIN_UnlockMemory = nullptr;
     D_UNLOCKMEMORYEXFUNC                          DYNDTWAIN_API::DTWAIN_UnlockMemoryEx = nullptr;
     D_UPDATECURRENTACQUIREDIMAGEFUNC              DYNDTWAIN_API::DTWAIN_UpdateCurrentAcquiredImage = nullptr;
@@ -2491,6 +2497,9 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetThresholdStringW, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetTwainDSM, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetTwainDialogFont, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_SetTwainDialogFontEx, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_SetTwainDialogFontExA, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_SetTwainDialogFontExW, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetTwainLog, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetTwainLogA, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SetTwainLogW, hModule)
@@ -2516,6 +2525,9 @@ int DYNDTWAIN_API::InitDTWAINInterface(DYNDTWAIN_API*, HMODULE hModule)
           LOADFUNCTIONIMPL(DTWAIN_SysInitializeNoBlocking, hModule)
           LOADFUNCTIONIMPL(DTWAIN_SysInitializeNoBlockingEx, hModule)
           LOADFUNCTIONIMPL(DTWAIN_TestGetCap, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_UnloadCustomStringResources, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_UnloadCustomStringResourcesA, hModule)
+          LOADFUNCTIONIMPL(DTWAIN_UnloadCustomStringResourcesW, hModule)
           LOADFUNCTIONIMPL(DTWAIN_UnlockMemory, hModule)
           LOADFUNCTIONIMPL(DTWAIN_UnlockMemoryEx, hModule)
           LOADFUNCTIONIMPL(DTWAIN_UpdateCurrentAcquiredImage, hModule)

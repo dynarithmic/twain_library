@@ -1,6 +1,6 @@
 /*
 This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-Copyright (c) 2002-2026 Dynarithmic Software.
+Copyright (c) 2002-2027 Dynarithmic Software.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -41,6 +41,8 @@ if you want to acquire using DTWAIN's file mode */
 #define DTWAIN_TIFFJPEG     803   
 #define DTWAIN_TIFFJBIG     804   /* TIFF-JBIG compression (not implemented due to patent) */
 #define DTWAIN_TIFFPIXARLOG 805   /* TIFF Pixar Log compression (not implemented )*/
+#define DTWAIN_TIFFCCITTRLE 806   /* TIFF CCITT RLE compression */
+#define DTWAIN_TIFFCCITTRLEW 807   /* TIFF CCITT RLEW compression */
 #define DTWAIN_TIFFNONEMULTI  900 /* Multi-page TIFF, No compression by default */
 #define DTWAIN_TIFFG3MULTI    901 /* Multi-page TIFF, Group 3 */
 #define DTWAIN_TIFFG4MULTI    902 /* Multi-page TIFF, Group 4 */
@@ -50,6 +52,8 @@ if you want to acquire using DTWAIN's file mode */
 #define DTWAIN_TIFFLZWMULTI 906   /* Multi-page TIFF, LZW compression */
 #define DTWAIN_TIFFJBIGMULTI 907  /* Multi-page TIFF, JBIG compression (not implememted due to patent) */
 #define DTWAIN_TIFFPIXARLOGMULTI 908   /* Multi-page TIFF Pixar Log compression (not implemented )*/
+#define DTWAIN_TIFFCCITTRLEMULTI 909   /* Multi-page TIFF CCITT RLE compression */
+#define DTWAIN_TIFFCCITTRLEWMULTI 910   /* Multi-page TIFF CCITT RLEW compression */
 #define DTWAIN_WMF          850   /* Windows meta-file */
 #define DTWAIN_EMF          851   /* Enhanced Windows meta-file */
 #define DTWAIN_GIF          950   /* GIF Format */
@@ -90,6 +94,11 @@ if you want to acquire using DTWAIN's file mode */
 #define DTWAIN_BIGTIFFG4MULTI    11014   /* BigTIFF Group 4 CCITT Tiff (FAX format) (multipage) */
 #define DTWAIN_BIGTIFFJPEG       11015   /* BigTIFF JPEG */
 #define DTWAIN_BIGTIFFJPEGMULTI  11016   /* BigTIFF JPEG (Multipage) */
+#define DTWAIN_BIGTIFFCCITTRLE   11017   /* BigTIFF CCITTRLE Tiff */
+#define DTWAIN_BIGTIFFCCITTRLEMULTI    11018   /* BigTIFF CCITTRLE Tiff (multipage) */
+#define DTWAIN_BIGTIFFCCITTRLEW  11019   /* BigTIFF CCITTRLEW Tiff */
+#define DTWAIN_BIGTIFFCCITTRLEWMULTI   11020   /* BigTIFF CCITTRLEW Tiff (multipage) */
+
 #define DTWAIN_JPEGXR            12000   /* JPEG-XR format */
 #define DTWAIN_SVG               13000   /* SVG format */
 #define DTWAIN_SVGZ              13001   /* SVGZ format */
