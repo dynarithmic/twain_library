@@ -1,7 +1,7 @@
 --  dtwain_constants.lua
 -- 
 --  This file is part of the Dynarithmic TWAIN Library (DTWAIN).                          
---  Copyright (c) 2002-2026 Dynarithmic Software.                                         
+--  Copyright (c) 2002-2027 Dynarithmic Software.                                         
 --                                                                                        
 --  Licensed under the Apache License, Version 2.0 (the "License");                       
 --  you may not use this file except in compliance with the License.                      
@@ -175,6 +175,14 @@ local dtwain_constants = {}
    dtwain_constants.DTWAIN_BIGTIFFG4MULTI = 11014
    dtwain_constants.DTWAIN_BIGTIFFJPEG = 11015
    dtwain_constants.DTWAIN_BIGTIFFJPEGMULTI = 11016
+   dtwain_constants.DTWAIN_TIFFCCITTRLE = 806
+   dtwain_constants.DTWAIN_TIFFCCITTRLEW = 807
+   dtwain_constants.DTWAIN_TIFFCCITTRLEMULTI = 909
+   dtwain_constants.DTWAIN_TIFFCCITTRLEWMULTI = 910
+   dtwain_constants.DTWAIN_BIGTIFFCCITTRLE = 11017
+   dtwain_constants.DTWAIN_BIGTIFFCCITTRLEMULTI = 11018
+   dtwain_constants.DTWAIN_BIGTIFFCCITTRLEW = 11019
+   dtwain_constants.DTWAIN_BIGTIFFCCITTRLEWMULTI = 11020
    dtwain_constants.DTWAIN_JPEGXR = 12000
    dtwain_constants.DTWAIN_SVG = 13000
    dtwain_constants.DTWAIN_SVGZ = 13001
@@ -766,6 +774,8 @@ local dtwain_constants = {}
    dtwain_constants.DTWAIN_ERR_JXL_ALREADYLOADED = (-1095)
    dtwain_constants.DTWAIN_ERR_INVALID_PATH = (-1096)
    dtwain_constants.DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097)
+   dtwain_constants.DTWAIN_ERR_LANGRESOURCEINUSE = (-1098)
+   dtwain_constants.DTWAIN_ERR_LANGRESOURCENOTLOADED = (-1099)
    dtwain_constants.TWAIN_ERR_LOW_MEMORY = (-1100)
    dtwain_constants.TWAIN_ERR_FALSE_ALARM = (-1101)
    dtwain_constants.TWAIN_ERR_BUMMER = (-1102)
@@ -908,6 +918,10 @@ local dtwain_constants = {}
    dtwain_constants.DTWAIN_ERR_SETCAP_FAILED = (-2506)
    dtwain_constants.DTWAIN_ERR_CAP_INVALIDSTATE = (-2507)
    dtwain_constants.DTWAIN_ERR_GETCAP_FAILED = (-2508)
+   dtwain_constants.DTWAIN_ERR_LANGRESOURCE_FILEOPEN = (-2509)
+   dtwain_constants.DTWAIN_ERR_IMAGEPAGESAVE = (-2510)
+   dtwain_constants.DTWAIN_ERR_IMAGEFILESAVE = (-2511)
+   dtwain_constants.DTWAIN_ERR_NOBARCODESFOUND = (-2512)
    dtwain_constants.DTWAIN_DE_CHKAUTOCAPTURE = 1
    dtwain_constants.DTWAIN_DE_CHKBATTERY = 2
    dtwain_constants.DTWAIN_DE_CHKDEVICEONLINE = 4
@@ -1673,4 +1687,10 @@ local dtwain_constants = {}
    dtwain_constants.DTWAIN_COMPONENT_JPEGXL = 1
    dtwain_constants.DTWAIN_COMPONENT_RESOURCES = 2
    dtwain_constants.DTWAIN_COMPONENT_TRANSYMOCR = 3
+   dtwain_constants.DTWAIN_RESOURCE_ERROR_TEXT = 3016
+   dtwain_constants.DTWAIN_RESOURCE_SUCCESS_TEXT = 10008
+   dtwain_constants.DTWAIN_RESOURCE_LANGRESOURCELOADED_TEXT = 10009
+   dtwain_constants.DTWAIN_RESOURCE_INFORMATION_TEXT = 10010
+   dtwain_constants.DTWAIN_RESOURCE_IMAGESACQUIRED_TEXT = 10011
+   dtwain_constants.DTWAIN_RESOURCE_BLANKPAGEDISCARDED_TEXT = 10012
 return dtwain_constants
