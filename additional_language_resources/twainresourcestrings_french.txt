@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY ne contient aucune valeur
 1018 Format de fichier image spécifié invalide
 1019 Page DIB invalide
-1020 La source est déjà en cours d'acquisition d'une image
+1020 Impossible de terminer la session TWAIN. La source TWAIN est en cours d’acquisition d’images ou son interface utilisateur est active.
 1021 Un paramètre invalide a été transmis
 1022 Plage spécifiée invalide : vérifiez les limites inférieure et supérieure ainsi que le pas
 1023 Impossible d'ouvrir l'interface utilisateur TWAIN. Erreur du périphérique ou acquisition nécessitant une interface utilisateur.
@@ -83,7 +83,7 @@
 1066 Identifiant de ressource en double détecté  
 1067 Valeur d'informations d'image étendues indisponible  
 1068 Bitmap invalide renvoyé par la source TWAIN (TWAINDSM 2.x)
-1069 Aucune image acquise.
+1069 Aucune image acquise.  L’acquisition a été annulée.
 1070 Erreur de rééchantillonnage de l'image  
 1071 Code de retour TWAIN inconnu  
 1072 Code de condition TWAIN inconnu  
@@ -112,6 +112,8 @@
 1095 La bibliothèque JPEG XL est déjà chargée dans l'espace mémoire du processus hébergeant la DLL DTWAIN.
 1096 Un chemin de fichier invalide a été spécifié.
 1097 DTWAIN n'a pas pu enregistrer son message de notification Windows interne. La session TWAIN n'a pas pu être démarrée.
+1098 La ressource linguistique personnalisée est actuellement utilisée
+1099 La ressource linguistique personnalisée n’est pas chargée
 1100 Code de condition TWAIN : Impossible de terminer l'opération. Mémoire insuffisante.
 1101 Code de condition TWAIN : Aucune erreur
 1102 Code de condition TWAIN : Cause de l'échec inconnue
@@ -247,6 +249,11 @@
 2505 Élément de texte PDF invalide
 2506 La capacité n'a pas été définie. Des valeurs invalides ont été utilisées.
 2507 La capacité ne peut pas être négociée dans l'état actuel
+2508 Impossible de récupérer les valeurs de la capacité.
+2509 Erreur lors de l’ouverture du fichier de ressources linguistiques personnalisé.
+2510 Erreur lors de l’enregistrement d’une page d’image
+2511 Erreur lors de l’enregistrement du fichier image
+2512 Aucun code-barres trouvé
 3000 Sélectionner une source
 3001 &Sélectionner
 3002 &Annuler
@@ -287,6 +294,12 @@
 10005 Impossible d'annuler le sous-classement de la fenêtre utilisateur  
 10006 Le type de périphérique et le type requis par TWAIN ne correspondent pas.
 10007 Avertissement : Le type de compression de fichier est inconnu ou ne correspond pas au type d'image choisi.
+10008 Succès
+10009 Ressource linguistique chargée avec succès
+10010 Information
+10011 Images acquises
+10012 Une page blanche a été ignorée
+10013 Échec
 
 9500 Code de condition TWAIN : Aucune erreur
 9501 Code de condition TWAIN : Cause de l'échec inconnue

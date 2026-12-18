@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY contains no values
 1018 Invalid image file format specified
 1019 Invalid Dib page
-1020 Source is currently acquiring an image
+1020 Cannot end TWAIN Session.  TWAIN Source is currently acquiring images or user interface is active.
 1021 Invalid parameter was passed
 1022 Invalid Range specified: Check upper/lower limits or step size
 1023 TWAIN user interface could not be started.  Device error or Acquire must have a user interface.
@@ -83,7 +83,7 @@
 1066 Duplicate resource ID found
 1067 Unavailable extended image info value
 1068 Invalid bitmap returned by TWAIN Source (TWAINDSM 2.x)
-1069 No images acquired.
+1069 No images acquired.  Acquisition was canceled.
 1070 Image resample error
 1071 Unknown TWAIN Return Code
 1072 Unknown TWAIN Condition Code
@@ -112,6 +112,8 @@
 1095 The JPEG XL library is already loaded within the DTWAIN DLL process space.
 1096 An invalid file path was specified.
 1097 DTWAIN could not register its internal Windows notification message. The TWAIN session could not be started.
+1098 Custom language resource is currently in use
+1099 Custom language resource is not loaded
 1100 TWAIN Condition Code: Could not complete operation.  Insufficient Memory.
 1101 TWAIN Condition Code: No Error
 1102 TWAIN Condition Code: Unknown cause of failure
@@ -152,7 +154,7 @@
 2009 Invalid JPEG format
 2010 Invalid Device Context
 2011 Invalid DIB
-2012  
+2012
 2013 No resource error
 2014  
 2015 Invalid PNG file
@@ -247,6 +249,11 @@
 2505 Invalid PDF Text Element
 2506 Capability was not set.  Invalid values were used.
 2507 Capability cannot be negotiated in current state.
+2508 Capability values could not be retrieved.
+2509 Error opening custom language resource file. 
+2510 Error saving image page
+2511 Error saving image file
+2512 No barcodes found
 3000 Select Source
 3001 &Select
 3002 &Cancel
@@ -287,6 +294,12 @@
 10005 Could not remove subclass from user window
 10006 Device type and TWAIN required type do not match.
 10007 Warning: File compression type is unknown, or does not match the chosen image type.
+10008 Success
+10009 Language resource successfully loaded
+10010 Information
+10011 Images acquired
+10012 Blank page was discarded
+10013 Failure
 9500 TWAIN Condition Code: No Error
 9501 TWAIN Condition Code: Unknown cause of failure
 9502 TWAIN Condition Code: Could not complete operation.  Insufficient Memory.
