@@ -1,6 +1,6 @@
     /*
         This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-        Copyright (c) 2002-2026 Dynarithmic Software.
+        Copyright (c) 2002-2027 Dynarithmic Software.
 
         Licensed under the Apache License, Version 2.0 (the "License");
         you may not use this file except in compliance with the License.
@@ -912,6 +912,8 @@
         public const int DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
         public const int DTWAIN_ERR_INVALID_PATH = (-1096);
         public const int DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
+        public const int DTWAIN_ERR_LANGRESOURCEINUSE = (-1098);
+        public const int DTWAIN_ERR_LANGRESOURCENOTLOADED = (-1099);
         public const int TWAIN_ERR_LOW_MEMORY = (-1100);
         public const int TWAIN_ERR_FALSE_ALARM = (-1101);
         public const int TWAIN_ERR_BUMMER = (-1102);
@@ -1054,6 +1056,10 @@
         public const int DTWAIN_ERR_SETCAP_FAILED = (-2506);
         public const int DTWAIN_ERR_CAP_INVALIDSTATE = (-2507);
         public const int DTWAIN_ERR_GETCAP_FAILED = (-2508);
+        public const int DTWAIN_ERR_LANGRESOURCE_FILEOPEN = (-2509);
+        public const int DTWAIN_ERR_IMAGEPAGESAVE = (-2510);
+        public const int DTWAIN_ERR_IMAGEFILESAVE = (-2511);
+        public const int DTWAIN_ERR_NOBARCODESFOUND = (-2512);
         public const int DTWAIN_DE_CHKAUTOCAPTURE = 1;
         public const int DTWAIN_DE_CHKBATTERY = 2;
         public const int DTWAIN_DE_CHKDEVICEONLINE = 4;
@@ -1857,6 +1863,12 @@
         public const int DTWAIN_COMPONENT_JPEGXL = 1;
         public const int DTWAIN_COMPONENT_RESOURCES = 2;
         public const int DTWAIN_COMPONENT_TRANSYMOCR = 3;
+        public const int DTWAIN_RESOURCE_ERROR_TEXT = 3016;
+        public const int DTWAIN_RESOURCE_SUCCESS_TEXT = 10008;
+        public const int DTWAIN_RESOURCE_LANGRESOURCELOADED_TEXT = 10009;
+        public const int DTWAIN_RESOURCE_INFORMATION_TEXT = 10010;
+        public const int DTWAIN_RESOURCE_IMAGESACQUIRED_TEXT = 10011;
+        public const int DTWAIN_RESOURCE_BLANKPAGEDISCARDED_TEXT = 10012;
         // string type constants
         // these include room for the strings and a null char
         public enum TWSTR : int
@@ -2668,13 +2680,13 @@
         public delegate int DTWAIN_IsTwainAvailableDelegate();
         public delegate int DTWAIN_IsTwainAvailableExDelegate([MarshalAs(UnmanagedType.LPTStr)] System.Text.StringBuilder directories, int nMaxLen);
         public delegate int DTWAIN_IsTwainAvailableExDelegate_overload(System.IntPtr directories, int nMaxLen);
-        public delegate int DTWAIN_IsTwainMsgDelegate(ref POINT pMsg);
+        public delegate int DTWAIN_IsTwainMsgDelegate(ref POINT lpMsg);
         public delegate int DTWAIN_IsUIControllableDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_IsUIEnabledDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_IsUIOnlySupportedDelegate(DTWAIN_SOURCE Source);
         public delegate int DTWAIN_IsWindowMsgNotifyEnabledDelegate();
-        public delegate int DTWAIN_LoadCustomStringResourcesDelegate([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL);
-        public delegate int DTWAIN_LoadCustomStringResourcesExDelegate([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL, int bClear);
+        public delegate int DTWAIN_LoadCustomStringResourcesDelegate([MarshalAs(UnmanagedType.LPTStr)] string sLanguage);
+        public delegate int DTWAIN_LoadCustomStringResourcesExDelegate([MarshalAs(UnmanagedType.LPTStr)] string sLanguage, int bClear);
         public delegate int DTWAIN_LoadLanguageResourceDelegate(int nLanguage);
         public delegate DTWAIN_MEMORY_PTR DTWAIN_LockMemoryDelegate(HANDLE h);
         public delegate DTWAIN_MEMORY_PTR DTWAIN_LockMemoryExDelegate(HANDLE h);
@@ -2883,6 +2895,8 @@
         public delegate int DTWAIN_SetThresholdDelegate(DTWAIN_SOURCE Source, DTWAIN_FLOAT Threshold, int bSetBithDepthReduction);
         public delegate int DTWAIN_SetThresholdStringDelegate(DTWAIN_SOURCE Source, [MarshalAs(UnmanagedType.LPTStr)] string Threshold, int bSetBitDepthReduction);
         public delegate int DTWAIN_SetTwainDSMDelegate(int DSMType);
+        public delegate int DTWAIN_SetTwainDialogFontDelegate(System.IntPtr font);
+        public delegate int DTWAIN_SetTwainDialogFontExDelegate([MarshalAs(UnmanagedType.LPTStr)] string lpszFontName, int nPointSize, int nWeight, int bItalic);
         public delegate int DTWAIN_SetTwainLogDelegate(uint LogFlags, [MarshalAs(UnmanagedType.LPTStr)] string lpszLogFile);
         public delegate int DTWAIN_SetTwainModeDelegate(int lAcquireMode);
         public delegate DTwainDIBUpdateProc DTWAIN_SetUpdateDibProcDelegate(DTwainDIBUpdateProc DibProc);
@@ -2900,6 +2914,7 @@
         public delegate DTWAIN_HANDLE DTWAIN_SysInitializeNoBlockingDelegate();
         public delegate DTWAIN_HANDLE DTWAIN_SysInitializeNoBlockingExDelegate(int bCreateLogFile);
         public delegate DTWAIN_ARRAY DTWAIN_TestGetCapDelegate(DTWAIN_SOURCE Source, int lCapability);
+        public delegate int DTWAIN_UnloadCustomStringResourcesDelegate([MarshalAs(UnmanagedType.LPTStr)] string sLanguage);
         public delegate int DTWAIN_UnlockMemoryDelegate(HANDLE h);
         public delegate int DTWAIN_UnlockMemoryExDelegate(HANDLE h);
         public delegate int DTWAIN_UpdateCurrentAcquiredImageDelegate(DTWAIN_SOURCE Source, HANDLE hNewDib);
@@ -5705,6 +5720,12 @@
         [DTWAINNativeFunction("DTWAIN_SetTwainDSM")]
         private readonly DTWAIN_SetTwainDSMDelegate  _DTWAIN_SetTwainDSM;
 
+        [DTWAINNativeFunction("DTWAIN_SetTwainDialogFont")]
+        private readonly DTWAIN_SetTwainDialogFontDelegate  _DTWAIN_SetTwainDialogFont;
+
+        [DTWAINNativeFunction("DTWAIN_SetTwainDialogFontEx")]
+        private readonly DTWAIN_SetTwainDialogFontExDelegate  _DTWAIN_SetTwainDialogFontEx;
+
         [DTWAINNativeFunction("DTWAIN_SetTwainLog")]
         private readonly DTWAIN_SetTwainLogDelegate  _DTWAIN_SetTwainLog;
 
@@ -5755,6 +5776,9 @@
 
         [DTWAINNativeFunction("DTWAIN_TestGetCap")]
         private readonly DTWAIN_TestGetCapDelegate  _DTWAIN_TestGetCap;
+
+        [DTWAINNativeFunction("DTWAIN_UnloadCustomStringResources")]
+        private readonly DTWAIN_UnloadCustomStringResourcesDelegate  _DTWAIN_UnloadCustomStringResources;
 
         [DTWAINNativeFunction("DTWAIN_UnlockMemory")]
         private readonly DTWAIN_UnlockMemoryDelegate  _DTWAIN_UnlockMemory;
@@ -7909,8 +7933,8 @@
         public  int DTWAIN_IsTwainAvailableEx (System.IntPtr directories, int nMaxLen)
         { return _DTWAIN_IsTwainAvailableEx_overload(directories, nMaxLen); }
 
-        public  int DTWAIN_IsTwainMsg(ref POINT pMsg)
-        { return _DTWAIN_IsTwainMsg(ref pMsg); }
+        public  int DTWAIN_IsTwainMsg(ref POINT lpMsg)
+        { return _DTWAIN_IsTwainMsg(ref lpMsg); }
 
         public  int DTWAIN_IsUIControllable(DTWAIN_SOURCE Source)
         { return _DTWAIN_IsUIControllable(Source); }
@@ -7924,11 +7948,11 @@
         public  int DTWAIN_IsWindowMsgNotifyEnabled()
         { return _DTWAIN_IsWindowMsgNotifyEnabled(); }
 
-        public  int DTWAIN_LoadCustomStringResources([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL)
-        { return _DTWAIN_LoadCustomStringResources(sLangDLL); }
+        public  int DTWAIN_LoadCustomStringResources([MarshalAs(UnmanagedType.LPTStr)] string sLanguage)
+        { return _DTWAIN_LoadCustomStringResources(sLanguage); }
 
-        public  int DTWAIN_LoadCustomStringResourcesEx([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL, int bClear)
-        { return _DTWAIN_LoadCustomStringResourcesEx(sLangDLL, bClear); }
+        public  int DTWAIN_LoadCustomStringResourcesEx([MarshalAs(UnmanagedType.LPTStr)] string sLanguage, int bClear)
+        { return _DTWAIN_LoadCustomStringResourcesEx(sLanguage, bClear); }
 
         public  int DTWAIN_LoadLanguageResource(int nLanguage)
         { return _DTWAIN_LoadLanguageResource(nLanguage); }
@@ -8554,6 +8578,12 @@
         public  int DTWAIN_SetTwainDSM(int DSMType)
         { return _DTWAIN_SetTwainDSM(DSMType); }
 
+        public  int DTWAIN_SetTwainDialogFont(System.IntPtr font)
+        { return _DTWAIN_SetTwainDialogFont(font); }
+
+        public  int DTWAIN_SetTwainDialogFontEx([MarshalAs(UnmanagedType.LPTStr)] string lpszFontName, int nPointSize, int nWeight, int bItalic)
+        { return _DTWAIN_SetTwainDialogFontEx(lpszFontName, nPointSize, nWeight, bItalic); }
+
         public  int DTWAIN_SetTwainLog(uint LogFlags, [MarshalAs(UnmanagedType.LPTStr)] string lpszLogFile)
         { return _DTWAIN_SetTwainLog(LogFlags, lpszLogFile); }
 
@@ -8604,6 +8634,9 @@
 
         public  DTWAIN_ARRAY DTWAIN_TestGetCap(DTWAIN_SOURCE Source, int lCapability)
         { return _DTWAIN_TestGetCap(Source, lCapability); }
+
+        public  int DTWAIN_UnloadCustomStringResources([MarshalAs(UnmanagedType.LPTStr)] string sLanguage)
+        { return _DTWAIN_UnloadCustomStringResources(sLanguage); }
 
         public  int DTWAIN_UnlockMemory(HANDLE h)
         { return _DTWAIN_UnlockMemory(h); }
