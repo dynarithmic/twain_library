@@ -112,7 +112,7 @@ Module Module1
 
             ' Select a TWAIN Source
             Dim SelectedSource = api.DTWAIN_SelectSource2(
-                IntPtr.Zero, "Select Source", 0, 0,
+                IntPtr.Zero, Nothing, 0, 0,
                 DTWAINAPI.DTWAIN_DLG_CENTER_CURRENT_MONITOR Or
                 DTWAINAPI.DTWAIN_DLG_SORTNAMES Or
                 DTWAINAPI.DTWAIN_DLG_HIGHLIGHTFIRST)

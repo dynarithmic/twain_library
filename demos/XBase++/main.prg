@@ -42,7 +42,7 @@ PROCEDURE Main
 
       // Select a TWAIN Source
       TwainSource := DLLCall( nDLLHandle, DLL_STDCALL, "DTWAIN_SelectSource2", 0, ;
-                              "Select Source", 0, 0, DTWAIN_DLG_CENTER_SCREEN )
+                              NIL, 0, 0, DTWAIN_DLG_CENTER_SCREEN )
 
       IF  TwainSource <> 0
             // Display the name of the selected TWAIN source

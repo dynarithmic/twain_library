@@ -77,7 +77,7 @@ func main() {
 	defer api_func.DTWAIN_SetCallback(nil, 0)
 
 	// Select a source
-	twain_source := api_func.DTWAIN_SelectSource2A(nil, "Test title", 0, 0,
+	twain_source := api_func.DTWAIN_SelectSource2(nil, 0, 0, 0,
 		dtwainapi.DTWAIN_DLG_CENTER_CURRENT_MONITOR|dtwainapi.DTWAIN_DLG_SORTNAMES|dtwainapi.DTWAIN_DLG_HIGHLIGHTFIRST)
 	if twain_source == dtwainapi.DTWAIN_SOURCE(nil) {
 		fmt.Println("Source was not selected")

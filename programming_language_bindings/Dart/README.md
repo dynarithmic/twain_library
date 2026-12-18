@@ -39,7 +39,7 @@ void main() {
 
     final source = dtwain.selectSource2(
       nullptr,
-      'This is a test',
+      null,
       0,
       0,
       DTWAIN_DLG_CENTER_CURRENT_MONITOR  | DTWAIN_DLG_SORTNAMES |
@@ -69,7 +69,7 @@ void main() {
           print('There are $count capabilities defined for device $productName');
 
           if (count > 0) {
-            // As in the D demo, read the DTWAIN_ARRAY's contiguous LONG buffer.
+            // Read the DTWAIN_ARRAY's contiguous LONG buffer.
             // This is borrowed memory: do not free it separately.
             final capBuffer = dtwain.arrayGetBuffer(capArray, 0).cast<Int32>();
             if (capBuffer == nullptr) {

@@ -44,7 +44,7 @@ def test_dtwain():
     dtwain_dll.DTWAIN_EnableMsgNotify(1)
 
     # Select a TWAIN source
-    TwainSource = dtwain_dll.DTWAIN_SelectSource2(ct.c_void_p(0), "Python Select Source", 0, 0, 
+    TwainSource = dtwain_dll.DTWAIN_SelectSource2(ct.c_void_p(0), None, 0, 0, 
                                                   dtwain.DTWAIN_DLG_CENTER_CURRENT_MONITOR | 
                                                   dtwain.DTWAIN_DLG_TOPMOSTWINDOW |
                                                   dtwain.DTWAIN_DLG_SORTNAMES)

@@ -48,15 +48,13 @@ my $DTWAIN_SetCallback = new Win32::API($dtwain_dllName, 'DTWAIN_SetCallback', '
 my $DTWAIN_ClearCallback = new Win32::API($dtwain_dllName, 'DTWAIN_SetCallback', 'Ni', 'N');
 my $DTWAIN_EnableMsgNotify = new Win32::API($dtwain_dllName, 'DTWAIN_EnableMsgNotify', 'i', 'i');
 my $DTWAIN_GetTwainNameFromConstantA = new Win32::API($dtwain_dllName, 'DTWAIN_GetTwainNameFromConstantA', 'iiPi', 'i');
-
 # Keep the callback object alive until DTWAIN has finished using it.
 my $notification_callback = Win32::API::Callback->new(
     sub {
         my ($wParam, $lParam, $userData) = @_;
         my $buffer = "\0" x 256;
-
-        $DTWAIN_GetTwainNameFromConstantA->Call(DTWAIN_CONSTANT_DTWAIN_TN, $wParam, $buffer, 256);
-
+        $DTWAIN_GetTwainNameFromConstantA->Call(
+            DTWAIN_CONSTANT_DTWAIN_TN, $wParam, $buffer, 256);
         my $notification_name = unpack('Z*', $buffer);
         if ($notification_name eq '')
         {
@@ -65,7 +63,6 @@ my $notification_callback = Win32::API::Callback->new(
         printf "%s (%d)\n", $notification_name, $wParam;
         return 1;
     }, 'Nni', 'n');
-
 # Start to use the DTWAIN functions
 my $isAvail = $DTWAIN_IsTwainAvailable->Call();
 
@@ -76,10 +73,9 @@ if ( $isAvail == 1 )
     {
        $DTWAIN_SetCallback->Call($notification_callback, 0);
        $DTWAIN_EnableMsgNotify->Call(1);
-
        my $flags = DTWAIN_DLG_CENTER_CURRENT_MONITOR | DTWAIN_DLG_SORTNAMES | DTWAIN_DLG_HIGHLIGHTFIRST;
        my $TwainSource = $DTWAIN_SelectSource2->Call(0,                  # NULL parent HWND
-                                                     "Select Source\0",  # ANSI title
+                                                     0,             # ANSI title
                                                       0, 0,               # x, y (ignored when centering)
                                                       $flags);
        if ( $TwainSource != 0 )
@@ -127,7 +123,8 @@ if ( $isAvail == 1 )
             $DTWAIN_ArrayDestroy->Call($dtwain_array);
 
             # Acquire the image
-            $DTWAIN_AcquireFile->Call($TwainSource, 'testperl.bmp', DTWAIN_BMP, DTWAIN_USENATIVE +                                   DTWAIN_USELONGNAME, DTWAIN_PT_DEFAULT, 1, 1, 1, 0);
+            $DTWAIN_AcquireFile->Call($TwainSource, 'testperl.bmp', DTWAIN_BMP, DTWAIN_USENATIVE + DTWAIN_USELONGNAME,
+                                      DTWAIN_PT_DEFAULT, 1, 1, 1, 0);
        }
        $DTWAIN_EnableMsgNotify->Call(0);
        $DTWAIN_ClearCallback->Call(0, 0);

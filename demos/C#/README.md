@@ -149,7 +149,7 @@ namespace Test
                     // Select a TWAIN Source from the TWAIN Dialog
                     var SelectedSource = Api.DTWAIN_SelectSource2(
                         IntPtr.Zero,
-                        "Select Source",
+                        null,
                         0,
                         0,
                         TwainAPI.DTWAIN_DLG_CENTER_CURRENT_MONITOR |

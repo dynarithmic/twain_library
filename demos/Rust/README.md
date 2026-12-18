@@ -85,10 +85,8 @@ pub fn main() -> Result<(), Box<dyn std::error::Error>>{
     api_func.DTWAIN_EnableMsgNotify(1);
 
     // Select a TWAIN source.  Note that instead of the usual Select Source dialog,
-    // we use the specialized "Select Source" dialog that center's itself on the screen,
-    // plus allows us to title the dialog as "Rust demo"
-    let mut c_string = CString:: new("Rust demo").unwrap();
-    let twain_source = api_func.DTWAIN_SelectSource2A(ptr::null(), c_string.as_ptr(),
+    // we use the specialized "Select Source" dialog that center's itself on the screen
+    let twain_source = api_func.DTWAIN_SelectSource2(ptr::null(), ptr::null(),
                                                       0, 0, DTwainAPI::DTWAIN_DLG_CENTER_CURRENT_MONITOR
                                                           | DTwainAPI::DTWAIN_DLG_SORTNAMES | DTwainAPI::DTWAIN_DLG_HIGHLIGHTFIRST);
 
