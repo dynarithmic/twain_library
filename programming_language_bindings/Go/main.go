@@ -4,10 +4,15 @@ import "C"
 import (
         "dtwainapi"
         "fmt"
+        "runtime"
+        "syscall"
         "unsafe"
 )
 
 func main() {
+// Keep all TWAIN operations on the same Windows thread.
+runtime.LockOSThread()
+defer runtime.UnlockOSThread()
 var filename string
 
 // Load 64-bit or 32-bit DLL, depending on the Golang environment
@@ -30,6 +35,17 @@ if isInitialized == dtwainapi.DTWAIN_HANDLE(nil) {
         panic(err)
 }
 defer api_func.DTWAIN_SysDestroy()
+// Register a callback to display DTWAIN notification names.
+notificationCallback := syscall.NewCallback(func(wParam, lParam, userData uintptr) uintptr {
+        buffer := make([]byte, 256)
+        api_func.DTWAIN_GetTwainNameFromConstantA(
+                dtwainapi.DTWAIN_CONSTANT_DTWAIN_TN, int32(wParam), buffer, int32(len(buffer)))
+        fmt.Println(dtwainapi.GetNullTerminatedString(buffer))
+        return 1
+})
+api_func.DTWAIN_SetCallback(unsafe.Pointer(notificationCallback), 0)
+api_func.DTWAIN_EnableMsgNotify(1)
+defer api_func.DTWAIN_SetCallback(nil, 0)
 
 // Select a source
 twain_source := api_func.DTWAIN_SelectSource2(nil, 0, 0, 0,
