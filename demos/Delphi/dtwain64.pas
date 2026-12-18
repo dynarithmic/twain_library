@@ -1,5 +1,5 @@
 {* This file is part of the Dynarithmic TWAIN Library (DTWAIN).                          *}
-{* Copyright (c) 2002-2026 Dynarithmic Software.                                         *}
+{* Copyright (c) 2002-2027 Dynarithmic Software.                                         *}
 {*                                                                                       *}
 {* Licensed under the Apache License, Version 2.0 (the "License");                       *}
 {* you may not use this file except in compliance with the License.                      *}
@@ -27,7 +27,7 @@ unit dtwain64;
 {$A+,Z+}
 
 interface
-uses Windows, CommDlg;
+uses Winapi.CommDlg, Winapi.Windows;
 
 type
 
@@ -37,7 +37,7 @@ type
 
   PPAnsiChar = ^PAnsiChar;
   PPWideChar = ^PWideChar;
-  PPChar = ^PChar;
+  PPChar = ^DTWAIN_TCHARPTR;
 
   LPSTR = PAnsiChar;
   LPCSTR = PAnsiChar;
@@ -48,6 +48,7 @@ type
   LPTSTR = PAnsiChar;
   DTWAIN_TSTRING = AnsiString;
   DTWAIN_TCHARPTR = PAnsiChar;
+  DTWAIN_TCHAR = AnsiChar;
   
   LPVOID = Pointer;
   DTWAIN_CALLBACK_PROC = Pointer;
@@ -69,9 +70,9 @@ type
   PUCHAR = ^Byte;
   LPBYTE = ^Byte;
   SHORT = Smallint;
-  UINT = Integer;
+  UINT = Cardinal;
   PUINT = ^UINT;
-  ULONG = Longint;
+  ULONG = Cardinal;
   PULONG = ^ULONG;
   PLongint = ^Longint;
   LPLONG = PLongInt;
@@ -80,12 +81,12 @@ type
   LCID = DWORD;
   LANGID = Word;
 
-  THandle = Integer;
+  THandle = NativeUInt;
   PHandle = ^THandle;
 
-  WPARAM = Longint;
-  LPARAM = Longint;
-  LRESULT = Longint;
+  WPARAM = NativeUInt;
+  LPARAM = NativeInt;
+  LRESULT = NativeInt;
 
   PPoint = ^TPoint;
   TPoint = record
@@ -93,16 +94,9 @@ type
     y: Longint;
   end;
 
-{ Message structure }
-  PMsg = ^MSG;
-  MSG = packed record
-    hwnd: HWND;
-    message: UINT;
-    wParam: WPARAM;
-    lParam: LPARAM;
-    time: DWORD;
-    pt: TPoint;
-  end;
+  { Message structure }
+  MSG = Winapi.Windows.TMsg;
+  PMsg = Winapi.Windows.PMsg;
 
    TW_UINT16   = WORD;         // unsigned short TW_UINT16
    pTW_UINT16  = ^TW_UINT16;
@@ -114,12 +108,12 @@ type
    TTWBool     = TW_BOOL;
    PTWBool     = pTW_BOOL;
 
-   TW_STR32    = Array[0..33] of Char;   // char TW_STR32[34]
+   TW_STR32    = Array[0..33] of AnsiChar;   // char TW_STR32[34]
    pTW_STR32   = ^TW_STR32;
    TTWStr32    = TW_STR32;
    PTWStr32    = pTW_STR32;
 
-   TW_STR255   = Array[0..255] of Char;  // char TW_STR255[256]
+   TW_STR255   = Array[0..255] of AnsiChar;  // char TW_STR255[256]
    pTW_STR255  = ^TW_STR255;
    TTWStr255   = TW_STR255;
    PTWStr255   = pTW_STR255;
@@ -351,6 +345,14 @@ const
   DTWAIN_BIGTIFFG4MULTI = 11014;
   DTWAIN_BIGTIFFJPEG = 11015;
   DTWAIN_BIGTIFFJPEGMULTI = 11016;
+  DTWAIN_TIFFCCITTRLE = 806;
+  DTWAIN_TIFFCCITTRLEW = 807;
+  DTWAIN_TIFFCCITTRLEMULTI = 909;
+  DTWAIN_TIFFCCITTRLEWMULTI = 910;
+  DTWAIN_BIGTIFFCCITTRLE = 11017;
+  DTWAIN_BIGTIFFCCITTRLEMULTI = 11018;
+  DTWAIN_BIGTIFFCCITTRLEW = 11019;
+  DTWAIN_BIGTIFFCCITTRLEWMULTI = 11020;
   DTWAIN_JPEGXR = 12000;
   DTWAIN_SVG = 13000;
   DTWAIN_SVGZ = 13001;
@@ -943,6 +945,8 @@ const
   DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
   DTWAIN_ERR_INVALID_PATH = (-1096);
   DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
+  DTWAIN_ERR_LANGRESOURCEINUSE = (-1098);
+  DTWAIN_ERR_LANGRESOURCENOTLOADED = (-1099);
   TWAIN_ERR_LOW_MEMORY = (-1100);
   TWAIN_ERR_FALSE_ALARM = (-1101);
   TWAIN_ERR_BUMMER = (-1102);
@@ -1085,6 +1089,10 @@ const
   DTWAIN_ERR_SETCAP_FAILED = (-2506);
   DTWAIN_ERR_CAP_INVALIDSTATE = (-2507);
   DTWAIN_ERR_GETCAP_FAILED = (-2508);
+  DTWAIN_ERR_LANGRESOURCE_FILEOPEN = (-2509);
+  DTWAIN_ERR_IMAGEPAGESAVE = (-2510);
+  DTWAIN_ERR_IMAGEFILESAVE = (-2511);
+  DTWAIN_ERR_NOBARCODESFOUND = (-2512);
   DTWAIN_DE_CHKAUTOCAPTURE = 1;
   DTWAIN_DE_CHKBATTERY = 2;
   DTWAIN_DE_CHKDEVICEONLINE = 4;
@@ -1888,6 +1896,12 @@ const
   DTWAIN_COMPONENT_JPEGXL = 1;
   DTWAIN_COMPONENT_RESOURCES = 2;
   DTWAIN_COMPONENT_TRANSYMOCR = 3;
+  DTWAIN_RESOURCE_ERROR_TEXT = 3016;
+  DTWAIN_RESOURCE_SUCCESS_TEXT = 10008;
+  DTWAIN_RESOURCE_LANGRESOURCELOADED_TEXT = 10009;
+  DTWAIN_RESOURCE_INFORMATION_TEXT = 10010;
+  DTWAIN_RESOURCE_IMAGESACQUIRED_TEXT = 10011;
+  DTWAIN_RESOURCE_BLANKPAGEDISCARDED_TEXT = 10012;
 
 { DTWAIN DLL functional interface }
 
@@ -2730,17 +2744,17 @@ function DTWAIN_IsTwainAvailable : BOOL; external 'dtwain64.dll'  name 'DTWAIN_I
 function DTWAIN_IsTwainAvailableEx(directories:LPTSTR; nMaxLen:LONG) : LONG; external 'dtwain64.dll'  name 'DTWAIN_IsTwainAvailableEx';
 function DTWAIN_IsTwainAvailableExA(directories:LPSTR; nMaxLen:LONG) : LONG; external 'dtwain64.dll'  name 'DTWAIN_IsTwainAvailableExA';
 function DTWAIN_IsTwainAvailableExW(directories:LPWSTR; nMaxLen:LONG) : LONG; external 'dtwain64.dll'  name 'DTWAIN_IsTwainAvailableExW';
-function DTWAIN_IsTwainMsg : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsTwainMsg';
+function DTWAIN_IsTwainMsg(lpMsg:PMsg) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsTwainMsg';
 function DTWAIN_IsUIControllable(Source:DTWAIN_SOURCE) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsUIControllable';
 function DTWAIN_IsUIEnabled(Source:DTWAIN_SOURCE) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsUIEnabled';
 function DTWAIN_IsUIOnlySupported(Source:DTWAIN_SOURCE) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsUIOnlySupported';
 function DTWAIN_IsWindowMsgNotifyEnabled : BOOL; external 'dtwain64.dll'  name 'DTWAIN_IsWindowMsgNotifyEnabled';
-function DTWAIN_LoadCustomStringResources(sLangDLL:LPCTSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResources';
-function DTWAIN_LoadCustomStringResourcesA(sLangDLL:LPCSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesA';
-function DTWAIN_LoadCustomStringResourcesEx(sLangDLL:LPCTSTR; bClear:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesEx';
-function DTWAIN_LoadCustomStringResourcesExA(sLangDLL:LPCSTR; bClear:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesExA';
-function DTWAIN_LoadCustomStringResourcesExW(sLangDLL:LPCWSTR; bClear:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesExW';
-function DTWAIN_LoadCustomStringResourcesW(sLangDLL:LPCWSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesW';
+function DTWAIN_LoadCustomStringResources(sLanguage:LPCTSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResources';
+function DTWAIN_LoadCustomStringResourcesA(sLanguage:LPCSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesA';
+function DTWAIN_LoadCustomStringResourcesEx(sLanguage:LPCTSTR; bClear:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesEx';
+function DTWAIN_LoadCustomStringResourcesExA(sLanguage:LPCSTR; bClear:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesExA';
+function DTWAIN_LoadCustomStringResourcesExW(sLanguage:LPCWSTR; bClear:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesExW';
+function DTWAIN_LoadCustomStringResourcesW(sLanguage:LPCWSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadCustomStringResourcesW';
 function DTWAIN_LoadLanguageResource(nLanguage:LONG) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_LoadLanguageResource';
 function DTWAIN_LockMemory(h:NativeInt) : DTWAIN_MEMORY_PTR; external 'dtwain64.dll'  name 'DTWAIN_LockMemory';
 function DTWAIN_LockMemoryEx(h:NativeInt) : DTWAIN_MEMORY_PTR; external 'dtwain64.dll'  name 'DTWAIN_LockMemoryEx';
@@ -3055,7 +3069,10 @@ function DTWAIN_SetThresholdString(Source:DTWAIN_SOURCE; Threshold:LPCTSTR; bSet
 function DTWAIN_SetThresholdStringA(Source:DTWAIN_SOURCE; Threshold:LPCSTR; bSetBitDepthReduction:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetThresholdStringA';
 function DTWAIN_SetThresholdStringW(Source:DTWAIN_SOURCE; Threshold:LPCWSTR; bSetBitDepthReduction:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetThresholdStringW';
 function DTWAIN_SetTwainDSM(DSMType:LONG) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetTwainDSM';
-function DTWAIN_SetTwainDialogFont : LONG; external 'dtwain64.dll'  name 'DTWAIN_SetTwainDialogFont';
+function DTWAIN_SetTwainDialogFont(font:HFONT) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetTwainDialogFont';
+function DTWAIN_SetTwainDialogFontEx(lpszFontName:LPCTSTR; nPointSize:LONG; nWeight:LONG; bItalic:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetTwainDialogFontEx';
+function DTWAIN_SetTwainDialogFontExA(lpszFontName:LPCSTR; nPointSize:LONG; nWeight:LONG; bItalic:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetTwainDialogFontExA';
+function DTWAIN_SetTwainDialogFontExW(lpszFontName:LPCWSTR; nPointSize:LONG; nWeight:LONG; bItalic:BOOL) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetTwainDialogFontExW';
 function DTWAIN_SetTwainLog(LogFlags:DWORD; lpszLogFile:LPCTSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetTwainLog';
 function DTWAIN_SetTwainLogA(LogFlags:DWORD; lpszLogFile:LPCSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetTwainLogA';
 function DTWAIN_SetTwainLogW(LogFlags:DWORD; lpszLogFile:LPCWSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_SetTwainLogW';
@@ -3081,6 +3098,9 @@ function DTWAIN_SysInitialize : DTWAIN_HANDLE; external 'dtwain64.dll'  name 'DT
 function DTWAIN_SysInitializeNoBlocking : DTWAIN_HANDLE; external 'dtwain64.dll'  name 'DTWAIN_SysInitializeNoBlocking';
 function DTWAIN_SysInitializeNoBlockingEx(bCreateLogFile:BOOL) : DTWAIN_HANDLE; external 'dtwain64.dll'  name 'DTWAIN_SysInitializeNoBlockingEx';
 function DTWAIN_TestGetCap(Source:DTWAIN_SOURCE; lCapability:LONG) : DTWAIN_ARRAY; external 'dtwain64.dll'  name 'DTWAIN_TestGetCap';
+function DTWAIN_UnloadCustomStringResources(sLanguage:LPCTSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_UnloadCustomStringResources';
+function DTWAIN_UnloadCustomStringResourcesA(sLanguage:LPCSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_UnloadCustomStringResourcesA';
+function DTWAIN_UnloadCustomStringResourcesW(sLanguage:LPCWSTR) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_UnloadCustomStringResourcesW';
 function DTWAIN_UnlockMemory(h:NativeInt) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_UnlockMemory';
 function DTWAIN_UnlockMemoryEx(h:NativeInt) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_UnlockMemoryEx';
 function DTWAIN_UpdateCurrentAcquiredImage(Source:DTWAIN_SOURCE; hNewDib:NativeInt) : BOOL; external 'dtwain64.dll'  name 'DTWAIN_UpdateCurrentAcquiredImage';
