@@ -2,7 +2,7 @@
 #  dtwainapi.py
 # 
 #  This file is part of the Dynarithmic TWAIN Library (DTWAIN).                          
-#  Copyright (c) 2002-2026 Dynarithmic Software.                                         
+#  Copyright (c) 2002-2027 Dynarithmic Software.                                         
 #                                                                                        
 #  Licensed under the Apache License, Version 2.0 (the "License");                       
 #  you may not use this file except in compliance with the License.                      
@@ -213,6 +213,14 @@ DTWAIN_BIGTIFFG4 = 11013
 DTWAIN_BIGTIFFG4MULTI = 11014
 DTWAIN_BIGTIFFJPEG = 11015
 DTWAIN_BIGTIFFJPEGMULTI = 11016
+DTWAIN_TIFFCCITTRLE = 806
+DTWAIN_TIFFCCITTRLEW = 807
+DTWAIN_TIFFCCITTRLEMULTI = 909
+DTWAIN_TIFFCCITTRLEWMULTI = 910
+DTWAIN_BIGTIFFCCITTRLE = 11017
+DTWAIN_BIGTIFFCCITTRLEMULTI = 11018
+DTWAIN_BIGTIFFCCITTRLEW = 11019
+DTWAIN_BIGTIFFCCITTRLEWMULTI = 11020
 DTWAIN_JPEGXR = 12000
 DTWAIN_SVG = 13000
 DTWAIN_SVGZ = 13001
@@ -805,6 +813,8 @@ DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094)
 DTWAIN_ERR_JXL_ALREADYLOADED = (-1095)
 DTWAIN_ERR_INVALID_PATH = (-1096)
 DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097)
+DTWAIN_ERR_LANGRESOURCEINUSE = (-1098)
+DTWAIN_ERR_LANGRESOURCENOTLOADED = (-1099)
 TWAIN_ERR_LOW_MEMORY = (-1100)
 TWAIN_ERR_FALSE_ALARM = (-1101)
 TWAIN_ERR_BUMMER = (-1102)
@@ -947,6 +957,10 @@ DTWAIN_ERR_INVALID_PDFTEXTELEMENT = (-2505)
 DTWAIN_ERR_SETCAP_FAILED = (-2506)
 DTWAIN_ERR_CAP_INVALIDSTATE = (-2507)
 DTWAIN_ERR_GETCAP_FAILED = (-2508)
+DTWAIN_ERR_LANGRESOURCE_FILEOPEN = (-2509)
+DTWAIN_ERR_IMAGEPAGESAVE = (-2510)
+DTWAIN_ERR_IMAGEFILESAVE = (-2511)
+DTWAIN_ERR_NOBARCODESFOUND = (-2512)
 DTWAIN_DE_CHKAUTOCAPTURE = 1
 DTWAIN_DE_CHKBATTERY = 2
 DTWAIN_DE_CHKDEVICEONLINE = 4
@@ -1750,6 +1764,12 @@ DTWAIN_RESOURCE_COPYRIGHT = 9700
 DTWAIN_COMPONENT_JPEGXL = 1
 DTWAIN_COMPONENT_RESOURCES = 2
 DTWAIN_COMPONENT_TRANSYMOCR = 3
+DTWAIN_RESOURCE_ERROR_TEXT = 3016
+DTWAIN_RESOURCE_SUCCESS_TEXT = 10008
+DTWAIN_RESOURCE_LANGRESOURCELOADED_TEXT = 10009
+DTWAIN_RESOURCE_INFORMATION_TEXT = 10010
+DTWAIN_RESOURCE_IMAGESACQUIRED_TEXT = 10011
+DTWAIN_RESOURCE_BLANKPAGEDISCARDED_TEXT = 10012
 
 # Example:
 # load the 64-bit unicode version of the dtwain dll
@@ -3012,6 +3032,10 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_SetThresholdStringA.restype = ct.c_long
      theDLL.DTWAIN_SetThresholdStringW.restype = ct.c_long
      theDLL.DTWAIN_SetTwainDSM.restype = ct.c_long
+     theDLL.DTWAIN_SetTwainDialogFont.restype = ct.c_long
+     theDLL.DTWAIN_SetTwainDialogFontEx.restype = ct.c_long
+     theDLL.DTWAIN_SetTwainDialogFontExA.restype = ct.c_long
+     theDLL.DTWAIN_SetTwainDialogFontExW.restype = ct.c_long
      theDLL.DTWAIN_SetTwainLog.restype = ct.c_long
      theDLL.DTWAIN_SetTwainLogA.restype = ct.c_long
      theDLL.DTWAIN_SetTwainLogW.restype = ct.c_long
@@ -3037,6 +3061,9 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_SysInitializeNoBlocking.restype = ct.c_void_p
      theDLL.DTWAIN_SysInitializeNoBlockingEx.restype = ct.c_void_p
      theDLL.DTWAIN_TestGetCap.restype = ct.c_void_p
+     theDLL.DTWAIN_UnloadCustomStringResources.restype = ct.c_long
+     theDLL.DTWAIN_UnloadCustomStringResourcesA.restype = ct.c_long
+     theDLL.DTWAIN_UnloadCustomStringResourcesW.restype = ct.c_long
      theDLL.DTWAIN_UnlockMemory.restype = ct.c_long
      theDLL.DTWAIN_UnlockMemoryEx.restype = ct.c_long
      theDLL.DTWAIN_UpdateCurrentAcquiredImage.restype = ct.c_long
@@ -4159,6 +4186,10 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_SetThresholdStringA.argtypes = [ct.c_void_p, ct.c_char_p, ct.c_long]
      theDLL.DTWAIN_SetThresholdStringW.argtypes = [ct.c_void_p, ct.c_wchar_p, ct.c_long]
      theDLL.DTWAIN_SetTwainDSM.argtypes = [ct.c_long]
+     theDLL.DTWAIN_SetTwainDialogFont.argtypes = [ct.c_void_p]
+     theDLL.DTWAIN_SetTwainDialogFontEx.argtypes = [ct.c_wchar_p, ct.c_long, ct.c_long, ct.c_long]
+     theDLL.DTWAIN_SetTwainDialogFontExA.argtypes = [ct.c_char_p, ct.c_long, ct.c_long, ct.c_long]
+     theDLL.DTWAIN_SetTwainDialogFontExW.argtypes = [ct.c_wchar_p, ct.c_long, ct.c_long, ct.c_long]
      theDLL.DTWAIN_SetTwainLog.argtypes = [ct.c_ulong, ct.c_wchar_p]
      theDLL.DTWAIN_SetTwainLogA.argtypes = [ct.c_ulong, ct.c_char_p]
      theDLL.DTWAIN_SetTwainLogW.argtypes = [ct.c_ulong, ct.c_wchar_p]
@@ -4181,6 +4212,9 @@ def setup_unicode(theDLL):
      theDLL.DTWAIN_StartTwainSessionW.argtypes = [ct.c_void_p, ct.c_wchar_p]
      theDLL.DTWAIN_SysInitializeNoBlockingEx.argtypes = [ct.c_long]
      theDLL.DTWAIN_TestGetCap.argtypes = [ct.c_void_p, ct.c_long]
+     theDLL.DTWAIN_UnloadCustomStringResources.argtypes = [ct.c_wchar_p]
+     theDLL.DTWAIN_UnloadCustomStringResourcesA.argtypes = [ct.c_char_p]
+     theDLL.DTWAIN_UnloadCustomStringResourcesW.argtypes = [ct.c_wchar_p]
      theDLL.DTWAIN_UnlockMemory.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_UnlockMemoryEx.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_UpdateCurrentAcquiredImage.argtypes = [ct.c_void_p, ct.c_void_p]
@@ -5363,6 +5397,10 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_SetThresholdStringA.restype = ct.c_long
      theDLL.DTWAIN_SetThresholdStringW.restype = ct.c_long
      theDLL.DTWAIN_SetTwainDSM.restype = ct.c_long
+     theDLL.DTWAIN_SetTwainDialogFont.restype = ct.c_long
+     theDLL.DTWAIN_SetTwainDialogFontEx.restype = ct.c_long
+     theDLL.DTWAIN_SetTwainDialogFontExA.restype = ct.c_long
+     theDLL.DTWAIN_SetTwainDialogFontExW.restype = ct.c_long
      theDLL.DTWAIN_SetTwainLog.restype = ct.c_long
      theDLL.DTWAIN_SetTwainLogA.restype = ct.c_long
      theDLL.DTWAIN_SetTwainLogW.restype = ct.c_long
@@ -5388,6 +5426,9 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_SysInitializeNoBlocking.restype = ct.c_void_p
      theDLL.DTWAIN_SysInitializeNoBlockingEx.restype = ct.c_void_p
      theDLL.DTWAIN_TestGetCap.restype = ct.c_void_p
+     theDLL.DTWAIN_UnloadCustomStringResources.restype = ct.c_long
+     theDLL.DTWAIN_UnloadCustomStringResourcesA.restype = ct.c_long
+     theDLL.DTWAIN_UnloadCustomStringResourcesW.restype = ct.c_long
      theDLL.DTWAIN_UnlockMemory.restype = ct.c_long
      theDLL.DTWAIN_UnlockMemoryEx.restype = ct.c_long
      theDLL.DTWAIN_UpdateCurrentAcquiredImage.restype = ct.c_long
@@ -6510,6 +6551,10 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_SetThresholdStringA.argtypes = [ct.c_void_p, ct.c_char_p, ct.c_long]
      theDLL.DTWAIN_SetThresholdStringW.argtypes = [ct.c_void_p, ct.c_wchar_p, ct.c_long]
      theDLL.DTWAIN_SetTwainDSM.argtypes = [ct.c_long]
+     theDLL.DTWAIN_SetTwainDialogFont.argtypes = [ct.c_void_p]
+     theDLL.DTWAIN_SetTwainDialogFontEx.argtypes = [ct.c_char_p, ct.c_long, ct.c_long, ct.c_long]
+     theDLL.DTWAIN_SetTwainDialogFontExA.argtypes = [ct.c_char_p, ct.c_long, ct.c_long, ct.c_long]
+     theDLL.DTWAIN_SetTwainDialogFontExW.argtypes = [ct.c_wchar_p, ct.c_long, ct.c_long, ct.c_long]
      theDLL.DTWAIN_SetTwainLog.argtypes = [ct.c_ulong, ct.c_char_p]
      theDLL.DTWAIN_SetTwainLogA.argtypes = [ct.c_ulong, ct.c_char_p]
      theDLL.DTWAIN_SetTwainLogW.argtypes = [ct.c_ulong, ct.c_wchar_p]
@@ -6532,6 +6577,9 @@ def setup_ansi(theDLL):
      theDLL.DTWAIN_StartTwainSessionW.argtypes = [ct.c_void_p, ct.c_wchar_p]
      theDLL.DTWAIN_SysInitializeNoBlockingEx.argtypes = [ct.c_long]
      theDLL.DTWAIN_TestGetCap.argtypes = [ct.c_void_p, ct.c_long]
+     theDLL.DTWAIN_UnloadCustomStringResources.argtypes = [ct.c_char_p]
+     theDLL.DTWAIN_UnloadCustomStringResourcesA.argtypes = [ct.c_char_p]
+     theDLL.DTWAIN_UnloadCustomStringResourcesW.argtypes = [ct.c_wchar_p]
      theDLL.DTWAIN_UnlockMemory.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_UnlockMemoryEx.argtypes = [ct.c_void_p]
      theDLL.DTWAIN_UpdateCurrentAcquiredImage.argtypes = [ct.c_void_p, ct.c_void_p]
