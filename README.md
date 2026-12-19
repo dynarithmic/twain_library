@@ -51,6 +51,21 @@
 
 * Please note -- since DTWAIN prior to version 5.0 used source code in some modules that could not be released to the general public due to licensing issues, we had to revamp these portions of the codebase so as to allow DTWAIN to become an open source library.  We have made all strives to make sure that these changes to DTWAIN will not cause issues, but as most of you know, bugs can exist.  If bugs are found, we will be addressing them in a short manner.
 
+* You may distribute DTWAIN with your application, whether your application is offered free of charge, sold commercially, or provided through a subscription-based licensing model.
+
+  - No licensing fees or royalties are required.
+  - No separate commercial license is required.
+  - No registration or prior permission from Dynarithmic Software is required.
+  - You are not required to disclose your application's source code.
+  - You are not required to display DTWAIN branding or attribution within your application's user interface.
+
+  For typical redistribution of the unmodified DTWAIN DLLs, simply include the Apache License, Version 2.0, and the accompanying `THIRD-PARTY-NOTICES.txt` file with your distribution, and retain the existing copyright notices.
+
+  Separately licensed optional components may have their own redistribution requirements.
+
+  The formal licensing terms are provided in the [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) files.
+
+
 ----------
 ----------
 <a id="anchor-preliminaries"></a>
