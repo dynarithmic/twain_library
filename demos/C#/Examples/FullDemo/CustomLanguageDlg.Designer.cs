@@ -61,7 +61,7 @@ namespace TWAINDemo
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(10, 22);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(96, 13);
+            this.label1.Size = new System.Drawing.Size(103, 13);
             this.label1.TabIndex = 5;
             this.label1.Text = "Custom Language:";
             // 
@@ -69,7 +69,7 @@ namespace TWAINDemo
             // 
             this.textLanguageName.Location = new System.Drawing.Point(114, 19);
             this.textLanguageName.Name = "textLanguageName";
-            this.textLanguageName.Size = new System.Drawing.Size(212, 20);
+            this.textLanguageName.Size = new System.Drawing.Size(212, 22);
             this.textLanguageName.TabIndex = 4;
             this.textLanguageName.TextChanged += new System.EventHandler(this.textLanguageName_TextChanged);
             // 
@@ -82,6 +82,7 @@ namespace TWAINDemo
             this.Controls.Add(this.OK_button);
             this.Controls.Add(this.label1);
             this.Controls.Add(this.textLanguageName);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "CustomLanguageDlg";
             this.Text = "Custom Language";
             this.ResumeLayout(false);

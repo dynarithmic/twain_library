@@ -39,7 +39,7 @@ namespace TWAINDemo
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(12, 25);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(254, 13);
+            this.label1.Size = new System.Drawing.Size(269, 13);
             this.label1.TabIndex = 0;
             this.label1.Text = "Bad Capabilities (Unknown TWAIN Container Type):";
             // 
@@ -69,6 +69,7 @@ namespace TWAINDemo
             this.Controls.Add(this.btnOK);
             this.Controls.Add(this.listBadCaps);
             this.Controls.Add(this.label1);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Name = "BadCapabilitiesDlg";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;

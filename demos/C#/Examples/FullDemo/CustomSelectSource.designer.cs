@@ -40,7 +40,7 @@
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(13, 13);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(114, 13);
+            this.label1.Size = new System.Drawing.Size(119, 13);
             this.label1.TabIndex = 0;
             this.label1.Text = "Sorted Source Names:";
             // 
@@ -81,7 +81,7 @@
             this.editSourceInfo.Enabled = false;
             this.editSourceInfo.Location = new System.Drawing.Point(16, 221);
             this.editSourceInfo.Name = "editSourceInfo";
-            this.editSourceInfo.Size = new System.Drawing.Size(270, 13);
+            this.editSourceInfo.Size = new System.Drawing.Size(270, 15);
             this.editSourceInfo.TabIndex = 3;
             // 
             // CustomSelectSource
@@ -94,6 +94,7 @@
             this.Controls.Add(this.btnSelect);
             this.Controls.Add(this.listSources);
             this.Controls.Add(this.label1);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
             this.Name = "CustomSelectSource";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;

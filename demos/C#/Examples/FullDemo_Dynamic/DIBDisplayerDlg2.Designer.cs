@@ -72,6 +72,7 @@ namespace TWAINDemo
             this.Controls.Add(this.dibBox2);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Name = "DIBDisplayerDlg2";
             this.Text = "Keep or Discard Image?";
             this.Load += new System.EventHandler(this.DIBDisplayerDlg2_Load);
