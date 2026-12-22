@@ -5,11 +5,17 @@ DTWAIN Version changes
 Overview:
 - New: TIFF CCITT RLE and TIFF RLE formats
 - Improved Unicode Resource String Support in ANSI Builds of the DTWAIN DLL.
-- Improved Source Selection Dialog Appearance
+- Improved Source Selection Dialog Appearance.
+- Customizing Source Selection Dialog Fonts.
 - Updated Delphi language bindings to handle dynamic loading of DTWAIN DLL's.
 - Miscellaneous additions and bug fixes:
-  - DTWAIN_SetDSMSearchOrder() and DTWAIN_SetDSMSearchOrderEx() directory adjustments
-  - DTWDEMO32U and DTWDEMO64U demo programs displays additional language-specific text
+  - DTWAIN_SetMultipageScanMode() save to image files has been corrected.
+  - Specifying multiple file names when calling DTWAIN_AcquireFile() and DTWAIN_AcquireFileEx() has
+    been corrected.
+  - The DTWAIN_TN_FILESAVEOK notification was being sent with an incorrect lParam value when acquiring
+    a file using the Source's internal file support.
+  - DTWAIN_SetDSMSearchOrder() and DTWAIN_SetDSMSearchOrderEx() directory adjustments.
+  - DTWDEMO32U and DTWDEMO64U demo programs displays additional language-specific text.
 
 ------------------------------------------------------------------------------------------------------------- 
 ------------------------------------------------------------------------------------------------------------- 
@@ -96,6 +102,7 @@ Details:
 ------------------------------------------------------------------------------------------------------------- 
 
 - Improved Unicode Resource String Support in ANSI Builds
+
   - Select Source Dialog
       The TWAIN Select Source dialog displayed when calling any of the following functions now correctly displays Unicode resource text when using the 
       ANSI version of the DTWAIN DLL:
@@ -114,6 +121,7 @@ Details:
 
     Applications using the ANSI DTWAIN DLL should explicitly call the W versions of these functions when retrieving foreign language resource strings for 
     Unicode display. The returned strings are encoded in UTF-16 and require no additional character encoding conversion.
+
     These improvements allow applications to take advantage of DTWAIN's foreign language resources without requiring the Unicode version of the DTWAIN DLL.
 
 ------------------------------------------------------------------------------------------------------------- 
@@ -124,7 +132,43 @@ Details:
   readability, and alignment of localized text, particularly when using non-Latin language resources.
 
   No application code changes are required. Applications can continue to specify a custom dialog font using the 
-  existing DTWAIN_SetTwainDialogFont() or DTWAIN_SetTwainDialogFoneEx() functions.
+  existing DTWAIN_SetTwainDialogFont() or DTWAIN_SetTwainDialogFoneEx() functions (see "Customizing Source Selection Dialog Fonts" below).
+
+  Note that changing the appearance of the Select Source dialog applies to DTWAIN_SelectSource2(), DTWAIN_SelectSource2A(), and 
+  DTWAIN_SelectSource2W() functions (plus the DTWAIN_SelectSource2...WithOpen() version of these functions).  The DTWAIN_SelectSource() function is 
+  not affected by these changes, since DTWAIN_SelectSource() displays the stock TWAIN Select Source dialog that is present within the TWAIN DSM, 
+  and not the customizable dialog that DTWAIN_SelectSource2...() provides.
+
+------------------------------------------------------------------------------------------------------------- 
+
+- Customizing Source Selection Dialog Fonts
+
+  The DTWAIN_SetTwainDialogFont() and DTWAIN_SetTwainDialogFontEx() functions allow applications to customize the font used in the DTWAIN Source Selection 
+  and OCR Engine Selection dialog boxes.  
+
+  - DTWAIN_SetTwainDialogFont() accepts an existing Windows font handle (HFONT). The application is responsible for managing the lifetime of the font.
+  - DTWAIN_SetTwainDialogFontEx() accepts a font name, point size, weight, and italic setting. DTWAIN creates and manages the font internally, eliminating the 
+    need for the application to call Windows font creation and destruction functions.
+
+  For example, the following C++ code sets the dialog font to 12-point, bold Courier New:
+
+      DTWAIN_SetTwainDialogFontEx(_T("Courier New"), 12, FW_BOLD, FALSE);
+  
+  To restore the default dialog font, call:
+
+      DTWAIN_SetTwainDialogFont(NULL);
+
+  Note that changing the font does not automatically resize the dialog box or its controls. Large font sizes may result in clipped text.
+
+  The DTWAIN_SetTwainDialogFontEx() function is particularly useful for programmers using languages other than C or C++, since it does not require direct 
+  interaction with the Windows GDI font management functions.
+
+  Refer to the official DTWAIN help file for detailed descriptions of both functions.
+
+  Note that changing the appearance of the  Select Source dialog applies to DTWAIN_SelectSource2(), DTWAIN_SelectSource2A(), and 
+  DTWAIN_SelectSource2W() functions (plus the DTWAIN_SelectSource2...WithOpen() version of these functions).  The DTWAIN_SelectSource() function is 
+  not affected by these changes, since DTWAIN_SelectSource() displays the stock TWAIN Select Source dialog that is present within the TWAIN DSM, 
+  and not the customizable dialog that DTWAIN_SelectSource2...() provides.
 
 ------------------------------------------------------------------------------------------------------------- 
 
@@ -138,6 +182,23 @@ Details:
 ------------------------------------------------------------------------------------------------------------- 
 
 - Miscellaneous additions and bug fixes:
+
+  - DTWAIN_SetMultipageScanMode() save to image files has been corrected.  Previously, there were
+    scenarios where the DTWAIN_SetMultipageScanMode() would not save the images produced when
+    saving to a multipage image file.  This has been corrected.
+
+  - Specifying multiple file names when calling DTWAIN_AcquireFile() and DTWAIN_AcquireFileEx()
+    and acquiring to multipage image files would in some situations not produce correctly-named
+    image files.  This has been corrected.
+
+    Note:  For the above two bug fixes, the workaround prior to version 5.10.2 is to handle the 
+	DTWAIN_TN_FILENAMECHANGING notification, and call DTWAIN_SetSaveFileName() with the name of the 
+	image file to save.  
+
+  - The DTWAIN_TN_FILESAVEOK notification was being sent with an incorrect lParam value when acquiring
+    a file using the Source's internal file support (i.e. using the mode DTWAIN_USESOURCEMODE flag when calling 
+    DTWAIN_AcquireFile() or DTWAIN_AcquireFileEx()).  This has been corrected by having the lParam
+    set to the Source handle (the DTWAIN_SOURCE acquiring the image).
 
   - DTWAIN_SetDSMSearchOrder() and DTWAIN_SetDSMSearchOrderEx() directory adjustments.
       - If a directory is specified with a missing ending backslash, these functions will correctly add the missing backslash

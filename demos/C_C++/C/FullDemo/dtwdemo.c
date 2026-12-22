@@ -30,7 +30,7 @@ BOOL                InitInstance(HINSTANCE, int);
 LRESULT CALLBACK    WndProc(HWND, UINT, WPARAM, LPARAM);
 LRESULT CALLBACK    About(HWND, UINT, WPARAM, LPARAM);
 LRESULT CALLBACK DisplayOptionsProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
-void ReloadCustomStrings();
+void ReloadCustomStrings(void);
 
 // Global Variables
 DTWAIN_SOURCE g_CurrentSource=NULL;
@@ -54,7 +54,7 @@ wchar_t blankPageDiscardedText[100];
 wchar_t imagePageSaveErrorText[100];
 wchar_t imageFileSaveErrorText[100];
 wchar_t imageBarCodesErrorText[100];
-wchar_t sourceAcquiringErrorText[100];
+wchar_t sourceAcquiringErrorText[256];
 
 void SelectTheSource(int nWhich);
 void EnableSourceItems(BOOL bEnable);
@@ -63,26 +63,27 @@ void EnableAllMenuItems(BOOL bEnable);
 void EnableBarcodeMenuItem(DTWAIN_SOURCE source);
 DTWAIN_SOURCE DisplayGetNameDlg(LONG* result);
 DTWAIN_SOURCE DisplayCustomDlg(LONG* result);
-void DisplaySourceProps();
-void SetCaptionToSourceName();
-void AcquireNative();
-void AcquireBuffered();
+void DisplaySourceProps(void);
+void SetCaptionToSourceName(void);
+void AcquireNative(void);
+void AcquireBuffered(void);
 void AcquireFile(BOOL bUseSource, LONG resourceId, LONG fileType);
 void ToggleCheckedItem(UINT resId);
 BOOL GetToggleMenuState(UINT resID);
-void DisplayLoggingOptions();
+void DisplayLoggingOptions(void);
 void LoadLanguage(int message);
 void LoadLanguageStrings(LPCTSTR szLang);
-void DisplayCustomLangDlg();
+void DisplayCustomLangDlg(void);
 void EnableFileXFerMenuItems(DTWAIN_SOURCE source, BOOL bEnable);
-void SetUpAcquire();
-void DisplayBlankThresholdOptions();
-void DisableFileXFerSubItems();
+void SetUpAcquire(void);
+void DisplayBlankThresholdOptions(void);
+void DisableFileXFerSubItems(void);
 BOOL IsAcquirePDFEncrypted(int PDFType);
 BOOL IsAcquirePDF(int PDFType);
-void DisplayOptions();
+void DisplayOptions(void);
+void SetCaptionToSourceName();
 
-INT_PTR DisplayGetFileNameDlg();
+INT_PTR DisplayGetFileNameDlg(void);
 INT_PTR DisplayPDFOptionsDlg(BOOL bUseEncryption);
 
 LRESULT CALLBACK EnterCustomLangNameProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam);
@@ -90,7 +91,7 @@ LRESULT CALLBACK EnterCustomLangNameProc(HWND hDlg, UINT message, WPARAM wParam,
 BOOL bPageOK;
 LONG nMajorVer, nMinorVer, nDTwainType;
 
-void WaitLoop();
+void WaitLoop(void);
 extern DWORD DIBHeight(LPSTR);
 
 // if the following line doesn't compile, please change LONG_PTR to LONG
@@ -440,7 +441,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                             /* Initialize the OCR engine if it's available */
                             if (!DTWAIN_IsFileTypeSupported(DTWAIN_TEXTMULTI) )
                             {
-                                wchar_t szErr[1024], szErr2[100];
+                                wchar_t szErr[1024];
                                 DTWAIN_GetErrorStringW(DTWAIN_ERR_OCR_NOTACTIVE, szErr, 1024);
                                 MessageBoxW(g_hWnd, szErr, errorText, MB_ICONSTOP);
                                 EnableAllMenuItems(TRUE);
@@ -588,7 +589,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
 void LoadLanguage(int message)
 {
-    LPCSTR langugeToLoad = NULL;
     int numLanguages = sizeof(g_allLanguages) / sizeof(g_allLanguages[0]);
     for (int i = 0; i < numLanguages; ++i)
     {
@@ -751,7 +751,7 @@ void SelectTheSource(int nWhich)
     }
 }
 
-void SetCaptionToSourceName()
+void SetCaptionToSourceName(void)
 {
     TCHAR szBuf[256];
     TCHAR szTotal[320];
@@ -768,7 +768,7 @@ void SetCaptionToSourceName()
         SetWindowText(g_hWnd, szTitle);
 }
 
-void SetUpAcquire()
+void SetUpAcquire(void)
 {
     /* Check if feeder or duplex is supported */
     if (DTWAIN_IsFeederSupported(g_CurrentSource) || DTWAIN_IsDuplexSupported(g_CurrentSource))
@@ -782,7 +782,7 @@ void SetUpAcquire()
     EnableSourceItems(FALSE);
 }
 
-void GenericAcquire(LONG nWhichOne)
+static void GenericAcquire(LONG nWhichOne)
 {
     SetUpAcquire();
 
@@ -851,12 +851,12 @@ void GenericAcquire(LONG nWhichOne)
     EnableSourceItems(TRUE);
 }
 
-void AcquireNative()
+void AcquireNative(void)
 {
     GenericAcquire(0);
 }
 
-void AcquireBuffered()
+void AcquireBuffered(void)
 {
     GenericAcquire(1);
 }
@@ -866,7 +866,6 @@ void AcquireFile(BOOL bUseSource, LONG resourceID, LONG fileType)
     LONG ErrStatus;
     LONG FileFlags = DTWAIN_USELONGNAME;
     BOOL bAcquireOK = TRUE;
-    DTWAIN_ARRAY AFileNames = 0;
     BOOL UseUI;
     wchar_t szError[256];
     INT_PTR retValue;
@@ -940,7 +939,6 @@ void AcquireFile(BOOL bUseSource, LONG resourceID, LONG fileType)
         if ( !DTWAIN_SelectDefaultOCREngine() )
         {
             wchar_t lastErrorText[1024];
-            wchar_t errorText[100];
             DTWAIN_GetErrorStringW(DTWAIN_GetLastError(), lastErrorText, 1024);
             MessageBoxW(g_hWnd, lastErrorText, errorText, MB_ICONSTOP);
             return;
@@ -995,7 +993,7 @@ DTWAIN_SOURCE DisplayGetNameDlg(LONG *result)
     return g_NamedSource;
 }
 
-INT_PTR DisplayGetFileNameDlg()
+INT_PTR DisplayGetFileNameDlg(void)
 {
     return DialogBox(g_hInstance, (LPCTSTR)IDD_dlgEnterFileName, g_hWnd, (DLGPROC)EnterFileNameProc);
 }
@@ -1006,12 +1004,12 @@ INT_PTR DisplayPDFOptionsDlg(BOOL bIsEncrypted)
     return DialogBox(g_hInstance, (LPCTSTR)IDD_dlgPDFOptions, g_hWnd, (DLGPROC)PDFSettingsProc);
 }
 
-void DisplayCustomLangDlg()
+void DisplayCustomLangDlg(void)
 {
     DialogBox(g_hInstance, (LPCTSTR)IDD_dlgEnterCustomLangName, g_hWnd, (DLGPROC)EnterCustomLangNameProc);
 }
 
-void DisplayBarCodeInfo()
+void DisplayBarCodeInfo(void)
 {
     DialogBox(g_hInstance, (LPCTSTR)IDD_dlgBarCodes, g_hWnd, (DLGPROC)DisplayBarCodeInfoProc);
 }
@@ -1023,7 +1021,7 @@ DTWAIN_SOURCE DisplayCustomDlg(LONG* result)
     return g_NamedSource;
 }
 
-void DisplayOptions()
+void DisplayOptions(void)
 {
     if ( DialogBox(g_hInstance, (LPCTSTR)IDD_dlgOptions, g_hWnd, (DLGPROC)DisplayOptionsProc) == IDOK)
     {
@@ -1031,18 +1029,18 @@ void DisplayOptions()
     }
 }
 
-void DisplaySourceProps()
+void DisplaySourceProps(void)
 {
     DialogBox(g_hInstance, (LPCTSTR)IDD_dlgProperties, g_hWnd, (DLGPROC)DisplaySourcePropsProc);
 }
 
 
-void DisplayBlankThresholdOptions()
+void DisplayBlankThresholdOptions(void)
 {
     DialogBox(g_hInstance, (LPCTSTR)IDD_dlgEnterBlankThreshold, g_hWnd, (DLGPROC)DisplayBlankThresholdProc);
 }
 
-void DisplayLoggingOptions()
+void DisplayLoggingOptions(void)
 {
     LONG LogFlags = DTWAIN_LOG_ALL &~ (DTWAIN_LOG_ISTWAINMSG | DTWAIN_LOG_DECODE_TWEVENT | DTWAIN_LOG_USEFILE | DTWAIN_LOG_DEBUGMONITOR | DTWAIN_LOG_CONSOLE);
     if ( DialogBox(g_hInstance, (LPCTSTR)IDD_dlgDebug, g_hWnd, (DLGPROC)DisplayLoggingProc) == IDOK )
@@ -1114,7 +1112,6 @@ LRESULT CALLBACK EnterCustomLangNameProc(HWND hDlg, UINT message, WPARAM wParam,
         case WM_COMMAND:
         {
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
 
             switch( nControl )
             {
@@ -1153,7 +1150,6 @@ LRESULT CALLBACK EnterSourceNameProc(HWND hDlg, UINT message, WPARAM wParam, LPA
         case WM_COMMAND:
         {
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
 
             switch( nControl )
             {
@@ -1203,7 +1199,6 @@ LRESULT CALLBACK EnterFileNameProc(HWND hDlg, UINT message, WPARAM wParam, LPARA
         case WM_COMMAND:
         {
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
 
             switch( nControl )
             {
@@ -1244,7 +1239,6 @@ LRESULT CALLBACK DisplayBlankThresholdProc(HWND hDlg, UINT message, WPARAM wPara
         case WM_COMMAND:
         {
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
             HWND hWndPct = GetDlgItem(hDlg, IDC_edBlankThresholdPct);
             switch( nControl )
             {
@@ -1256,6 +1250,8 @@ LRESULT CALLBACK DisplayBlankThresholdProc(HWND hDlg, UINT message, WPARAM wPara
                     nThreshold = atoi(szBuf);
                     if (nThreshold > 100)
                         nThreshold = 100;
+                    if (nThreshold < 0)
+                        nThreshold = 1;
                     g_BlankThresholdPct = nThreshold;
                     EndDialog(hDlg, LOWORD(wParam));
                 }
@@ -1319,7 +1315,6 @@ LRESULT CALLBACK PDFSettingsProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
         case WM_COMMAND:
         {
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
 
             switch (nControl)
             {
@@ -1363,7 +1358,6 @@ LRESULT CALLBACK DisplayLoggingProc(HWND hDlg, UINT message, WPARAM wParam, LPAR
         {
 
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
             switch( nControl )
             {
                 /* Quit the dialog */
@@ -1502,7 +1496,6 @@ LRESULT CALLBACK DisplayBarCodeInfoProc(HWND hDlg, UINT message, WPARAM wParam, 
         case WM_COMMAND:
         {
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
 
             switch (nControl)
             {
@@ -1535,7 +1528,6 @@ LRESULT CALLBACK DisplayOptionsProc(HWND hDlg, UINT message, WPARAM wParam, LPAR
         case WM_COMMAND:
         {
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
 
             switch (nControl)
             {
@@ -1587,7 +1579,7 @@ LRESULT CALLBACK DisplayCustomSelectProc(HWND hDlg, UINT message, WPARAM wParam,
 
             for ( i = 0; i < lCount; i++ )
             {
-                DTWAIN_ArrayGetAt( SourceArray, i, &CurSource);
+                DTWAIN_ArrayGetSourceAt( SourceArray, i, &CurSource);
                 DTWAIN_GetSourceProductName(CurSource, szName, 255);
                 SendMessage(hWndList, LB_ADDSTRING, 0, (LPARAM)szName);
             }
@@ -1602,7 +1594,6 @@ LRESULT CALLBACK DisplayCustomSelectProc(HWND hDlg, UINT message, WPARAM wParam,
         case WM_COMMAND:
         {
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
 
             switch( nControl )
             {
@@ -1661,7 +1652,6 @@ LRESULT CALLBACK DisplayAcquireSettingsProc(HWND hDlg, UINT message, WPARAM wPar
         case WM_COMMAND:
         {
             int nControl = LOWORD(wParam);
-            int nNotification = HIWORD(wParam);
 
             switch( nControl )
             {
@@ -1720,7 +1710,7 @@ LRESULT CALLBACK About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
     return FALSE;
 }
 
-void WaitLoop()
+void WaitLoop(void)
 {
     if (DTWAIN_GetTwainMode() != DTWAIN_MODELESS)
         return;
@@ -1857,7 +1847,7 @@ void EnableAllMenuItems(BOOL bEnable)
     EnableMenuItem(g_Menu, IDM_ACQUIRETEST_USEGETMESSAGE, nOptions);
 }
 
-void DisableFileXFerSubItems()
+void DisableFileXFerSubItems(void)
 {
     // First, disable all the menu items here
     HMENU mainMenu = GetMenu(g_hWnd);
@@ -1963,7 +1953,7 @@ BOOL IsAcquirePDF(int PDFType)
     return FALSE;
 }
 
-void ReloadCustomStrings()
+void ReloadCustomStrings(void)
 {
     DTWAIN_GetResourceStringW(DTWAIN_RESOURCE_ERROR_TEXT, errorText, 100);
     DTWAIN_GetResourceStringW(DTWAIN_RESOURCE_INFORMATION_TEXT, infoText, 100);
@@ -1973,5 +1963,5 @@ void ReloadCustomStrings()
     DTWAIN_GetResourceStringW(DTWAIN_ERR_IMAGEPAGESAVE, imagePageSaveErrorText, 100);
     DTWAIN_GetResourceStringW(DTWAIN_ERR_IMAGEFILESAVE, imageFileSaveErrorText, 100);
     DTWAIN_GetResourceStringW(DTWAIN_ERR_NOBARCODESFOUND, imageBarCodesErrorText, 100);
-    DTWAIN_GetResourceStringW(DTWAIN_ERR_SOURCE_ACQUIRING, sourceAcquiringErrorText, 100);
+    DTWAIN_GetResourceStringW(DTWAIN_ERR_SOURCE_ACQUIRING, sourceAcquiringErrorText, 256);
 }
