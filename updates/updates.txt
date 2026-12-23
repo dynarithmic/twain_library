@@ -135,9 +135,9 @@ Details:
   existing DTWAIN_SetTwainDialogFont() or DTWAIN_SetTwainDialogFontEx() functions (see "Customizing Source Selection Dialog Fonts" below).
 
   Note that changing the appearance of the Select Source dialog applies to DTWAIN_SelectSource2(), DTWAIN_SelectSource2A(), and 
-  DTWAIN_SelectSource2W() functions (plus the DTWAIN_SelectSource2...WithOpen() version of these functions).  The DTWAIN_SelectSource() function is 
-  not affected by these changes, since DTWAIN_SelectSource() displays the stock TWAIN Select Source dialog that is present within the TWAIN DSM, 
-  and not the customizable dialog that DTWAIN_SelectSource2...() provides.
+  DTWAIN_SelectSource2W() functions.  The DTWAIN_SelectSource() function is not affected by these changes, since DTWAIN_SelectSource() 
+  displays the stock TWAIN Select Source dialog that is present within the TWAIN DSM, and not the customizable dialog 
+  that DTWAIN_SelectSource2...() provides.
 
 ------------------------------------------------------------------------------------------------------------- 
 
@@ -2297,3 +2297,4 @@ For functions that already have an Ex() at the end of the function name, an Ex2(
 - Update LibPNG to version 1.6.37
 - Now requires application to call DTWAIN_UseMultipleThreads if one DTWAIN session will be used across multiple threads.
 - Speed up processing DTWAIN functions when using DTWAIN in a single thread.
+
