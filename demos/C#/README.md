@@ -178,9 +178,12 @@ namespace Test
                             // Note that LONG values in the DTWAIN API are 32-bit integers.
                             Api.DTWAIN_ArrayGetAtLong(dtwain_array, curCap-1, ref int_val);
                             Api.DTWAIN_GetNameFromCap(int_val, szInfo, 256);
-                            Console.WriteLine("Capability " + curCap + ": " + szInfo.ToString() + "  Value: " +                     int_val);
+                            Console.WriteLine("Capability " + curCap + ": " + szInfo.ToString() + "  Value: " + int_val);
                         }
 
+                        // Destroy the DTWAIN Array returned by DTWAIN_EnumSupportedCaps
+                        Api.DTWAIN_ArrayDestroy(dtwain_array);
+                        
                         int status = 0;
                         // Acquire the BMP file named Test.bmp
                         Api.DTWAIN_AcquireFile(SelectedSource,
