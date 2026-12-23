@@ -14,6 +14,7 @@ Since the Unicode version of the DTWAIN API also has ANSI equivalent functions (
 
 ```cpp
 import std.stdio;
+import std.stdio : writefln, stdout;
 import std.conv;
 import dtwainapi;
 import std.format;
@@ -32,12 +33,10 @@ extern(Windows) ptrint myCallback64(ptrint wParam, ptrint lParam, long userData)
                                                        cast(LONG)wParam,  // The actual constant value
                                                        cast(char *)szNotification, // name is returned here
                                                        256); // maximum size of the output buffer 
-    if ( len > 0) 
+    if (len > 0)
     {
-        immutable log = format("Notification=%s, lParam=%s\n", szNotification[0 .. len-1], lParam);
-
-        // Log this to the debug monitor (the Output Window if you are using the Visual Studio IDE)
-        OutputDebugStringW(toUTF16z(log));
+        writefln("Notification=%s (%d)", szNotification[0 .. len-1], wParam);
+        stdout.flush();
     }
     return 1;
 }
@@ -61,9 +60,9 @@ void main()
     // Select a TWAIN source by using the enhanced 
     // TWAIN Select Source dialog (we can center it on the screen)
     auto TwainSource = dll.DTWAIN_SelectSource2W(null, null, 0, 0, 
-                                                 dll.DTWAIN_DLG_CENTER_SCREEN | 
-                                                 dll.DTWAIN_DLG_SORTNAMES |
-                                                 dll.DTWAIN_DLG_HIGHLIGHTFIRST);
+                                                        dll.DTWAIN_DLG_CENTER_SCREEN | 
+                                                        dll.DTWAIN_DLG_SORTNAMES |
+                                                        dll.DTWAIN_DLG_HIGHLIGHTFIRST);
 
     if ( !TwainSource )
     {
@@ -99,6 +98,8 @@ void main()
         writeln("Capability ", i + 1, ": ", szBuffer[0 .. len-1], "  Value: ", *ptrCapArray);
         ++ptrCapArray; // Go to next cap in the array
     }
+
+    dll.DTWAIN_ArrayDestroy(capArray);
 
     // Now demonstrate setting up a callback for notification processing.
     // We must enable the notification "engine" first
