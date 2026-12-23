@@ -4,11 +4,17 @@ DTWAIN Version changes
 
 Overview:
 - New: TIFF CCITT RLE and TIFF RLE formats
+
 - Improved Unicode Resource String Support in ANSI Builds of the DTWAIN DLL.
+
 - Improved Source Selection Dialog Appearance.
+
 - Customizing Source Selection Dialog Fonts.
+
 - Updated Delphi language bindings to handle dynamic loading of DTWAIN DLL's.
+
 - Miscellaneous additions and bug fixes:
+  - Invalid user data sent to callbacks when notification DTWAIN_TN_DEVICEEVENT are sent DTWAIN_TN_DEVICEEVENTFAILED.
   - DTWAIN_SetMultipageScanMode() save to image files has been corrected.
   - Specifying multiple file names when calling DTWAIN_AcquireFile() and DTWAIN_AcquireFileEx() has
     been corrected.
@@ -106,9 +112,9 @@ Details:
   - Select Source Dialog
       The TWAIN Select Source dialog displayed when calling any of the following functions now correctly displays Unicode resource text when using the 
       ANSI version of the DTWAIN DLL:
-	DTWAIN_SelectSource2()
-	DTWAIN_SelectSource2A()
-	DTWAIN_SelectSource2W()
+        DTWAIN_SelectSource2()
+        DTWAIN_SelectSource2A()
+        DTWAIN_SelectSource2W()
 
       This improvement allows the dialog's localized captions, labels, and buttons to be displayed correctly in languages such as Japanese, Chinese, 
       and Korean, regardless of the Windows active ANSI code page.
@@ -116,8 +122,8 @@ Details:
 
   - Retrieving Unicode Resource Strings
       The following functions now correctly retrieve Unicode resource strings when using the ANSI version of the DTWAIN DLL:
-	DTWAIN_GetErrorStringW()
-	DTWAIN_GetResourceStringW()
+        DTWAIN_GetErrorStringW()
+        DTWAIN_GetResourceStringW()
 
     Applications using the ANSI DTWAIN DLL should explicitly call the W versions of these functions when retrieving foreign language resource strings for 
     Unicode display. The returned strings are encoded in UTF-16 and require no additional character encoding conversion.
@@ -183,6 +189,13 @@ Details:
 
 - Miscellaneous additions and bug fixes:
 
+  - User data sent by notifications DTWAIN_TN_DEVICEEVENT and DTWAIN_TN_DEVICEEVENTFAILED when a callback is 
+    invoked.
+
+    When these notifications were sent, the user data parameter contained invalid information, and not the 
+    original user data value set when DTWAIN_SetCallback() and DTWAIN_SetCallback64() were initially called.  
+    This has been corrected.
+
   - DTWAIN_SetMultipageScanMode() save to image files has been corrected.  Previously, there were
     scenarios where the DTWAIN_SetMultipageScanMode() would not save the images produced when
     saving to a multipage image file.  This has been corrected.
@@ -192,8 +205,8 @@ Details:
     image files.  This has been corrected.
 
     Note:  For the above two bug fixes, the workaround prior to version 5.10.2 is to handle the 
-	DTWAIN_TN_FILENAMECHANGING notification, and call DTWAIN_SetSaveFileName() with the name of the 
-	image file to save.  
+        DTWAIN_TN_FILENAMECHANGING notification, and call DTWAIN_SetSaveFileName() with the name of the 
+        image file to save.  
 
   - The DTWAIN_TN_FILESAVEOK notification was being sent with an incorrect lParam value when acquiring
     a file using the Source's internal file support (i.e. using the mode DTWAIN_USESOURCEMODE flag when calling 
