@@ -132,7 +132,7 @@ Details:
   readability, and alignment of localized text, particularly when using non-Latin language resources.
 
   No application code changes are required. Applications can continue to specify a custom dialog font using the 
-  existing DTWAIN_SetTwainDialogFont() or DTWAIN_SetTwainDialogFoneEx() functions (see "Customizing Source Selection Dialog Fonts" below).
+  existing DTWAIN_SetTwainDialogFont() or DTWAIN_SetTwainDialogFontEx() functions (see "Customizing Source Selection Dialog Fonts" below).
 
   Note that changing the appearance of the Select Source dialog applies to DTWAIN_SelectSource2(), DTWAIN_SelectSource2A(), and 
   DTWAIN_SelectSource2W() functions (plus the DTWAIN_SelectSource2...WithOpen() version of these functions).  The DTWAIN_SelectSource() function is 
@@ -165,10 +165,10 @@ Details:
 
   Refer to the official DTWAIN help file for detailed descriptions of both functions.
 
-  Note that changing the appearance of the  Select Source dialog applies to DTWAIN_SelectSource2(), DTWAIN_SelectSource2A(), and 
-  DTWAIN_SelectSource2W() functions (plus the DTWAIN_SelectSource2...WithOpen() version of these functions).  The DTWAIN_SelectSource() function is 
-  not affected by these changes, since DTWAIN_SelectSource() displays the stock TWAIN Select Source dialog that is present within the TWAIN DSM, 
-  and not the customizable dialog that DTWAIN_SelectSource2...() provides.
+  Note that changing the appearance of the Select Source dialog applies to DTWAIN_SelectSource2(), DTWAIN_SelectSource2A(), and 
+  DTWAIN_SelectSource2W() functions.  The DTWAIN_SelectSource() function is  not affected by these changes, since DTWAIN_SelectSource() displays 
+  the stock TWAIN Select Source dialog that is present within the TWAIN DSM,  and not the customizable dialog that 
+  DTWAIN_SelectSource2...() provides.
 
 ------------------------------------------------------------------------------------------------------------- 
 
