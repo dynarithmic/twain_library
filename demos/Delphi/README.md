@@ -139,6 +139,7 @@ The Delphi demonstration program, `DelphiDemo.dpr`, demonstrates basic usage of 
 
 - Initializing DTWAIN.
 - Selecting a TWAIN device.
+- Displaying the device's capability list.
 - Acquiring images from the selected device.
 - Receiving DTWAIN notifications through a callback function.
 - Displaying the names and numeric values of DTWAIN notifications.

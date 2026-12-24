@@ -55,6 +55,10 @@ var
   PageCount : LONG;
   RetCode : BOOL;
   Buffer: array[0..255] of WideChar;
+  CapArray : DTWAIN_ARRAY;
+  ArrayCount : LONG;
+  StringBuffer: DTWAIN_TSTRING;
+  ArrayValue, len, i : LONG;
 
   procedure InitializeConsole;
   begin
@@ -134,6 +138,7 @@ begin
                            nil, 0, 0,
                            DTWAIN_DLG_CENTER_CURRENT_MONITOR Or
                            DTWAIN_DLG_SORTNAMES Or DTWAIN_DLG_HIGHLIGHTFIRST);
+
         if SelectedSource <> 0 then
         begin
           {$IFDEF DTWAIN_DYNAMIC}
@@ -144,6 +149,27 @@ begin
           try
             DTWAIN_EnableMsgNotify(1);
 
+          { Example usage of DTWAIN_ARRAY:
+           Get the device capabilities supported by the device }
+          DTWAIN_EnumSupportedCaps(SelectedSource, @CapArray);
+
+          { Get the count of the number of capabilities}
+          ArrayCount := DTWAIN_ArrayGetCount(CapArray);
+          Writeln(Format('There are %d device capabilities for device %s', [ArrayCount, StringBuffer]));
+
+          { List each capability and the capability name and TWAIN constant value }
+          for i := 1 to ArrayCount do
+          begin
+             SetLength(StringBuffer, MAX_PATH);
+             DTWAIN_ArrayGetAtLong(CapArray, i-1, @ArrayValue);
+             len := DTWAIN_GetNameFromCap(ArrayValue, DTWAIN_TCHARPTR(StringBuffer), Length(StringBuffer));
+             SetLength(StringBuffer, len); // trim to actual size
+             Writeln(Format('Capability %d: %s  Value: %d', [i, StringBuffer, ArrayValue]));
+          end;
+
+          DTWAIN_ArrayDestroy(CapArray);
+
+          { Acquire to a BMP file }
           RetCode := DTWAIN_AcquireFile(
                       SelectedSource,    { the Source }
                       DTWAIN_TCHARPTR(DTWAIN_TSTRING('test.bmp')),        { File name to save }
