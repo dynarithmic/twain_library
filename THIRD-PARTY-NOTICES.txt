@@ -746,3 +746,32 @@ Copyright notice:
 
   Jean-loup Gailly        Mark Adler
   jloup@gzip.org          madler@alumni.caltech.edu
+
+==========================
+OPTIONAL JPEG XL COMPONENT
+==========================
+
+DTWAIN supports JPEG XL image encoding through an optional, separately distributed component.
+
+The JPEG XL binary distribution (jpegxl_binaries.zip) includes separate copyright notices and license terms for the following software components:
+
+- JPEG XL (libjxl)
+- Brotli
+- GIFLIB
+- Google Highway
+- libjpeg-turbo
+- libpng
+- libwebp
+- sjpeg
+- skcms
+- zlib
+
+The JPEG XL binary distribution is available from the DTWAIN GitHub Releases page:
+
+https://github.com/dynarithmic/twain_library/releases
+
+The applicable third-party license texts are maintained within that distribution and are not duplicated in this document.
+
+Developers redistributing the optional JPEG XL binaries must comply with their respective license terms and retain the applicable copyright notices, license texts, and required acknowledgments.
+
+Developers who do not redistribute the optional JPEG XL binaries are not required to include notices solely associated with those binaries.
