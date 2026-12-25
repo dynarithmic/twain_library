@@ -63,7 +63,7 @@
 
   Separately licensed optional components may have their own redistribution requirements.
 
-  The formal licensing terms are provided in the [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) files.
+  The formal licensing terms are provided in the [LICENSE](https://github.com/dynarithmic/twain_library/blob/master/LICENSE) and [THIRD-PARTY-NOTICES.txt](https://github.com/dynarithmic/twain_library/blob/master/THIRD-PARTY-NOTICES.txt) files.
 
 
 ----------
