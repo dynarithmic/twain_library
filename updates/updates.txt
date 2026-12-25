@@ -14,12 +14,11 @@ Overview:
 - Updated Delphi language bindings to handle dynamic loading of DTWAIN DLL's.
 
 - Miscellaneous additions and bug fixes:
-  - Invalid user data sent to callbacks when notification DTWAIN_TN_DEVICEEVENT are sent DTWAIN_TN_DEVICEEVENTFAILED.
+  - TWAIN message loop correction
+  - Invalid user data sent to callbacks when notifications DTWAIN_TN_DEVICEEVENT and DTWAIN_TN_DEVICEEVENTFAILED are sent.
   - DTWAIN_SetMultipageScanMode() save to image files has been corrected.
-  - Specifying multiple file names when calling DTWAIN_AcquireFile() and DTWAIN_AcquireFileEx() has
-    been corrected.
-  - The DTWAIN_TN_FILESAVEOK notification was being sent with an incorrect lParam value when acquiring
-    a file using the Source's internal file support.
+  - Specifying multiple file names when calling DTWAIN_AcquireFile() and DTWAIN_AcquireFileEx() has been corrected.
+  - The DTWAIN_TN_FILESAVEOK notification was being sent with an incorrect lParam value when acquiring a file using Source's internal file support.
   - DTWAIN_SetDSMSearchOrder() and DTWAIN_SetDSMSearchOrderEx() directory adjustments.
   - DTWDEMO32U and DTWDEMO64U demo programs displays additional language-specific text.
 
@@ -189,37 +188,39 @@ Details:
 
 - Miscellaneous additions and bug fixes:
 
-  - User data sent by notifications DTWAIN_TN_DEVICEEVENT and DTWAIN_TN_DEVICEEVENTFAILED when a callback is 
-    invoked.
+  - TWAIN message loop correction
 
-    When these notifications were sent, the user data parameter contained invalid information, and not the 
-    original user data value set when DTWAIN_SetCallback() and DTWAIN_SetCallback64() were initially called.  
-    This has been corrected.
+    Corrected an issue in the PeekMessage()-based TWAIN message loop where previously retrieved Windows messages could be processed multiple 
+    times when no new messages were available. This could result in repeated menu commands, dialogs being displayed multiple times, or other 
+    unexpected application behavior during image acquisition.  Applications that allow interaction with the main application window while the 
+    TWAIN Source user interface is displayed are particularly susceptible to this issue.
 
-  - DTWAIN_SetMultipageScanMode() save to image files has been corrected.  Previously, there were
-    scenarios where the DTWAIN_SetMultipageScanMode() would not save the images produced when
-    saving to a multipage image file.  This has been corrected.
+    Users experiencing such behavior with earlier versions of DTWAIN should upgrade to version 5.10.2. As a temporary workaround, applications may 
+    disable their main window during acquisition or use DTWAIN_EnablePeekMessageLoop() to select the GetMessage()-based message loop.
 
-  - Specifying multiple file names when calling DTWAIN_AcquireFile() and DTWAIN_AcquireFileEx()
-    and acquiring to multipage image files would in some situations not produce correctly-named
-    image files.  This has been corrected.
+  - User data sent by notifications DTWAIN_TN_DEVICEEVENT and DTWAIN_TN_DEVICEEVENTFAILED when a callback is invoked was invalid.
+    When these notifications were sent, the user data parameter contained invalid information, and not the original user data value set when 
+    DTWAIN_SetCallback() and DTWAIN_SetCallback64() were initially called.  This has been corrected.
 
-    Note:  For the above two bug fixes, the workaround prior to version 5.10.2 is to handle the 
-        DTWAIN_TN_FILENAMECHANGING notification, and call DTWAIN_SetSaveFileName() with the name of the 
-        image file to save.  
+  - DTWAIN_SetMultipageScanMode() save to image files has been corrected.  Previously, there were scenarios where the DTWAIN_SetMultipageScanMode() 
+    would not save the images produced when saving to a multipage image file.  This has been corrected.
 
-  - The DTWAIN_TN_FILESAVEOK notification was being sent with an incorrect lParam value when acquiring
-    a file using the Source's internal file support (i.e. using the mode DTWAIN_USESOURCEMODE flag when calling 
-    DTWAIN_AcquireFile() or DTWAIN_AcquireFileEx()).  This has been corrected by having the lParam
-    set to the Source handle (the DTWAIN_SOURCE acquiring the image).
+  - Specifying multiple file names when calling DTWAIN_AcquireFile() and DTWAIN_AcquireFileEx() and acquiring to multipage image files would 
+    in some situations not produce correctly-named image files.  This has been corrected.
+
+    Note:  For the above two bug fixes (multi-page scan mode and multiple files specified in the acquisition call), the temporary workaround is to handle 
+           the DTWAIN_TN_FILENAMECHANGING notification, and call DTWAIN_SetSaveFileName() with the name of the image file to save.  
+
+  - The DTWAIN_TN_FILESAVEOK notification was being sent with an incorrect lParam value when acquiring a file using the Source's internal file 
+    support (i.e. using the mode DTWAIN_USESOURCEMODE flag when calling DTWAIN_AcquireFile() or DTWAIN_AcquireFileEx()).  This has been corrected 
+    by having the lParam set to the Source handle (the DTWAIN_SOURCE acquiring the image).
 
   - DTWAIN_SetDSMSearchOrder() and DTWAIN_SetDSMSearchOrderEx() directory adjustments.
-      - If a directory is specified with a missing ending backslash, these functions will correctly add the missing backslash
-        when determining the file path.  
+      - If a directory is specified with a missing ending backslash, these functions will correctly add the missing backslash when determining the file path.  
      
   - DTWDEMO32U and DTWDEMO64U demo programs displays additional language-specific text.
-      - For some dialog boxes with message information, the text within the dialog is now in the 
-        foreign language chosen by the user (see the "Language" menu selection in the demo program).
+      - For some dialog boxes with message information, the text within the dialog is now in the foreign language chosen by the user 
+        (see the "Language" menu selection in the demo program).
 
 
 

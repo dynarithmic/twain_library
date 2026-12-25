@@ -1,6 +1,4 @@
-﻿// Example1.c : Acquires an image from a TWAIN Source
-//
-#ifdef _MSC_VER
+﻿#ifdef _MSC_VER
     #define _CRT_SECURE_NO_WARNINGS
 #endif
 #include <windows.h>
@@ -659,26 +657,11 @@ void SelectTheSource(int nWhich)
 {
     DTWAIN_SOURCE tempSource=NULL;
     LONG customSelectionRetCode = 0;
-    if ( g_CurrentSource )
-    {
-        int nReturn = MessageBoxW(g_hWnd, L"For this demo, only one Source can be opened.\r\n"
-                                          L"Close current Source?", infoText, MB_YESNO);
-        if (nReturn == IDYES)
-        {
-            DTWAIN_CloseSource(g_CurrentSource);
-            g_CurrentSource = NULL;
-            SetCaptionToSourceName();
-            EnableSourceItems(FALSE);
-        }
-        else
-            return;
-    }
-
     EnableSelectSourceItems(FALSE);
     switch (nWhich)
     {
         case IDM_SELECT_SOURCE:
-            tempSource = DTWAIN_SelectSource2(NULL, NULL,0,0, 
+            tempSource = DTWAIN_SelectSource2(g_hWnd, NULL,0,0, 
                 DTWAIN_DLG_CENTER_CURRENT_MONITOR | DTWAIN_DLG_SORTNAMES 
                 | DTWAIN_DLG_TOPMOSTWINDOW | DTWAIN_DLG_HIGHLIGHTFIRST);
         break;
@@ -950,7 +933,7 @@ void AcquireFile(BOOL bUseSource, LONG resourceID, LONG fileType)
     /* Acquire the file */
     UseUI = GetToggleMenuState(IDM_USE_SOURCE_UI);
     EnableSourceItems(FALSE);
-    bAcquireOK = DTWAIN_AcquireFile(g_CurrentSource, 
+    bAcquireOK = DTWAIN_AcquireFile(g_CurrentSource,
                                     g_FileName,
                                     fileType,
                                     FileFlags | DTWAIN_CREATE_DIRECTORY,
@@ -1795,7 +1778,7 @@ LRESULT CALLBACK TwainCallbackProc(WPARAM wParam, LPARAM lParam, LONG_PTR UserDa
             return 1;
         }
 
-    case DTWAIN_TN_FILEPAGESAVEERROR:
+        case DTWAIN_TN_FILEPAGESAVEERROR:
             MessageBoxW(NULL, imagePageSaveErrorText, errorText, MB_ICONSTOP);
             bPageOK = FALSE;
             return 1;
