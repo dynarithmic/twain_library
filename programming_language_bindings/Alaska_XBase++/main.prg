@@ -71,6 +71,10 @@ PROCEDURE Main
                   Inkey(0)
                ENDIF
             NEXT
+
+            // Destroy the DTWAIN_ARRAY
+            DLLCall (nDLLHandle, DLL_STDCALL, "DTWAIN_ArrayDestroy", capArray)
+
             // Acquire a file
             ? "Now starting the acquisition process ..."
             DLLCall ( nDLLHandle, DLL_STDCALL, "DTWAIN_AcquireFile", TwainSource, ;

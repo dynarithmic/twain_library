@@ -63,7 +63,7 @@ func main() {
 	// Register a callback to display DTWAIN notification names.
 	notificationCallback := syscall.NewCallback(func(wParam, lParam, userData uintptr) uintptr {
 		buffer := make([]byte, 256)
-		api_func.DTWAIN_GetTwainNameFromConstantA(dtwainapi.DTWAIN_CONSTANT_DTWAIN_TN, int32(wParam),                                                buffer, int32(len(buffer)))
+		api_func.DTWAIN_GetTwainNameFromConstantA(dtwainapi.DTWAIN_CONSTANT_DTWAIN_TN, int32(wParam), buffer, int32(len(buffer)))
 		notificationName := dtwainapi.GetNullTerminatedString(buffer)
 		if notificationName == "" {
 			notificationName = "DTWAIN internal notification"
@@ -116,6 +116,10 @@ func main() {
 			str := dtwainapi.GetNullTerminatedString(buf)
 			fmt.Printf("Capability %d: %s   Value: %d\n", index+1, str, arrInt32)
 		}
+
+		// Destroy the DTWAIN Arrays
+		api_func.DTWAIN_ArrayDestroy(allCaps)
+		api_func.DTWAIN_ArrayDestroy(pixelType)
 
 		// Acquire to bmp file
 		// We will use the Unicode version of the function (DTWAIN_AcquireFileW) that takes
