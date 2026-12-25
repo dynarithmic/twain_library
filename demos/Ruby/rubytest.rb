@@ -122,16 +122,16 @@ if __FILE__ == $0
       puts "Capability #{i+1}: #{result_string}  Value: #{modified_value}"
   end
 
+  dtwain_dll.DTWAIN_ArrayDestroy.call(dtwain_array)
+  
     # Now Acquire to a BMP file
   dtwain_dll.DTWAIN_AcquireFileA.call(twainSource, "ruby.BMP", DTWAINAPI::DTWAIN_BMP, DTWAINAPI::DTWAIN_USELONGNAME,
                              DTWAINAPI::DTWAIN_PT_DEFAULT, 1, 1, 1, Fiddle::Pointer.new(0))
 
   # Disable notifications and unregister the callback.
-
   dtwain_dll.DTWAIN_EnableMsgNotify.call(0)
-
   dtwain_dll.DTWAIN_SetCallback.call(nil, 0)
-
   dtwain_dll.DTWAIN_SysDestroy.call
 end
+
 
