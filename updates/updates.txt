@@ -433,7 +433,7 @@ Details:
 
   To re-enable GetMessage() loop detection, this can be done either: 
 
-     a) programatically with the existing API function DTWAIN_EnableGetMessageLoopDetection(TRUE). 
+     a) programatically with the existing API function DTWAIN_EnablePeekMessageLoop(FALSE). 
 
      or
 
