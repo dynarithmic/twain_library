@@ -145,6 +145,7 @@ typedef struct
 } AllFileTypes;
 
 AllLanguages g_allLanguages[] = { {ID_LANGUAGE_ENGLISH               , _T("english")},
+                                 {ID_LANGUAGE_ENGLISH_UK             , _T("english_uk")},
                                  {ID_LANGUAGE_FRENCH                , _T("french")},
                                  {ID_LANGUAGE_SPANISH               , _T("spanish")},
                                  {ID_LANGUAGE_ITALIAN               , _T("italian")},
@@ -551,6 +552,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                 case ID_LANGUAGE_PORTUGUESE:
                 case ID_LANGUAGE_TURKISH:
                 case ID_LANGUAGE_CANTONESE:
+                case ID_LANGUAGE_ENGLISH_UK:
                     LoadLanguage(wmId);
                 break;
 

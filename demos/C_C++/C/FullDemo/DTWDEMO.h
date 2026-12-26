@@ -213,6 +213,7 @@
 #define ID_LANGUAGE_GREEK               32785
 #define ID_LANGUAGE_TURKISH             32786
 #define ID_LANGUAGE_CANTONESE           32787  
+#define ID_LANGUAGE_ENGLISH_UK          32788
 
 
 #endif

@@ -133,6 +133,7 @@ BEGIN
         MENUITEM "Cantonese",                   ID_LANGUAGE_CANTONESE
         MENUITEM "Dutch",                       ID_LANGUAGE_DUTCH
         MENUITEM "English",                     ID_LANGUAGE_ENGLISH
+        MENUITEM "English (UK)",                ID_LANGUAGE_ENGLISH_UK
         MENUITEM "French",                      ID_LANGUAGE_FRENCH
         MENUITEM "German",                      ID_LANGUAGE_GERMAN
         MENUITEM "Spanish",                     ID_LANGUAGE_SPANISH
