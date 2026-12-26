@@ -227,13 +227,17 @@ The simplest example is probably one that opens the TWAIN "Select Source" dialog
 
 That's it.  
 
-The program above displays the default "Select Source" dialog when choosing a Source (the device list will depend on the TWAIN devices installed on your system):
+The program above displays the default "Select Source" dialog, and if a TWAIN Source is chosen, starts the acquisition from the chosen device and saves the page to a BMP file called "Test.bmp".
+
+### Choosing a TWAIN Source
+When choosing a Source (the device list will depend on the TWAIN devices installed on your system) the following will be displayed:
 
 <img width="312" height="178" alt="image" src="https://github.com/user-attachments/assets/462d0012-2094-42d4-9f04-6c7dbff60067" />
 
-This dialog box is the dialog box as defined by the standard TWAIN Data Source Manager.  This dialog box cannot be "altered", placed on a more desirable place on the screen, font changed, foreign language etc.  
 
-However, you can customize the "Select Source" dialog box by utilizing the dialog box resource defined in the DTWAIN DLL, and then utilize the `DTWAIN_SelectSource2()` function:
+This dialog box is the dialog box as defined by the standard TWAIN Data Source Manager.  This dialog box cannot be altered, cannot be placed in a defined location on the screen, cannot change the font, cannot use foreign language strings within the dialog's controls, etc.  This is due to the lack of control any application has of the internal dialog template within the TWAIN Data Source Manager DLL's (TWAIN_32.DLL or TWAINDSM.DLL).  Whatever positioning that can be accomplished by this dialog is haphazard and not easily controlled.
+
+However, you **can** customize the "Select Source" dialog box by utilizing the custom dialog box resource defined in the DTWAIN DLL, and then utilize the `DTWAIN_SelectSource2()` function.  Since this dialog box is controlled by DTWAIN, customization is possible.
 
     #include "dtwain.h"
 
@@ -243,8 +247,13 @@ However, you can customize the "Select Source" dialog box by utilizing the dialo
         DTWAIN_SysInitialize();
         
         // Show the "Select Source" centered on the current monitor, sort the names, and always have it at the topmost window
-        DTWAIN_SOURCE Source = DTWAIN_SelectSource2A(NULL, NULL, 0, 0,                      
-                DTWAIN_DLG_CENTER_CURRENT_MONITOR | DTWAIN_DLG_SORTNAMES | DTWAIN_DLG_TOPMOSTWINDOW | DTWAIN_DLG_HIGHLIGHTFIRST);
+        DTWAIN_SOURCE Source = DTWAIN_SelectSource2(NULL, // No parent window
+                                                    NULL, // Use the default title ("Select Source")
+                                                    0, 0,  // The x-position and y-position of the dialog (which will be ignored by the flags)                    
+                                                    DTWAIN_DLG_CENTER_CURRENT_MONITOR | // Center on the current monitor
+                                                    DTWAIN_DLG_SORTNAMES |              // Sort the names in the list box
+                                                    DTWAIN_DLG_TOPMOSTWINDOW |          // Ensure that the Select Source is the top-most window
+                                                    DTWAIN_DLG_HIGHLIGHTFIRST);         // Always highlight the first entry
                 
         if ( Source ) // Will be non-zero if a Source is selected by the user
             // Acquire to a BMP file
@@ -257,7 +266,10 @@ This results in the following dialog box shown (the device list will depend on t
 
 <img width="372" height="207" alt="image" src="https://github.com/user-attachments/assets/dd8f102b-66c2-4919-b998-7a9dc8828284" />
 
-Note that the dialog's font is different than the "standard" version, the first TWAIN device is always highlighted, the names will be sorted, and the dialog box will be centered on the current monitor.
+
+Note that the dialog's font is slightly different than the "standard" version (more aesthetic and "modern"), the first TWAIN device is always highlighted, the names will be sorted, and the dialog box will be centered on the current monitor (this is all controlled by the flags in the call to `DTWAIN_SelectSource2`).  
+
+The x-position and y-position (in this case, {0,0}) is actually ignored due to the flags specifying to center the dialog on the current monitor.  If the flag did not specify positioning of the dialog, then the x,y values would be used to position the dialog on the screen (the x and/or y values can even be negative).
 
 The `DTWAIN_SelectSource2()` function also allows the TWAIN "Select Source" dialog box to use the currently loaded [language strings](https://github.com/dynarithmic/twain_library/tree/master/additional_language_resources) for the various aspects of the dialog box such as the "Select" and "Cancel" buttons.  
 
@@ -275,7 +287,7 @@ An example of the Japanese "Select Source" is as follows:
         
         // Show the "Select Source" using the Japanese string resources, 
         // centered on the current monitor, sort the names, and always have it at the topmost window
-        DTWAIN_SOURCE Source = DTWAIN_SelectSource2A(NULL, NULL, 0, 0,                      
+        DTWAIN_SOURCE Source = DTWAIN_SelectSource2(NULL, NULL, 0, 0,                      
                 DTWAIN_DLG_CENTER_CURRENT_MONITOR | DTWAIN_DLG_SORTNAMES | DTWAIN_DLG_TOPMOSTWINDOW | DTWAIN_DLG_HIGHLIGHTFIRST);
                 
         DTWAIN_SysDestroy();         
@@ -286,6 +298,8 @@ This results in the following dialog box shown (the device list will depend on t
 <img width="374" height="212" alt="image" src="https://github.com/user-attachments/assets/3b969e72-99cd-4393-b1f4-5768498d2d99" />
 
 ----
+
+### Selecting a TWAIN Source without showing the "Select Source" dialog box
 
 In addition to selecting a Source by using the "Select Source" dialog box, you can select a TWAIN Source by using the TWAIN Source's "Product Name", i.e. the name that is used within the dialog box.  
 
@@ -311,7 +325,9 @@ This effectively selects the TWAIN Source without the dialog box appearing.  The
 
 ----
 
-If you desire to acquire to an image in memory instead of an image file, that can be done also.  By default, a Windows-based TWAIN driver always returns a Device Independent Bitmap (DIB) as the memory image.    
+### Acquiring images from the device
+
+The first example above showed acquiring the image and saving the image to a BMP file.  If you want to acquire to an image in memory instead of an image file, that can be done also.  By default, a Windows-based TWAIN driver always returns a Device Independent Bitmap (DIB) as the memory image.    
 
     #include "dtwain.h"
     int main()
@@ -333,11 +349,12 @@ If you desire to acquire to an image in memory instead of an image file, that ca
         DTWAIN_SysDestroy();         
     }         
 
-The above assumes your application knows how to handle DIBs (they are basically BMP files).  Also note that the DTWAIN_GetAcquiredImage function takes three arguments.  The first is a "2 dimensional" array of images that were acquired, and the last two arguments denote the *acquisition number* and the *image number* in the acquisition (this technique is used to remember multipage acquisitions that occur without the user closing the device's user interface). 
+The above assumes your application knows how to handle DIBs (they are basically BMP files).  Also note that the `DTWAIN_GetAcquiredImage` function takes three arguments.  The first is a "2 dimensional" array of images that were acquired, and the last two arguments denote the *acquisition number* and the *image number* in the acquisition (this technique is used to remember multipage acquisitions that occur without the user closing the device's user interface). 
 
 ----
 
-In addition, you can acquire images without showing a user interface by simply specifying the "show user-interface" parameter to either TRUE (1), or FALSE (0).
+### Acquiring without showing the device's user interface
+Once the Source is selected, you can acquire images without showing the TWAIN driver's user interface by simply specifying the "show user-interface" parameter to either TRUE (1), or FALSE (0).
 
     DTWAIN_AcquireFileA(Source, "Test.bmp", DTWAIN_BMP, DTWAIN_USENATIVE | DTWAIN_USENAME, 
                         DTWAIN_PT_DEFAULT, DTWAIN_MAXACQUIRE, FALSE, TRUE, NULL);
@@ -351,7 +368,7 @@ or if it is the second example:
 
 ### What about setting device capabilities such as resolution, contrast, brightness, paper size, etc.?
 
-Setting and getting device capabilities is an integral part of using a TWAIN-enabled device.  This is easily done by using the generic capability functions such as **DTWAIN_EnumCapabilities**, **DTWAIN_GetCapValues** and **DTWAIN_SetCapValues**, or one of the functions that wrap the setting of a capability such as **DTWAIN_SetResolution**, **DTWAIN_SetBrightness**, etc.
+Setting and getting device capabilities is an integral part of using a TWAIN-enabled device.  This is easily done by using the generic capability functions such as `DTWAIN_EnumCapabilities`, `DTWAIN_GetCapValues` and `DTWAIN_SetCapValues`, or one of the functions that wrap the setting of a capability such as `DTWAIN_SetResolution`, `DTWAIN_SetBrightness`, etc.
 
 Here is an example of setting the ICAP_PIXELTYPE capability:
 
