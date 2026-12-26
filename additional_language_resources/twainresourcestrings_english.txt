@@ -127,7 +127,7 @@
 1110 TWAIN Condition Code: Unknown destination Application in the DSM_Entry function
 1111 TWAIN Condition Code: Capability is not supported by the Data Source
 1112 TWAIN Condition Code: Operation is not supported by the capability
-1113 TWAIN Condition Code: Capability has dependancy on another capability
+1113 TWAIN Condition Code: Capability has dependency on another capability
 1114 TWAIN Condition Code: File is protected
 1115 TWAIN Condition Code: File already exists
 1116 TWAIN Condition Code: File not found
@@ -227,7 +227,7 @@
 2083 Cannot communicate with TWAIN device
 2084 Error saving output file
 2085 Illegal TwainSave command
-2086 TwainSave acquisition was cancelled
+2086 TwainSave acquisition was canceled
 2087 Failure to acquire image
 2088 Invalid color space.  Only RGB, Grayscale, and Black/White color spaces are supported
 2089 PDF not supported.
@@ -313,7 +313,7 @@
 9512 TWAIN Condition Code: Unknown destination Application in the DSM_Entry function
 9513 TWAIN Condition Code: Capability is not supported by the Data Source
 9514 TWAIN Condition Code: Operation is not supported by the capability
-9515 TWAIN Condition Code: Capability has dependancy on another capability
+9515 TWAIN Condition Code: Capability has dependency on another capability
 9516 TWAIN Condition Code: File is protected
 9517 TWAIN Condition Code: File already exists
 9518 TWAIN Condition Code: File not found
