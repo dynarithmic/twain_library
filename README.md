@@ -6,7 +6,7 @@
 * The DTWAIN Library online help file can be found [here](https://www.dynarithmic.com/onlinehelp/dtwain/newversion/Dynarithmic%20TWAIN%20Library,%20Version%205.x.html), and in .CHM (Windows Help) format [here](https://github.com/dynarithmic/twain_library-helpdocs/tree/main/windows).  
 
     The .CHM file and online-help are being updated to version 5.x on a constant basis.  Updates will be made available in the [help repository](https://github.com/dynarithmic/twain_library-helpdocs/tree/main), as it may have information that pertains to the older commercial version of DTWAIN that will have to be updated or removed.
-* The current version of DTWAIN is [**5.10.1** (See Version History)](https://github.com/dynarithmic/twain_library/tree/master/updates/updates.txt).
+* The current version of DTWAIN is [**5.10.2** (See Version History)](https://github.com/dynarithmic/twain_library/tree/master/updates/updates.txt).
 
 **Please note that the source code and sample programs for the Dynarithmic TWAIN Library has moved to [this repository](https://github.com/dynarithmic/twain_library_source/tree/main)**.
 
@@ -51,11 +51,21 @@
 
 * Please note -- since DTWAIN prior to version 5.0 used source code in some modules that could not be released to the general public due to licensing issues, we had to revamp these portions of the codebase so as to allow DTWAIN to become an open source library.  We have made all strives to make sure that these changes to DTWAIN will not cause issues, but as most of you know, bugs can exist.  If bugs are found, we will be addressing them in a short manner.
 
-* DTWAIN may be used and redistributed in free, commercial, open-source, and proprietary applications without licensing fees or royalties. No separate commercial license or prior permission is required.
+* You may distribute DTWAIN with your application, whether your application is offered free of charge, sold commercially, or provided through a subscription-based licensing model.
 
-  For standard redistribution of the unmodified DTWAIN DLLs, simply include the accompanying license and third-party notices with your distribution. Your application's source code may remain proprietary.
+  - No licensing fees or royalties are required.
+  - No separate commercial license is required.
+  - No registration or prior permission from Dynarithmic Software is required.
+  - You are not required to disclose your application's source code.
+  - You are not required to display DTWAIN branding or attribution within your application's user interface.
 
-  See the [LICENSE](LICENSE) and [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt) files for the applicable licensing terms.
+  For typical redistribution of the unmodified DTWAIN DLLs, simply include the Apache License, Version 2.0, and the accompanying `THIRD-PARTY-NOTICES.txt` file with your distribution, and retain the existing copyright notices.
+
+  Separately licensed optional components may have their own redistribution requirements.
+
+  The formal licensing terms are provided in the [LICENSE](https://github.com/dynarithmic/twain_library/blob/master/LICENSE) and [THIRD-PARTY-NOTICES.txt](https://github.com/dynarithmic/twain_library/blob/master/THIRD-PARTY-NOTICES.txt) files.
+
+
 ----------
 ----------
 <a id="anchor-preliminaries"></a>
@@ -142,8 +152,6 @@ A breakdown of the main files contained in **DTWAIN-Release-x86.zip** and **DTWA
 
 Please note that the DLL files that have file names that end with "u" are Unicode-aware, for example `dtwain32u.dll` is Unicode-aware.  If your application requires Unicode-based string processing, it is always best to use the "u" versions of the above files.  
 
-For example, if you plan to use the [language text resources](https://github.com/dynarithmic/twain_library/tree/master/additional_language_resources) that use UTF-8 character sequences that have issues displaying properly using the ANSI version of the library (for example, Greek), you should use one of the "u" DLL's listed above.  More info on the language text resources are found later in this README.
-
 The DTWAIN API has available ANSI-aware functions even in the Unicode versions of the library, in the event your Unicode application needs to process ANSI strings.  This is usually done by the API function ends with "A", for example `DTWAIN_GetSourceProductNameA` for the ANSI version of the function `DTWAIN_GetSourceProductName`.  Similarly, there are Unicode or wide-character functions available for the ANSI version of the DLL's in the event your ANSI-based application needs to process wide/Unicode strings (for example `DTWAIN_GetSourceProductNameW` for the wide-character version of the function `DTWAIN_GetSourceProductName`).
 
 **<u>32-bit and 64-bit demo program (DTWDEMO)</u>**
@@ -185,7 +193,7 @@ If **DTWAIN_SysInitialize** returns a 0 or null handle, you should call **DTWAIN
 
 ----
 
-In addition, there are [optional string resource files available](https://github.com/dynarithmic/twain_library/tree/master/additional_language_resources).  These files allow you to customize the language used when DTWAIN logs or reports errors.  Note that these files are loaded only after **DTWAIN_SysInitialize** or **DTWAIN_SysInitializeNoBlocking** returns without error.  These files should be placed in the same directory as the DTWAIN DLL's.
+In addition, there are [optional string resource files available](https://github.com/dynarithmic/twain_library/tree/master/additional_language_resources).  These files allow you to customize the language used when the TWAIN "Select Source" dialog is used, and when DTWAIN logs or reports errors and other information.  Note that these files are loaded only after **DTWAIN_SysInitialize** or **DTWAIN_SysInitializeNoBlocking** returns without error.  These files should be placed in the same directory as the DTWAIN DLL's.
 
 If you want to use a different resource file or even add your own language resource, it is recommended you copy the file in question, rename the file, make the changes required, and then utilize the new file by calling the **DTWAIN_LoadCustomStringResources** API function.  
 
@@ -219,9 +227,17 @@ The simplest example is probably one that opens the TWAIN "Select Source" dialog
 
 That's it.  
 
-The program above displays the default "Select Source" dialog when choosing a Source.  This dialog is the dialog as defined by the TWAIN standard.  This dialog box cannot be "altered" or customized.
+The program above displays the default "Select Source" dialog, and if a TWAIN Source is chosen, starts the acquisition from the chosen device and saves the page to a BMP file called "Test.bmp".
 
-However, you can customize the "Select Source" dialog box by utilizing the dialog box resource defined in the DTWAIN DLL, and then utilize the `DTWAIN_SelectSource2()` function:
+### Choosing a TWAIN Source
+When choosing a Source (the device list will depend on the TWAIN devices installed on your system) the following will be displayed:
+
+<img width="312" height="178" alt="image" src="https://github.com/user-attachments/assets/462d0012-2094-42d4-9f04-6c7dbff60067" />
+
+
+This dialog box is the dialog box as defined by the standard TWAIN Data Source Manager.  This dialog box cannot be altered, cannot be placed in a defined location on the screen, cannot change the font, cannot use foreign language strings within the dialog's controls, etc.  This is due to the lack of control any application has of the internal dialog template within the TWAIN Data Source Manager DLL's (TWAIN_32.DLL or TWAINDSM.DLL).  Whatever positioning that can be accomplished by this dialog is haphazard and not easily controlled.
+
+However, you **can** customize the "Select Source" dialog box by utilizing the custom dialog box resource defined in the DTWAIN DLL, and then utilize the `DTWAIN_SelectSource2()` function.  Since this dialog box is controlled by DTWAIN, customization is possible.
 
     #include "dtwain.h"
 
@@ -230,10 +246,14 @@ However, you can customize the "Select Source" dialog box by utilizing the dialo
         // initialize the DTWAIN DLL
         DTWAIN_SysInitialize();
         
-        // Show the "Select Source" with a custom title, 
-        // centered on the current monitor, sort the names, and always have it at the topmost window
-        DTWAIN_SOURCE Source = DTWAIN_SelectSource2A(NULL, "Custom Title", 0, 0,                      
-                DTWAIN_DLG_CENTER_CURRENT_MONITOR | DTWAIN_DLG_SORTNAMES | DTWAIN_DLG_TOPMOSTWINDOW);
+        // Show the "Select Source" centered on the current monitor, sort the names, and always have it at the topmost window
+        DTWAIN_SOURCE Source = DTWAIN_SelectSource2(NULL, // No parent window
+                                                    NULL, // Use the default title ("Select Source")
+                                                    0, 0,  // The x-position and y-position of the dialog (which will be ignored by the flags)                    
+                                                    DTWAIN_DLG_CENTER_CURRENT_MONITOR | // Center on the current monitor
+                                                    DTWAIN_DLG_SORTNAMES |              // Sort the names in the list box
+                                                    DTWAIN_DLG_TOPMOSTWINDOW |          // Ensure that the Select Source is the top-most window
+                                                    DTWAIN_DLG_HIGHLIGHTFIRST);         // Always highlight the first entry
                 
         if ( Source ) // Will be non-zero if a Source is selected by the user
             // Acquire to a BMP file
@@ -242,6 +262,44 @@ However, you can customize the "Select Source" dialog box by utilizing the dialo
         DTWAIN_SysDestroy();         
     }         
 
+This results in the following dialog box shown (the device list will depend on the TWAIN devices installed on your system):
+
+<img width="372" height="207" alt="image" src="https://github.com/user-attachments/assets/dd8f102b-66c2-4919-b998-7a9dc8828284" />
+
+
+Note that the dialog's font is slightly different than the "standard" version (more aesthetic and "modern"), the first TWAIN device is always highlighted, the names will be sorted, and the dialog box will be centered on the current monitor (this is all controlled by the flags in the call to `DTWAIN_SelectSource2`).  
+
+The x-position and y-position (in this case, {0,0}) is actually ignored due to the flags specifying to center the dialog on the current monitor.  If the flag did not specify positioning of the dialog, then the x,y values would be used to position the dialog on the screen (the x and/or y values can even be negative).
+
+The `DTWAIN_SelectSource2()` function also allows the TWAIN "Select Source" dialog box to use the currently loaded [language strings](https://github.com/dynarithmic/twain_library/tree/master/additional_language_resources) for the various aspects of the dialog box such as the "Select" and "Cancel" buttons.  
+
+An example of the Japanese "Select Source" is as follows:
+
+    #include "dtwain.h"
+
+    int main()
+    {
+        // initialize the DTWAIN DLL
+        DTWAIN_SysInitialize();
+
+        // Load the resource strings from twainresourcestrings_japanese.txt
+        DTWAIN_LoadCustomStringResourcesA("japanese");
+        
+        // Show the "Select Source" using the Japanese string resources, 
+        // centered on the current monitor, sort the names, and always have it at the topmost window
+        DTWAIN_SOURCE Source = DTWAIN_SelectSource2(NULL, NULL, 0, 0,                      
+                DTWAIN_DLG_CENTER_CURRENT_MONITOR | DTWAIN_DLG_SORTNAMES | DTWAIN_DLG_TOPMOSTWINDOW | DTWAIN_DLG_HIGHLIGHTFIRST);
+                
+        DTWAIN_SysDestroy();         
+    }         
+
+This results in the following dialog box shown (the device list will depend on the TWAIN devices installed on your system):
+
+<img width="374" height="212" alt="image" src="https://github.com/user-attachments/assets/3b969e72-99cd-4393-b1f4-5768498d2d99" />
+
+----
+
+### Selecting a TWAIN Source without showing the "Select Source" dialog box
 
 In addition to selecting a Source by using the "Select Source" dialog box, you can select a TWAIN Source by using the TWAIN Source's "Product Name", i.e. the name that is used within the dialog box.  
 
@@ -267,7 +325,9 @@ This effectively selects the TWAIN Source without the dialog box appearing.  The
 
 ----
 
-If you desire to acquire to an image in memory instead of an image file, that can be done also.  By default, a Windows-based TWAIN driver always returns a Device Independent Bitmap (DIB) as the memory image.    
+### Acquiring images from the device
+
+The first example above showed acquiring the image and saving the image to a BMP file.  If you want to acquire to an image in memory instead of an image file, that can be done also.  By default, a Windows-based TWAIN driver always returns a Device Independent Bitmap (DIB) as the memory image.    
 
     #include "dtwain.h"
     int main()
@@ -289,11 +349,12 @@ If you desire to acquire to an image in memory instead of an image file, that ca
         DTWAIN_SysDestroy();         
     }         
 
-The above assumes your application knows how to handle DIBs (they are basically BMP files).  Also note that the DTWAIN_GetAcquiredImage function takes three arguments.  The first is a "2 dimensional" array of images that were acquired, and the last two arguments denote the *acquisition number* and the *image number* in the acquisition (this technique is used to remember multipage acquisitions that occur without the user closing the device's user interface). 
+The above assumes your application knows how to handle DIBs (they are basically BMP files).  Also note that the `DTWAIN_GetAcquiredImage` function takes three arguments.  The first is a "2 dimensional" array of images that were acquired, and the last two arguments denote the *acquisition number* and the *image number* in the acquisition (this technique is used to remember multipage acquisitions that occur without the user closing the device's user interface). 
 
 ----
 
-In addition, you can acquire images without showing a user interface by simply specifying the "show user-interface" parameter to either TRUE (1), or FALSE (0).
+### Acquiring without showing the device's user interface
+Once the Source is selected, you can acquire images without showing the TWAIN driver's user interface by simply specifying the "show user-interface" parameter to either TRUE (1), or FALSE (0).
 
     DTWAIN_AcquireFileA(Source, "Test.bmp", DTWAIN_BMP, DTWAIN_USENATIVE | DTWAIN_USENAME, 
                         DTWAIN_PT_DEFAULT, DTWAIN_MAXACQUIRE, FALSE, TRUE, NULL);
@@ -307,7 +368,7 @@ or if it is the second example:
 
 ### What about setting device capabilities such as resolution, contrast, brightness, paper size, etc.?
 
-Setting and getting device capabilities is an integral part of using a TWAIN-enabled device.  This is easily done by using the generic capability functions such as **DTWAIN_EnumCapabilities**, **DTWAIN_GetCapValues** and **DTWAIN_SetCapValues**, or one of the functions that wrap the setting of a capability such as **DTWAIN_SetResolution**, **DTWAIN_SetBrightness**, etc.
+Setting and getting device capabilities is an integral part of using a TWAIN-enabled device.  This is easily done by using the generic capability functions such as `DTWAIN_EnumCapabilities`, `DTWAIN_GetCapValues` and `DTWAIN_SetCapValues`, or one of the functions that wrap the setting of a capability such as `DTWAIN_SetResolution`, `DTWAIN_SetBrightness`, etc.
 
 Here is an example of setting the ICAP_PIXELTYPE capability:
 

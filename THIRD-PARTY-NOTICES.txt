@@ -1,7 +1,7 @@
 DYNARITHMIC TWAIN LIBRARY (DTWAIN)
 THIRD-PARTY NOTICES
 
-DTWAIN 5.10.1
+DTWAIN 5.10.2
 
 DTWAIN's own source code is licensed under the Apache License, Version 2.0.
 The third-party components identified below are subject to their respective
@@ -44,7 +44,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-Boost C++ Libraries 1.91.0
+Boost C++ Libraries 1.93.0
 ========================================================================
 
 C++ library components.
@@ -104,7 +104,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ========================================================================
-IJG JPEG 9e
+IJG JPEG 9f
 ========================================================================
 
 JPEG image support.
