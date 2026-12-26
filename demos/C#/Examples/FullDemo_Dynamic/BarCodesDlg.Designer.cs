@@ -61,6 +61,7 @@ namespace TWAINDemo
             this.ClientSize = new System.Drawing.Size(521, 450);
             this.Controls.Add(this.OkButton);
             this.Controls.Add(this.txtBarCodes);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
             this.Name = "BarCodesDlg";
             this.Text = "Bar Codes Found";

@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY değer içermiyor
 1018 Geçersiz görüntü dosyası biçimi belirtildi
 1019 Geçersiz Dib sayfası
-1020 Kaynak şu anda görüntü alıyor
+1020 TWAIN oturumu sonlandırılamıyor. TWAIN kaynağı şu anda görüntü alıyor veya kullanıcı arayüzü etkin.
 1021 Geçersiz parametre iletildi
 1022 Geçersiz Aralık belirtildi: Üst/alt sınırları veya adım boyutunu kontrol edin
 1023 TWAIN kullanıcı arayüzü başlatılamadı. Cihaz hatası oluştu veya görüntü alımı için kullanıcı arayüzü gerekiyor.
@@ -83,7 +83,7 @@
 1066 Yinelenen kaynak kimliği bulundu
 1067 Kullanılamayan genişletilmiş görüntü bilgisi değeri
 1068 TWAIN Kaynağı tarafından döndürülen geçersiz bitmap (TWAINDSM 2.x)
-1069 Görüntü alınmadı.
+1069 Görüntü alınmadı.  Görüntü alma işlemi iptal edildi.
 1070 Görüntü yeniden örnekleme hatası
 1071 Bilinmeyen TWAIN Dönüş Kodu
 1072 Bilinmeyen TWAIN Durum Kodu
@@ -112,6 +112,8 @@
 1095 JPEG XL kitaplığı, DTWAIN DLL'sinin işlem adres alanında zaten yüklü.
 1096 Geçersiz bir dosya yolu belirtildi.
 1097 DTWAIN, dahili Windows bildirim mesajını kaydedemedi. TWAIN oturumu başlatılamadı.
+1098 Özel dil kaynağı şu anda kullanımda
+1099 Özel dil kaynağı yüklü değil
 1100 TWAIN Durum Kodu: İşlem tamamlanamadı. Yetersiz Bellek.
 1101 TWAIN Durum Kodu: Hata Yok
 1102 TWAIN Durum Kodu: Bilinmeyen hata nedeni
@@ -247,6 +249,11 @@
 2505 Geçersiz PDF Metin Öğesi
 2506 Özellik ayarlanamadı. Geçersiz değerler kullanıldı.
 2507 Mevcut durumda özellik müzakeresi yapılamıyor.
+2508 Özellik değerleri alınamadı.
+2509 Özel dil kaynak dosyası açılırken hata oluştu.
+2510 Görüntü sayfası kaydedilirken hata oluştu
+2511 Görüntü dosyası kaydedilirken hata oluştu
+2512 Barkod bulunamadı
 3000 Kaynak Seç
 3001 &Seç
 3002 &İptal
@@ -287,6 +294,12 @@
 10005 Kullanıcı penceresinin alt sınıflandırması kaldırılamadı
 10006 Cihaz türü ile TWAIN'in gerektirdiği tür eşleşmiyor.
 10007 Uyarı: Dosya sıkıştırma türü bilinmiyor veya seçilen görüntü türüyle eşleşmiyor.
+10008 Başarılı
+10009 Dil kaynağı başarıyla yüklendi
+10010 Bilgi
+10011 Görüntüler alındı
+10012 Boş sayfa atıldı
+10013 Başarısız
 9500 TWAIN Durum Kodu: Hata Yok
 9501 TWAIN Durum Kodu: Bilinmeyen hata nedeni
 9502 TWAIN Durum Kodu: İşlem tamamlanamadı. Yetersiz Bellek.

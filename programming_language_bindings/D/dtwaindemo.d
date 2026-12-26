@@ -45,7 +45,7 @@ void main()
 
     // Select a TWAIN source by using the enhanced 
     // TWAIN Select Source dialog (we can center it on the screen)
-    auto TwainSource = dll.DTWAIN_SelectSource2W(null, "This is a test", 0, 0, 
+    auto TwainSource = dll.DTWAIN_SelectSource2W(null, null, 0, 0, 
                                                         dll.DTWAIN_DLG_CENTER_SCREEN | 
                                                         dll.DTWAIN_DLG_SORTNAMES |
                                                         dll.DTWAIN_DLG_HIGHLIGHTFIRST);

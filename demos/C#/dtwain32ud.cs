@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -301,6 +301,14 @@ namespace Dynarithmic
         public const int DTWAIN_BIGTIFFG4MULTI = 11014;
         public const int DTWAIN_BIGTIFFJPEG = 11015;
         public const int DTWAIN_BIGTIFFJPEGMULTI = 11016;
+        public const int DTWAIN_TIFFCCITTRLE = 806;
+        public const int DTWAIN_TIFFCCITTRLEW = 807;
+        public const int DTWAIN_TIFFCCITTRLEMULTI = 909;
+        public const int DTWAIN_TIFFCCITTRLEWMULTI = 910;
+        public const int DTWAIN_BIGTIFFCCITTRLE = 11017;
+        public const int DTWAIN_BIGTIFFCCITTRLEMULTI = 11018;
+        public const int DTWAIN_BIGTIFFCCITTRLEW = 11019;
+        public const int DTWAIN_BIGTIFFCCITTRLEWMULTI = 11020;
         public const int DTWAIN_JPEGXR = 12000;
         public const int DTWAIN_SVG = 13000;
         public const int DTWAIN_SVGZ = 13001;
@@ -893,6 +901,8 @@ namespace Dynarithmic
         public const int DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
         public const int DTWAIN_ERR_INVALID_PATH = (-1096);
         public const int DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
+        public const int DTWAIN_ERR_LANGRESOURCEINUSE = (-1098);
+        public const int DTWAIN_ERR_LANGRESOURCENOTLOADED = (-1099);
         public const int TWAIN_ERR_LOW_MEMORY = (-1100);
         public const int TWAIN_ERR_FALSE_ALARM = (-1101);
         public const int TWAIN_ERR_BUMMER = (-1102);
@@ -1035,6 +1045,10 @@ namespace Dynarithmic
         public const int DTWAIN_ERR_SETCAP_FAILED = (-2506);
         public const int DTWAIN_ERR_CAP_INVALIDSTATE = (-2507);
         public const int DTWAIN_ERR_GETCAP_FAILED = (-2508);
+        public const int DTWAIN_ERR_LANGRESOURCE_FILEOPEN = (-2509);
+        public const int DTWAIN_ERR_IMAGEPAGESAVE = (-2510);
+        public const int DTWAIN_ERR_IMAGEFILESAVE = (-2511);
+        public const int DTWAIN_ERR_NOBARCODESFOUND = (-2512);
         public const int DTWAIN_DE_CHKAUTOCAPTURE = 1;
         public const int DTWAIN_DE_CHKBATTERY = 2;
         public const int DTWAIN_DE_CHKDEVICEONLINE = 4;
@@ -1838,6 +1852,12 @@ namespace Dynarithmic
         public const int DTWAIN_COMPONENT_JPEGXL = 1;
         public const int DTWAIN_COMPONENT_RESOURCES = 2;
         public const int DTWAIN_COMPONENT_TRANSYMOCR = 3;
+        public const int DTWAIN_RESOURCE_ERROR_TEXT = 3016;
+        public const int DTWAIN_RESOURCE_SUCCESS_TEXT = 10008;
+        public const int DTWAIN_RESOURCE_LANGRESOURCELOADED_TEXT = 10009;
+        public const int DTWAIN_RESOURCE_INFORMATION_TEXT = 10010;
+        public const int DTWAIN_RESOURCE_IMAGESACQUIRED_TEXT = 10011;
+        public const int DTWAIN_RESOURCE_BLANKPAGEDISCARDED_TEXT = 10012;
 
         public const string DTWAIN_LIBRARY = "dtwain32ud.dll";
 
@@ -3984,7 +4004,7 @@ namespace Dynarithmic
         public static extern int DTWAIN_IsTwainAvailableEx(System.IntPtr directories, int nMaxLen);
 
         [DllImport(DTWAIN_LIBRARY,  ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
-        public static extern int DTWAIN_IsTwainMsg(ref POINT pMsg);
+        public static extern int DTWAIN_IsTwainMsg(ref POINT lpMsg);
 
         [DllImport(DTWAIN_LIBRARY,  ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
         public static extern int DTWAIN_IsUIControllable(DTWAIN_SOURCE Source);
@@ -3999,10 +4019,10 @@ namespace Dynarithmic
         public static extern int DTWAIN_IsWindowMsgNotifyEnabled();
 
         [DllImport(DTWAIN_LIBRARY, CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
-        public static extern int DTWAIN_LoadCustomStringResources([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL);
+        public static extern int DTWAIN_LoadCustomStringResources([MarshalAs(UnmanagedType.LPTStr)] string sLanguage);
 
         [DllImport(DTWAIN_LIBRARY, CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
-        public static extern int DTWAIN_LoadCustomStringResourcesEx([MarshalAs(UnmanagedType.LPTStr)] string sLangDLL, int bClear);
+        public static extern int DTWAIN_LoadCustomStringResourcesEx([MarshalAs(UnmanagedType.LPTStr)] string sLanguage, int bClear);
 
         [DllImport(DTWAIN_LIBRARY,  ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
         public static extern int DTWAIN_LoadLanguageResource(int nLanguage);
@@ -4628,6 +4648,12 @@ namespace Dynarithmic
         [DllImport(DTWAIN_LIBRARY,  ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
         public static extern int DTWAIN_SetTwainDSM(int DSMType);
 
+        [DllImport(DTWAIN_LIBRARY,  ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        public static extern int DTWAIN_SetTwainDialogFont(System.IntPtr font);
+
+        [DllImport(DTWAIN_LIBRARY, CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        public static extern int DTWAIN_SetTwainDialogFontEx([MarshalAs(UnmanagedType.LPTStr)] string lpszFontName, int nPointSize, int nWeight, int bItalic);
+
         [DllImport(DTWAIN_LIBRARY, CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
         public static extern int DTWAIN_SetTwainLog(uint LogFlags, [MarshalAs(UnmanagedType.LPTStr)] string lpszLogFile);
 
@@ -4678,6 +4704,9 @@ namespace Dynarithmic
 
         [DllImport(DTWAIN_LIBRARY,  ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
         public static extern DTWAIN_ARRAY DTWAIN_TestGetCap(DTWAIN_SOURCE Source, int lCapability);
+
+        [DllImport(DTWAIN_LIBRARY, CharSet = CharSet.Unicode, ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
+        public static extern int DTWAIN_UnloadCustomStringResources([MarshalAs(UnmanagedType.LPTStr)] string sLanguage);
 
         [DllImport(DTWAIN_LIBRARY,  ExactSpelling = true, CallingConvention = CallingConvention.StdCall)]
         public static extern int DTWAIN_UnlockMemory(HANDLE h);

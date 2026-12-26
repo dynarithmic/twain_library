@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -177,6 +177,14 @@ const int DTWAIN_BIGTIFFG4 = 11013;
 const int DTWAIN_BIGTIFFG4MULTI = 11014;
 const int DTWAIN_BIGTIFFJPEG = 11015;
 const int DTWAIN_BIGTIFFJPEGMULTI = 11016;
+const int DTWAIN_TIFFCCITTRLE = 806;
+const int DTWAIN_TIFFCCITTRLEW = 807;
+const int DTWAIN_TIFFCCITTRLEMULTI = 909;
+const int DTWAIN_TIFFCCITTRLEWMULTI = 910;
+const int DTWAIN_BIGTIFFCCITTRLE = 11017;
+const int DTWAIN_BIGTIFFCCITTRLEMULTI = 11018;
+const int DTWAIN_BIGTIFFCCITTRLEW = 11019;
+const int DTWAIN_BIGTIFFCCITTRLEWMULTI = 11020;
 const int DTWAIN_JPEGXR = 12000;
 const int DTWAIN_SVG = 13000;
 const int DTWAIN_SVGZ = 13001;
@@ -769,6 +777,8 @@ const int DTWAIN_ERR_JXL_NOTAVAILABLE = (-1094);
 const int DTWAIN_ERR_JXL_ALREADYLOADED = (-1095);
 const int DTWAIN_ERR_INVALID_PATH = (-1096);
 const int DTWAIN_ERR_REGISTERWINDOWMESSAGE = (-1097);
+const int DTWAIN_ERR_LANGRESOURCEINUSE = (-1098);
+const int DTWAIN_ERR_LANGRESOURCENOTLOADED = (-1099);
 const int TWAIN_ERR_LOW_MEMORY = (-1100);
 const int TWAIN_ERR_FALSE_ALARM = (-1101);
 const int TWAIN_ERR_BUMMER = (-1102);
@@ -911,6 +921,10 @@ const int DTWAIN_ERR_INVALID_PDFTEXTELEMENT = (-2505);
 const int DTWAIN_ERR_SETCAP_FAILED = (-2506);
 const int DTWAIN_ERR_CAP_INVALIDSTATE = (-2507);
 const int DTWAIN_ERR_GETCAP_FAILED = (-2508);
+const int DTWAIN_ERR_LANGRESOURCE_FILEOPEN = (-2509);
+const int DTWAIN_ERR_IMAGEPAGESAVE = (-2510);
+const int DTWAIN_ERR_IMAGEFILESAVE = (-2511);
+const int DTWAIN_ERR_NOBARCODESFOUND = (-2512);
 const int DTWAIN_DE_CHKAUTOCAPTURE = 1;
 const int DTWAIN_DE_CHKBATTERY = 2;
 const int DTWAIN_DE_CHKDEVICEONLINE = 4;
@@ -1714,6 +1728,12 @@ const int DTWAIN_RESOURCE_COPYRIGHT = 9700;
 const int DTWAIN_COMPONENT_JPEGXL = 1;
 const int DTWAIN_COMPONENT_RESOURCES = 2;
 const int DTWAIN_COMPONENT_TRANSYMOCR = 3;
+const int DTWAIN_RESOURCE_ERROR_TEXT = 3016;
+const int DTWAIN_RESOURCE_SUCCESS_TEXT = 10008;
+const int DTWAIN_RESOURCE_LANGRESOURCELOADED_TEXT = 10009;
+const int DTWAIN_RESOURCE_INFORMATION_TEXT = 10010;
+const int DTWAIN_RESOURCE_IMAGESACQUIRED_TEXT = 10011;
+const int DTWAIN_RESOURCE_BLANKPAGEDISCARDED_TEXT = 10012;
 typedef DTWAIN_SOURCE = Pointer<Void>;
 typedef DTWAIN_BOOL = Int32;
 typedef BOOL = Int32;
@@ -4271,8 +4291,11 @@ typedef _SetThresholdStringDart = int Function(DTWAIN_SOURCE, DTWAIN_CCHARPTRTYP
 typedef _SetTwainDSMNative = DTWAIN_BOOL Function(LONG);
 typedef _SetTwainDSMDart = int Function(int);
 
-typedef _SetTwainDialogFontNative = LONG Function(HFONT);
+typedef _SetTwainDialogFontNative = DTWAIN_BOOL Function(HFONT);
 typedef _SetTwainDialogFontDart = int Function(HFONT);
+
+typedef _SetTwainDialogFontExNative = DTWAIN_BOOL Function(DTWAIN_CCHARPTRTYPE,LONG,LONG,BOOL);
+typedef _SetTwainDialogFontExDart = int Function(DTWAIN_CCHARPTRTYPE, int, int, int);
 
 typedef _SetTwainLogNative = DTWAIN_BOOL Function(DWORD,DTWAIN_CCHARPTRTYPE);
 typedef _SetTwainLogDart = int Function(int, DTWAIN_CCHARPTRTYPE);
@@ -4321,6 +4344,9 @@ typedef _SysInitializeNoBlockingExDart = DTWAIN_HANDLE Function(int);
 
 typedef _TestGetCapNative = DTWAIN_ARRAY Function(DTWAIN_SOURCE,LONG);
 typedef _TestGetCapDart = DTWAIN_ARRAY Function(DTWAIN_SOURCE, int);
+
+typedef _UnloadCustomStringResourcesNative = DTWAIN_BOOL Function(DTWAIN_CCHARPTRTYPE);
+typedef _UnloadCustomStringResourcesDart = int Function(DTWAIN_CCHARPTRTYPE);
 
 typedef _UnlockMemoryNative = DTWAIN_BOOL Function(HANDLE);
 typedef _UnlockMemoryDart = int Function(HANDLE);
@@ -5170,6 +5196,7 @@ class DTWAIN {
   late final _SetThresholdStringDart _setThresholdString;
   late final _SetTwainDSMDart _setTwainDSM;
   late final _SetTwainDialogFontDart _setTwainDialogFont;
+  late final _SetTwainDialogFontExDart _setTwainDialogFontEx;
   late final _SetTwainLogDart _setTwainLog;
   late final _SetTwainModeDart _setTwainMode;
   late final _SetXResolutionDart _setXResolution;
@@ -5186,6 +5213,7 @@ class DTWAIN {
   late final _SysInitializeNoBlockingDart _sysInitializeNoBlocking;
   late final _SysInitializeNoBlockingExDart _sysInitializeNoBlockingEx;
   late final _TestGetCapDart _testGetCap;
+  late final _UnloadCustomStringResourcesDart _unloadCustomStringResources;
   late final _UnlockMemoryDart _unlockMemory;
   late final _UnlockMemoryExDart _unlockMemoryEx;
   late final _UpdateCurrentAcquiredImageDart _updateCurrentAcquiredImage;
@@ -6050,6 +6078,7 @@ class DTWAIN {
   _setThresholdString = _dll.lookupFunction<_SetThresholdStringNative, _SetThresholdStringDart>('DTWAIN_SetThresholdString');
   _setTwainDSM = _dll.lookupFunction<_SetTwainDSMNative, _SetTwainDSMDart>('DTWAIN_SetTwainDSM');
   _setTwainDialogFont = _dll.lookupFunction<_SetTwainDialogFontNative, _SetTwainDialogFontDart>('DTWAIN_SetTwainDialogFont');
+  _setTwainDialogFontEx = _dll.lookupFunction<_SetTwainDialogFontExNative, _SetTwainDialogFontExDart>('DTWAIN_SetTwainDialogFontEx');
   _setTwainLog = _dll.lookupFunction<_SetTwainLogNative, _SetTwainLogDart>('DTWAIN_SetTwainLog');
   _setTwainMode = _dll.lookupFunction<_SetTwainModeNative, _SetTwainModeDart>('DTWAIN_SetTwainMode');
   _setXResolution = _dll.lookupFunction<_SetXResolutionNative, _SetXResolutionDart>('DTWAIN_SetXResolution');
@@ -6066,6 +6095,7 @@ class DTWAIN {
   _sysInitializeNoBlocking = _dll.lookupFunction<_SysInitializeNoBlockingNative, _SysInitializeNoBlockingDart>('DTWAIN_SysInitializeNoBlocking');
   _sysInitializeNoBlockingEx = _dll.lookupFunction<_SysInitializeNoBlockingExNative, _SysInitializeNoBlockingExDart>('DTWAIN_SysInitializeNoBlockingEx');
   _testGetCap = _dll.lookupFunction<_TestGetCapNative, _TestGetCapDart>('DTWAIN_TestGetCap');
+  _unloadCustomStringResources = _dll.lookupFunction<_UnloadCustomStringResourcesNative, _UnloadCustomStringResourcesDart>('DTWAIN_UnloadCustomStringResources');
   _unlockMemory = _dll.lookupFunction<_UnlockMemoryNative, _UnlockMemoryDart>('DTWAIN_UnlockMemory');
   _unlockMemoryEx = _dll.lookupFunction<_UnlockMemoryExNative, _UnlockMemoryExDart>('DTWAIN_UnlockMemoryEx');
   _updateCurrentAcquiredImage = _dll.lookupFunction<_UpdateCurrentAcquiredImageNative, _UpdateCurrentAcquiredImageDart>('DTWAIN_UpdateCurrentAcquiredImage');
@@ -9487,26 +9517,26 @@ class DTWAIN {
     return _isWindowMsgNotifyEnabled();  
   }  
   
-  int loadCustomStringResources(String? sLangDLL)  
+  int loadCustomStringResources(String? sLanguage)  
   {  
-    final Pointer<Utf16> sLangDLLPtr = sLangDLL == null ? nullptr : sLangDLL.toNativeUtf16();  
+    final Pointer<Utf16> sLanguagePtr = sLanguage == null ? nullptr : sLanguage.toNativeUtf16();  
     try {  
-      return _loadCustomStringResources(sLangDLLPtr);  
+      return _loadCustomStringResources(sLanguagePtr);  
     } finally {  
-        if (sLangDLLPtr != nullptr) {  
-          calloc.free(sLangDLLPtr);  
+        if (sLanguagePtr != nullptr) {  
+          calloc.free(sLanguagePtr);  
         }  
     }  
   }  
   
-  int loadCustomStringResourcesEx(String? sLangDLL, int bClear)  
+  int loadCustomStringResourcesEx(String? sLanguage, int bClear)  
   {  
-    final Pointer<Utf16> sLangDLLPtr = sLangDLL == null ? nullptr : sLangDLL.toNativeUtf16();  
+    final Pointer<Utf16> sLanguagePtr = sLanguage == null ? nullptr : sLanguage.toNativeUtf16();  
     try {  
-      return _loadCustomStringResourcesEx(sLangDLLPtr, bClear);  
+      return _loadCustomStringResourcesEx(sLanguagePtr, bClear);  
     } finally {  
-        if (sLangDLLPtr != nullptr) {  
-          calloc.free(sLangDLLPtr);  
+        if (sLanguagePtr != nullptr) {  
+          calloc.free(sLanguagePtr);  
         }  
     }  
   }  
@@ -10956,6 +10986,18 @@ class DTWAIN {
     return _setTwainDialogFont(font);  
   }  
   
+  int setTwainDialogFontEx(String? lpszFontName, int nPointSize, int nWeight, int bItalic)  
+  {  
+    final Pointer<Utf16> lpszFontNamePtr = lpszFontName == null ? nullptr : lpszFontName.toNativeUtf16();  
+    try {  
+      return _setTwainDialogFontEx(lpszFontNamePtr, nPointSize, nWeight, bItalic);  
+    } finally {  
+        if (lpszFontNamePtr != nullptr) {  
+          calloc.free(lpszFontNamePtr);  
+        }  
+    }  
+  }  
+  
   int setTwainLog(int LogFlags, String? lpszLogFile)  
   {  
     final Pointer<Utf16> lpszLogFilePtr = lpszLogFile == null ? nullptr : lpszLogFile.toNativeUtf16();  
@@ -11062,6 +11104,18 @@ class DTWAIN {
   DTWAIN_ARRAY testGetCap(DTWAIN_SOURCE Source, int lCapability)  
   {  
     return _testGetCap(Source, lCapability);  
+  }  
+  
+  int unloadCustomStringResources(String? sLanguage)  
+  {  
+    final Pointer<Utf16> sLanguagePtr = sLanguage == null ? nullptr : sLanguage.toNativeUtf16();  
+    try {  
+      return _unloadCustomStringResources(sLanguagePtr);  
+    } finally {  
+        if (sLanguagePtr != nullptr) {  
+          calloc.free(sLanguagePtr);  
+        }  
+    }  
   }  
   
   int unlockMemory(HANDLE h)  

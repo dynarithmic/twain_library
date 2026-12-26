@@ -1,6 +1,6 @@
 /*
 This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-Copyright (c) 2002-2026 Dynarithmic Software.
+Copyright (c) 2002-2027 Dynarithmic Software.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
@@ -498,6 +498,8 @@ namespace dynarithmic
             static constexpr value_type  tifflzw = DTWAIN_TIFFLZW;
             static constexpr value_type  tiffnocompress = DTWAIN_TIFFNONE;
             static constexpr value_type  tiffpackbits = DTWAIN_TIFFPACKBITS;
+            static constexpr value_type  tiffccittrle = DTWAIN_TIFFCCITTRLE;
+            static constexpr value_type  tiffccittrlew = DTWAIN_TIFFCCITTRLEW;
             static constexpr value_type  windowsicon = DTWAIN_ICO;
             static constexpr value_type  windowsvistaicon = DTWAIN_ICO_VISTA;
             static constexpr value_type  windowsiconresized = DTWAIN_ICO_RESIZED;
@@ -517,6 +519,8 @@ namespace dynarithmic
             static constexpr value_type  tifflzwmulti = DTWAIN_TIFFLZWMULTI;
             static constexpr value_type  tiffnocompressmulti = DTWAIN_TIFFNONEMULTI;
             static constexpr value_type  tiffpackbitsmulti = DTWAIN_TIFFPACKBITSMULTI;
+            static constexpr value_type  tiffccittrlemulti = DTWAIN_TIFFCCITTRLEMULTI;
+            static constexpr value_type  tiffccittrlewmulti = DTWAIN_TIFFCCITTRLEWMULTI;
             static constexpr value_type  textmulti = DTWAIN_TEXTMULTI;
             static constexpr value_type  jpegxr = DTWAIN_JPEGXR;
             static constexpr value_type  jpegxl = DTWAIN_JPEGXL;
@@ -534,6 +538,10 @@ namespace dynarithmic
             static constexpr value_type  bigtiffgroup4multi = DTWAIN_BIGTIFFG4MULTI;
             static constexpr value_type  bigtiffjpeg = DTWAIN_BIGTIFFJPEG;
             static constexpr value_type  bigtiffjpegmulti = DTWAIN_BIGTIFFJPEGMULTI;
+            static constexpr value_type  bigtiffccittrle = DTWAIN_BIGTIFFCCITTRLE;
+            static constexpr value_type  bigtiffccittrlew = DTWAIN_BIGTIFFCCITTRLEW;
+            static constexpr value_type  bigtiffccittrlemulti = DTWAIN_BIGTIFFCCITTRLEMULTI;
+            static constexpr value_type  bigtiffccittrlewmulti = DTWAIN_BIGTIFFCCITTRLEWMULTI;
             static constexpr value_type  bmp_source_mode = DTWAIN_FF_BMP;
             static constexpr value_type  tiff_source_mode = DTWAIN_FF_TIFF;
             static constexpr value_type  pict_source_mode = DTWAIN_FF_PICT;
@@ -1712,6 +1720,8 @@ namespace dynarithmic
                 filetype_value::tifflzw,
                 filetype_value::tiffnocompress,
                 filetype_value::tiffpackbits,
+                filetype_value::tiffccittrle,
+                filetype_value::tiffccittrlew,
                 filetype_value::windowsicon,
                 filetype_value::windowsiconresized,
                 filetype_value::windowsmetafile,
@@ -1723,7 +1733,9 @@ namespace dynarithmic
                 filetype_value::bigtiffdeflate,
                 filetype_value::bigtiffgroup3,
                 filetype_value::bigtiffgroup4,
-                filetype_value::bigtiffjpeg
+                filetype_value::bigtiffjpeg,
+                filetype_value::bigtiffccittrle,
+                filetype_value::bigtiffccittrlew
             };
 
             static constexpr filetype_value::value_type aMulti [] = 
@@ -1738,6 +1750,8 @@ namespace dynarithmic
                 filetype_value::tifflzwmulti, 
                 filetype_value::tiffnocompressmulti,
                 filetype_value::tiffpackbitsmulti,
+                filetype_value::tiffccittrlemulti,
+                filetype_value::tiffccittrlewmulti,
                 filetype_value::pdfmulti,
                 filetype_value::dcxmulti,
                 filetype_value::bigtifflzwmulti,
@@ -1746,7 +1760,9 @@ namespace dynarithmic
                 filetype_value::bigtiffdeflatemulti,
                 filetype_value::bigtiffgroup3multi,
                 filetype_value::bigtiffgroup4multi,
-                filetype_value::bigtiffjpegmulti
+                filetype_value::bigtiffjpegmulti,
+                filetype_value::bigtiffccittrlemulti,
+                filetype_value::bigtiffccittrlewmulti,
             };
 
             static constexpr bool is_multipage_type(filetype_value::value_type ft)
@@ -1783,6 +1799,17 @@ namespace dynarithmic
                     {filetype_value::tifflzw, DTWAIN_TIFFLZWMULTI},
                     {filetype_value::tiffnocompress, DTWAIN_TIFFNONEMULTI},
                     {filetype_value::tiffpackbits, DTWAIN_TIFFPACKBITSMULTI},
+                    {filetype_value::tiffccittrle, DTWAIN_TIFFCCITTRLEMULTI},
+                    {filetype_value::tiffccittrlew, DTWAIN_TIFFCCITTRLEWMULTI},
+                    {filetype_value::bigtifflzw, DTWAIN_BIGTIFFLZWMULTI},
+                    {filetype_value::bigtiffnocompress,  DTWAIN_BIGTIFFNONEMULTI},
+                    {filetype_value::bigtiffpackbits,  DTWAIN_BIGTIFFPACKBITSMULTI},
+                    {filetype_value::bigtiffdeflate,  DTWAIN_BIGTIFFDEFLATEMULTI},
+                    {filetype_value::bigtiffgroup3, DTWAIN_BIGTIFFG3MULTI},
+                    {filetype_value::bigtiffgroup4, DTWAIN_BIGTIFFG4MULTI},
+                    {filetype_value::bigtiffjpeg, DTWAIN_BIGTIFFJPEGMULTI},
+                    {filetype_value::bigtiffccittrle, DTWAIN_BIGTIFFCCITTRLEMULTI},
+                    {filetype_value::bigtiffccittrlew, DTWAIN_BIGTIFFCCITTRLEWMULTI},
                     {filetype_value::dcxmulti, DTWAIN_DCX},
                     {filetype_value::pdfmulti, DTWAIN_PDFMULTI},
                     {filetype_value::postscript1multi, DTWAIN_POSTSCRIPT1MULTI},
@@ -1795,13 +1822,17 @@ namespace dynarithmic
                     {filetype_value::tifflzwmulti, DTWAIN_TIFFLZWMULTI},
                     {filetype_value::tiffnocompressmulti, DTWAIN_TIFFNONEMULTI},
                     {filetype_value::tiffpackbitsmulti, DTWAIN_TIFFPACKBITSMULTI},
+                    {filetype_value::tiffccittrlemulti, DTWAIN_TIFFCCITTRLEMULTI},
+                    {filetype_value::tiffccittrlewmulti, DTWAIN_TIFFCCITTRLEWMULTI},
                     {filetype_value::bigtifflzwmulti, DTWAIN_BIGTIFFLZWMULTI},
                     {filetype_value::bigtiffnocompressmulti,  DTWAIN_BIGTIFFNONEMULTI},
                     {filetype_value::bigtiffpackbitsmulti,  DTWAIN_BIGTIFFPACKBITSMULTI},
                     {filetype_value::bigtiffdeflatemulti,  DTWAIN_BIGTIFFDEFLATEMULTI},
                     {filetype_value::bigtiffgroup3multi, DTWAIN_BIGTIFFG3MULTI},
                     {filetype_value::bigtiffgroup4multi, DTWAIN_BIGTIFFG4MULTI},
-                    {filetype_value::bigtiffjpegmulti, DTWAIN_BIGTIFFJPEGMULTI}
+                    {filetype_value::bigtiffjpegmulti, DTWAIN_BIGTIFFJPEGMULTI},
+                    {filetype_value::bigtiffccittrlemulti, DTWAIN_BIGTIFFCCITTRLEMULTI},
+                    {filetype_value::bigtiffccittrlewmulti, DTWAIN_BIGTIFFCCITTRLEWMULTI},
                     });
 
                 auto iter = multipage_map.find(ft);
@@ -1828,6 +1859,10 @@ namespace dynarithmic
                     {filetype_value::tiffgroup3multi,       filetype_value::bigtiffgroup3multi},     
                     {filetype_value::tiffgroup4multi,       filetype_value::bigtiffgroup4multi},     
                     {filetype_value::tiffjpegmulti,         filetype_value::bigtiffjpegmulti},       
+                    {filetype_value::tiffccittrle,          filetype_value::bigtiffccittrle},       
+                    {filetype_value::tiffccittrlew,         filetype_value::bigtiffccittrlew},       
+                    {filetype_value::tiffccittrlewmulti,    filetype_value::bigtiffccittrlemulti},       
+                    {filetype_value::tiffccittrlewmulti,    filetype_value::bigtiffccittrlewmulti},       
                 });
 
                 auto iter = bigtiff_map.find(ft);
@@ -1842,8 +1877,8 @@ namespace dynarithmic
                 #if __cplusplus >= 202002L
                 constexpr std::array<filetype_value::value_type, 61> supported_types =
                 #else    
-                constexpr filetype_value::value_type supported_types [] = 
-                #endif
+                constexpr filetype_value::value_type supported_types[] =
+#endif
                 {
                     filetype_value::bmp,
                     filetype_value::bmprle,
@@ -1854,6 +1889,7 @@ namespace dynarithmic
                     filetype_value::jpeg,
                     filetype_value::jpeg2k,
                     filetype_value::jpegxr,
+                    filetype_value::jpegxl,
                     filetype_value::pcx,
                     filetype_value::pdf,
                     filetype_value::png,
@@ -1892,6 +1928,10 @@ namespace dynarithmic
                     filetype_value::tifflzwmulti,
                     filetype_value::tiffnocompressmulti,
                     filetype_value::tiffpackbitsmulti,
+                    filetype_value::tiffccittrle,
+                    filetype_value::tiffccittrlemulti,
+                    filetype_value::tiffccittrlew,
+                    filetype_value::tiffccittrlewmulti,
                     filetype_value::bigtifflzw,
                     filetype_value::bigtifflzwmulti,
                     filetype_value::bigtiffnocompress,
@@ -1905,7 +1945,11 @@ namespace dynarithmic
                     filetype_value::bigtiffgroup4,
                     filetype_value::bigtiffgroup4multi,
                     filetype_value::bigtiffjpeg,
-                    filetype_value::bigtiffjpegmulti
+                    filetype_value::bigtiffjpegmulti,
+                    filetype_value::bigtiffccittrle,
+                    filetype_value::bigtiffccittrlemulti,
+                    filetype_value::bigtiffccittrlew,
+                    filetype_value::bigtiffccittrlewmulti,
                 };
                 #if __cplusplus >= 202002L
                 return std::find(supported_types.begin(), supported_types.end(), ft) != supported_types.end();

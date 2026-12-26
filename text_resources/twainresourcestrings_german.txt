@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY enthält keine Werte
 1018 Ungültiges Bilddateiformat angegeben
 1019 Ungültige DIB-Seite
-1020 Die Quelle erfasst gerade ein Bild
+1020 Die TWAIN-Sitzung kann nicht beendet werden. Die TWAIN-Quelle erfasst gerade Bilder oder die Benutzeroberfläche ist aktiv.
 1021 Ungültiger Parameter wurde angegeben
 1022 Ungültiger Bereich angegeben: Überprüfen Sie Ober- und Untergrenze oder Schrittweite
 1023 Die TWAIN-Benutzeroberfläche konnte nicht gestartet werden. Gerätefehler oder die Bilderfassung erfordert eine Benutzeroberfläche.
@@ -83,7 +83,7 @@
 1066 Doppelte Ressourcen-ID gefunden
 1067 Nicht verfügbarer Wert für erweiterte Bildinformationen
 1068 Die TWAIN-Quelle hat ein ungültiges Bitmap zurückgegeben (TWAINDSM 2.x)
-1069 Keine Bilder erfasst.
+1069 Keine Bilder erfasst.  Die Bilderfassung wurde abgebrochen.
 1070 Fehler bei der Neuberechnung der Bildauflösung (Resampling)
 1071 Unbekannter TWAIN-Rückgabecode
 1072 Unbekannter TWAIN-Bedingungscode
@@ -112,6 +112,8 @@
 1095 Die JPEG-XL-Bibliothek ist bereits im Prozessadressraum der DTWAIN-DLL geladen.
 1096 Ein ungültiger Dateipfad wurde angegeben.
 1097 DTWAIN konnte seine interne Windows-Benachrichtigungsnachricht nicht registrieren. Die TWAIN-Sitzung konnte nicht gestartet werden.
+1098 Die benutzerdefinierte Sprachressource wird derzeit verwendet
+1099 Die benutzerdefinierte Sprachressource ist nicht geladen
 
 1100 TWAIN-Bedingungscode: Vorgang konnte nicht abgeschlossen werden. Nicht genügend Speicher.
 1101 TWAIN-Bedingungscode: Kein Fehler
@@ -248,6 +250,11 @@
 2505 Ungültiges PDF-Text-Element
 2506 Fähigkeit wurde nicht gesetzt. Ungültige Werte wurden verwendet.
 2507 Fähigkeit kann im aktuellen Zustand nicht ausgehandelt werden.
+2508 Die Werte der Fähigkeit konnten nicht abgerufen werden.
+2509 Fehler beim Öffnen der benutzerdefinierten Sprachressourcendatei.
+2510 Fehler beim Speichern einer Bildseite
+2511 Fehler beim Speichern der Bilddatei
+2512 Keine Barcodes gefunden
 3000 Quelle auswählen
 3001 &Auswählen
 3002 A&bbrechen
@@ -288,6 +295,12 @@
 10005 Subclassing des Benutzerfensters konnte nicht aufgehoben werden
 10006 Gerätetyp und erforderlicher TWAIN-Typ stimmen nicht überein.
 10007 Warnung: Der Dateikompressionstyp ist unbekannt oder stimmt nicht mit dem gewählten Bildtyp überein.
+10008 Erfolg
+10009 Sprachressource erfolgreich geladen
+10010 Information
+10011 Bilder erfasst
+10012 Eine leere Seite wurde verworfen
+10013 Fehlschlag
 9500 TWAIN-Bedingungscode: Kein Fehler
 9501 TWAIN-Bedingungscode: Unbekannte Fehlerursache
 9502 TWAIN-Bedingungscode: Vorgang konnte nicht abgeschlossen werden. Nicht genügend Speicher.

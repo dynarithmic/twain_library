@@ -39,7 +39,7 @@
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(15, 25);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(57, 13);
+            this.label2.Size = new System.Drawing.Size(60, 13);
             this.label2.TabIndex = 0;
             this.label2.Text = "File Name:";
             // 
@@ -47,7 +47,7 @@
             // 
             this.edFileName.Location = new System.Drawing.Point(18, 42);
             this.edFileName.Name = "edFileName";
-            this.edFileName.Size = new System.Drawing.Size(223, 20);
+            this.edFileName.Size = new System.Drawing.Size(223, 22);
             this.edFileName.TabIndex = 2;
             // 
             // OKbutton
@@ -82,6 +82,7 @@
             this.Controls.Add(this.OKbutton);
             this.Controls.Add(this.edFileName);
             this.Controls.Add(this.label2);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Fixed3D;
             this.Name = "FileTypeDlg";
             this.Text = "File Name";

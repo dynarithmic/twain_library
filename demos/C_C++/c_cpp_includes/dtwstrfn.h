@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -88,10 +88,10 @@ DTWAIN_BOOL DLLENTRY_DEF DTWAIN_GetXResolutionStringA(DTWAIN_SOURCE Source, LPST
 DTWAIN_BOOL DLLENTRY_DEF DTWAIN_GetXResolutionStringW(DTWAIN_SOURCE Source, LPWSTR Resolution);
 DTWAIN_BOOL DLLENTRY_DEF DTWAIN_GetYResolutionStringA(DTWAIN_SOURCE Source, LPSTR Resolution);
 DTWAIN_BOOL DLLENTRY_DEF DTWAIN_GetYResolutionStringW(DTWAIN_SOURCE Source, LPWSTR Resolution);
-DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
-DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLangDLL);
-DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLangDLL, DTWAIN_BOOL bClear);
-DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLangDLL, DTWAIN_BOOL bClear);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesA(LPCSTR sLanguage);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLanguage);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLanguage, DTWAIN_BOOL bClear);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLanguage, DTWAIN_BOOL bClear);
 LONG        DLLENTRY_DEF DTWAIN_GetCurrentCustomResourceNameA(LPSTR lpszOut, LONG nMaxLen);
 LONG        DLLENTRY_DEF DTWAIN_GetCurrentCustomResourceNameW(LPWSTR lpszOut, LONG nMaxLen);
 DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LogMessageA(LPCSTR message);
@@ -343,7 +343,10 @@ LONG DLLENTRY_DEF DTWAIN_GetComponentPathA(LONG nComponent, LPSTR lpszOut, LONG 
 LONG DLLENTRY_DEF DTWAIN_GetComponentPathW(LONG nComponent, LPWSTR lpszOut, LONG nSize);
 DTWAIN_BOOL DLLENTRY_DEF DTWAIN_SetComponentPathA(LONG nComponent, LPCSTR szFilePath);
 DTWAIN_BOOL DLLENTRY_DEF DTWAIN_SetComponentPathW(LONG nComponent, LPCWSTR sFilePath);
-
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_UnloadCustomStringResourcesA(LPCSTR sLanguage);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_UnloadCustomStringResourcesW(LPCWSTR sLanguage);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_SetTwainDialogFontExA(LPCSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_SetTwainDialogFontExW(LPCWSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
 
 #ifdef DTWAIN_ANSIDLL
     #define DTWAIN_CHARPTRTYPE LPSTR
@@ -436,8 +439,8 @@ LONG        DLLENTRY_DEF DTWAIN_GetPDFType1FontName(LONG FontVal, DTWAIN_CHARPTR
 LONG DLLENTRY_DEF DTWAIN_GetExtCapFromName(DTWAIN_CCHARPTRTYPE szName);
 LONG DLLENTRY_DEF DTWAIN_GetExtNameFromCap( LONG nValue, DTWAIN_CHARPTRTYPE szValue, LONG nMaxLen );
 DTWAIN_BOOL DLLENTRY_DEF DTWAIN_SetFileSavePos(HWND hWndParent, DTWAIN_CCHARPTRTYPE szTitle, LONG xPos, LONG yPos, LONG nFlags);
-DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
-DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLanguage, DTWAIN_BOOL bClear);
 LONG DLLENTRY_DEF  DTWAIN_GetCurrentCustomResourceName(DTWAIN_CHARPTRTYPE lpszOut, LONG nMaxLen);
 
 DTWAIN_BOOL DLLENTRY_DEF DTWAIN_SetTempFileDirectory(DTWAIN_CCHARPTRTYPE szFilePath);
@@ -544,7 +547,8 @@ LONG DLLENTRY_DEF DTWAIN_GetAllSourceInfo(DTWAIN_SOURCE Source, DTWAIN_CHARPTRTY
 LONG DLLENTRY_DEF DTWAIN_GetAllSessionInfo(DTWAIN_CHARPTRTYPE lpszOut, LONG indentFactor, LONG nMaxLen);
 LONG DLLENTRY_DEF DTWAIN_GetComponentPath(LONG nComponent, DTWAIN_CHARPTRTYPE lpszOut, LONG nSize);
 DTWAIN_BOOL DLLENTRY_DEF DTWAIN_SetComponentPath(LONG nComponent, DTWAIN_CCHARPTRTYPE sFilePath);
-
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_UnloadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+DTWAIN_BOOL DLLENTRY_DEF DTWAIN_SetTwainDialogFontEx(DTWAIN_CCHARPTRTYPE lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
 #ifdef __cplusplus
 }
 #endif

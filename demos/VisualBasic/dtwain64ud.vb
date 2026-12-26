@@ -1,6 +1,6 @@
 REM
 REM This file is part of the Dynarithmic TWAIN Library (DTWAIN).                          
-REM Copyright (c) 2002-2026 Dynarithmic Software.                                         
+REM Copyright (c) 2002-2027 Dynarithmic Software.                                         
 REM                                                                                       
 REM Licensed under the Apache License, Version 2.0 (the "License");                       
 REM you may not use this file except in compliance with the License.                      
@@ -25,6 +25,7 @@ Imports System.Runtime.InteropServices
 Imports System.Text
 
 Class DTWAINAPI
+    <StructLayout(LayoutKind.Sequential)>
     Structure DTWAIN_POINTAPI
         Dim x As Integer
         Dim y As Integer
@@ -32,12 +33,13 @@ Class DTWAINAPI
 
     <StructLayout(LayoutKind.Sequential, Pack:=8)>
     Structure WinMsg
-        Dim hwnd As Integer
-        Dim message As Integer
-        Dim wParam As Integer
-        Dim lParam As Integer
-        Dim time As Integer
+        Dim hwnd As IntPtr
+        Dim message As UInteger
+        Dim wParam As UIntPtr
+        Dim lParam As IntPtr
+        Dim time As UInteger
         Dim pt As DTWAIN_POINTAPI
+        Dim lPrivate As UInteger
     End Structure
 
     <StructLayout(LayoutKind.Sequential, Pack:=2)>
@@ -69,29 +71,33 @@ Class DTWAINAPI
         Dim ProductName As String
     End Structure
 
-    <StructLayout(LayoutKind.Sequential, CharSet:=CharSet.Auto)>
+
+    <StructLayout(LayoutKind.Sequential,CharSet:=CharSet.Unicode, Pack:=8)>
     Structure OPENFILENAME
-        Dim lStructSize As Long
-        Dim hwndOwner As Long
-        Dim hInstance As Long
+        Dim lStructSize As UInteger
+        Dim hwndOwner As IntPtr
+        Dim hInstance As IntPtr
         Dim lpstrFilter As String
-        Dim lpstrCustomFilter As String
-        Dim nMaxCustFilter As Long
-        Dim nFilterIndex As Long
-        Dim lpstrFile As String
-        Dim nMaxFile As Long
-        Dim lpstrFileTitle As String
-        Dim nMaxFileTitle As Long
+        Dim lpstrCustomFilter As IntPtr
+        Dim nMaxCustFilter As UInteger
+        Dim nFilterIndex As UInteger
+        Dim lpstrFile As IntPtr
+        Dim nMaxFile As UInteger
+        Dim lpstrFileTitle As IntPtr
+        Dim nMaxFileTitle As UInteger
         Dim lpstrInitialDir As String
         Dim lpstrTitle As String
-        Dim flags As Long
-        Dim nFileOffset As Integer
-        Dim nFileExtension As Integer
+        Dim flags As UInteger
+        Dim nFileOffset As UShort
+        Dim nFileExtension As UShort
         Dim lpstrDefExt As String
-        Dim lCustData As Long
-        Dim lpfnHook As Long
-        Dim lpTemplateName As String
-    End Structure
+        Dim lCustData As IntPtr
+        Dim lpfnHook As IntPtr
+        Dim lpTemplateName As IntPtr
+        Dim pvReserved As IntPtr
+        Dim dwReserved As UInteger
+        Dim FlagsEx As UInteger
+   End Structure
 
     Public Const DTWAIN_FF_TIFF As Integer = 0
     Public Const DTWAIN_FF_PICT As Integer = 1
@@ -247,6 +253,14 @@ Class DTWAINAPI
     Public Const DTWAIN_BIGTIFFG4MULTI As Integer = 11014
     Public Const DTWAIN_BIGTIFFJPEG As Integer = 11015
     Public Const DTWAIN_BIGTIFFJPEGMULTI As Integer = 11016
+    Public Const DTWAIN_TIFFCCITTRLE As Integer = 806
+    Public Const DTWAIN_TIFFCCITTRLEW As Integer = 807
+    Public Const DTWAIN_TIFFCCITTRLEMULTI As Integer = 909
+    Public Const DTWAIN_TIFFCCITTRLEWMULTI As Integer = 910
+    Public Const DTWAIN_BIGTIFFCCITTRLE As Integer = 11017
+    Public Const DTWAIN_BIGTIFFCCITTRLEMULTI As Integer = 11018
+    Public Const DTWAIN_BIGTIFFCCITTRLEW As Integer = 11019
+    Public Const DTWAIN_BIGTIFFCCITTRLEWMULTI As Integer = 11020
     Public Const DTWAIN_JPEGXR As Integer = 12000
     Public Const DTWAIN_SVG As Integer = 13000
     Public Const DTWAIN_SVGZ As Integer = 13001
@@ -839,6 +853,8 @@ Class DTWAINAPI
     Public Const DTWAIN_ERR_JXL_ALREADYLOADED As Integer = (-1095)
     Public Const DTWAIN_ERR_INVALID_PATH As Integer = (-1096)
     Public Const DTWAIN_ERR_REGISTERWINDOWMESSAGE As Integer = (-1097)
+    Public Const DTWAIN_ERR_LANGRESOURCEINUSE As Integer = (-1098)
+    Public Const DTWAIN_ERR_LANGRESOURCENOTLOADED As Integer = (-1099)
     Public Const TWAIN_ERR_LOW_MEMORY As Integer = (-1100)
     Public Const TWAIN_ERR_FALSE_ALARM As Integer = (-1101)
     Public Const TWAIN_ERR_BUMMER As Integer = (-1102)
@@ -981,6 +997,10 @@ Class DTWAINAPI
     Public Const DTWAIN_ERR_SETCAP_FAILED As Integer = (-2506)
     Public Const DTWAIN_ERR_CAP_INVALIDSTATE As Integer = (-2507)
     Public Const DTWAIN_ERR_GETCAP_FAILED As Integer = (-2508)
+    Public Const DTWAIN_ERR_LANGRESOURCE_FILEOPEN As Integer = (-2509)
+    Public Const DTWAIN_ERR_IMAGEPAGESAVE As Integer = (-2510)
+    Public Const DTWAIN_ERR_IMAGEFILESAVE As Integer = (-2511)
+    Public Const DTWAIN_ERR_NOBARCODESFOUND As Integer = (-2512)
     Public Const DTWAIN_DE_CHKAUTOCAPTURE As Integer = 1
     Public Const DTWAIN_DE_CHKBATTERY As Integer = 2
     Public Const DTWAIN_DE_CHKDEVICEONLINE As Integer = 4
@@ -1784,6 +1804,12 @@ Class DTWAINAPI
     Public Const DTWAIN_COMPONENT_JPEGXL As Integer = 1
     Public Const DTWAIN_COMPONENT_RESOURCES As Integer = 2
     Public Const DTWAIN_COMPONENT_TRANSYMOCR As Integer = 3
+    Public Const DTWAIN_RESOURCE_ERROR_TEXT As Integer = 3016
+    Public Const DTWAIN_RESOURCE_SUCCESS_TEXT As Integer = 10008
+    Public Const DTWAIN_RESOURCE_LANGRESOURCELOADED_TEXT As Integer = 10009
+    Public Const DTWAIN_RESOURCE_INFORMATION_TEXT As Integer = 10010
+    Public Const DTWAIN_RESOURCE_IMAGESACQUIRED_TEXT As Integer = 10011
+    Public Const DTWAIN_RESOURCE_BLANKPAGEDISCARDED_TEXT As Integer = 10012
 
     Public Delegate Function DTwainCallback(WParam As IntPtr, LParam As IntPtr, UserData As IntPtr) As IntPtr
     Public Delegate Function DTwainCallback64(WParam As IntPtr, LParam As IntPtr, UserData As IntPtr) As IntPtr
@@ -2438,13 +2464,13 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_IsThumbnailSupported Lib "dtwain64ud.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsTwainAvailable Lib "dtwain64ud.dll" () As Integer
     Public Declare Unicode Function DTWAIN_IsTwainAvailableEx Lib "dtwain64ud.dll" (<MarshalAs(UnmanagedType.LPTStr)> directories As StringBuilder, nMaxLen As Integer) As Integer
-    Public Declare Function DTWAIN_IsTwainMsg Lib "dtwain64ud.dll" (ByRef pMsg As WinMsg) As Integer
+    Public Declare Function DTWAIN_IsTwainMsg Lib "dtwain64ud.dll" (ByRef lpMsg As WinMsg) As Integer
     Public Declare Function DTWAIN_IsUIControllable Lib "dtwain64ud.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsUIEnabled Lib "dtwain64ud.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsUIOnlySupported Lib "dtwain64ud.dll" (Source As System.IntPtr) As Integer
     Public Declare Function DTWAIN_IsWindowMsgNotifyEnabled Lib "dtwain64ud.dll" () As Integer
-    Public Declare Unicode Function DTWAIN_LoadCustomStringResources Lib "dtwain64ud.dll" (sLangDLL As String) As Integer
-    Public Declare Unicode Function DTWAIN_LoadCustomStringResourcesEx Lib "dtwain64ud.dll" (sLangDLL As String, bClear As Integer) As Integer
+    Public Declare Unicode Function DTWAIN_LoadCustomStringResources Lib "dtwain64ud.dll" (sLanguage As String) As Integer
+    Public Declare Unicode Function DTWAIN_LoadCustomStringResourcesEx Lib "dtwain64ud.dll" (sLanguage As String, bClear As Integer) As Integer
     Public Declare Function DTWAIN_LoadLanguageResource Lib "dtwain64ud.dll" (nLanguage As Integer) As Integer
     Public Declare Function DTWAIN_LockMemory Lib "dtwain64ud.dll" (h As System.IntPtr) As System.IntPtr
     Public Declare Function DTWAIN_LockMemoryEx Lib "dtwain64ud.dll" (h As System.IntPtr) As System.IntPtr
@@ -2649,6 +2675,8 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_SetThreshold Lib "dtwain64ud.dll" (Source As System.IntPtr, Threshold As System.Double, bSetBithDepthReduction As Integer) As Integer
     Public Declare Unicode Function DTWAIN_SetThresholdString Lib "dtwain64ud.dll" (Source As System.IntPtr, Threshold As String, bSetBitDepthReduction As Integer) As Integer
     Public Declare Function DTWAIN_SetTwainDSM Lib "dtwain64ud.dll" (DSMType As Integer) As Integer
+    Public Declare Function DTWAIN_SetTwainDialogFont Lib "dtwain64ud.dll" (font As System.IntPtr) As Integer
+    Public Declare Unicode Function DTWAIN_SetTwainDialogFontEx Lib "dtwain64ud.dll" (lpszFontName As String, nPointSize As Integer, nWeight As Integer, bItalic As Integer) As Integer
     Public Declare Unicode Function DTWAIN_SetTwainLog Lib "dtwain64ud.dll" (LogFlags As UInteger, lpszLogFile As String) As Integer
     Public Declare Function DTWAIN_SetTwainMode Lib "dtwain64ud.dll" (lAcquireMode As Integer) As Integer
     Public Declare Function DTWAIN_SetUpdateDibProc Lib "dtwain64ud.dll" (DibProc As DTwainDIBUpdateProc) As DTwainDIBUpdateProc
@@ -2666,6 +2694,7 @@ Class DTWAINAPI
     Public Declare Function DTWAIN_SysInitializeNoBlocking Lib "dtwain64ud.dll" () As System.IntPtr
     Public Declare Function DTWAIN_SysInitializeNoBlockingEx Lib "dtwain64ud.dll" (bCreateLogFile As Integer) As System.IntPtr
     Public Declare Function DTWAIN_TestGetCap Lib "dtwain64ud.dll" (Source As System.IntPtr, lCapability As Integer) As System.IntPtr
+    Public Declare Unicode Function DTWAIN_UnloadCustomStringResources Lib "dtwain64ud.dll" (sLanguage As String) As Integer
     Public Declare Function DTWAIN_UnlockMemory Lib "dtwain64ud.dll" (h As System.IntPtr) As Integer
     Public Declare Function DTWAIN_UnlockMemoryEx Lib "dtwain64ud.dll" (h As System.IntPtr) As Integer
     Public Declare Function DTWAIN_UpdateCurrentAcquiredImage Lib "dtwain64ud.dll" (Source As System.IntPtr, hNewDib As System.IntPtr) As Integer

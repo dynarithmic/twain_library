@@ -1,7 +1,7 @@
 --  dtwain.lua
 -- 
 --  This file is part of the Dynarithmic TWAIN Library (DTWAIN).                          
---  Copyright (c) 2002-2026 Dynarithmic Software.                                         
+--  Copyright (c) 2002-2027 Dynarithmic Software.                                         
 --                                                                                        
 --  Licensed under the Apache License, Version 2.0 (the "License");                       
 --  you may not use this file except in compliance with the License.                      
@@ -916,12 +916,12 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLangDLL);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLanguage);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLanguage);
         DTWAIN_BOOL DTWAIN_LoadLanguageResource(LONG nLanguage);
         DTWAIN_MEMORY_PTR DTWAIN_LockMemory(HANDLE h);
         DTWAIN_MEMORY_PTR DTWAIN_LockMemoryEx(HANDLE h);
@@ -1236,6 +1236,10 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetThresholdStringA(DTWAIN_SOURCE Source, LPCSTR Threshold, DTWAIN_BOOL bSetBitDepthReduction);
         DTWAIN_BOOL DTWAIN_SetThresholdStringW(DTWAIN_SOURCE Source, LPCWSTR Threshold, DTWAIN_BOOL bSetBitDepthReduction);
         DTWAIN_BOOL DTWAIN_SetTwainDSM(LONG DSMType);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFont(void * font);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontEx(DTWAIN_CCHARPTRTYPE lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontExA(LPCSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontExW(LPCWSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
         DTWAIN_BOOL DTWAIN_SetTwainLog(DWORD LogFlags, DTWAIN_CCHARPTRTYPE lpszLogFile);
         DTWAIN_BOOL DTWAIN_SetTwainLogA(DWORD LogFlags, LPCSTR lpszLogFile);
         DTWAIN_BOOL DTWAIN_SetTwainLogW(DWORD LogFlags, LPCWSTR lpszLogFile);
@@ -1261,6 +1265,9 @@ function load32bitAnsi(DLLToLoad)
         DTWAIN_HANDLE DTWAIN_SysInitializeNoBlocking();
         DTWAIN_HANDLE DTWAIN_SysInitializeNoBlockingEx(DTWAIN_BOOL bCreateLogFile);
         DTWAIN_ARRAY DTWAIN_TestGetCap(DTWAIN_SOURCE Source, LONG lCapability);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResourcesA(LPCSTR sLanguage);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResourcesW(LPCWSTR sLanguage);
         DTWAIN_BOOL DTWAIN_UnlockMemory(HANDLE h);
         DTWAIN_BOOL DTWAIN_UnlockMemoryEx(HANDLE h);
         DTWAIN_BOOL DTWAIN_UpdateCurrentAcquiredImage(DTWAIN_SOURCE Source, HANDLE hNewDib);
@@ -2164,12 +2171,12 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLangDLL);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLanguage);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLanguage);
         DTWAIN_BOOL DTWAIN_LoadLanguageResource(LONG nLanguage);
         DTWAIN_MEMORY_PTR DTWAIN_LockMemory(HANDLE h);
         DTWAIN_MEMORY_PTR DTWAIN_LockMemoryEx(HANDLE h);
@@ -2484,6 +2491,10 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetThresholdStringA(DTWAIN_SOURCE Source, LPCSTR Threshold, DTWAIN_BOOL bSetBitDepthReduction);
         DTWAIN_BOOL DTWAIN_SetThresholdStringW(DTWAIN_SOURCE Source, LPCWSTR Threshold, DTWAIN_BOOL bSetBitDepthReduction);
         DTWAIN_BOOL DTWAIN_SetTwainDSM(LONG DSMType);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFont(void * font);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontEx(DTWAIN_CCHARPTRTYPE lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontExA(LPCSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontExW(LPCWSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
         DTWAIN_BOOL DTWAIN_SetTwainLog(DWORD LogFlags, DTWAIN_CCHARPTRTYPE lpszLogFile);
         DTWAIN_BOOL DTWAIN_SetTwainLogA(DWORD LogFlags, LPCSTR lpszLogFile);
         DTWAIN_BOOL DTWAIN_SetTwainLogW(DWORD LogFlags, LPCWSTR lpszLogFile);
@@ -2509,6 +2520,9 @@ function load32bitUnicode(DLLToLoad)
         DTWAIN_HANDLE DTWAIN_SysInitializeNoBlocking();
         DTWAIN_HANDLE DTWAIN_SysInitializeNoBlockingEx(DTWAIN_BOOL bCreateLogFile);
         DTWAIN_ARRAY DTWAIN_TestGetCap(DTWAIN_SOURCE Source, LONG lCapability);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResourcesA(LPCSTR sLanguage);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResourcesW(LPCWSTR sLanguage);
         DTWAIN_BOOL DTWAIN_UnlockMemory(HANDLE h);
         DTWAIN_BOOL DTWAIN_UnlockMemoryEx(HANDLE h);
         DTWAIN_BOOL DTWAIN_UpdateCurrentAcquiredImage(DTWAIN_SOURCE Source, HANDLE hNewDib);
@@ -3412,12 +3426,12 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLangDLL);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLanguage);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLanguage);
         DTWAIN_BOOL DTWAIN_LoadLanguageResource(LONG nLanguage);
         DTWAIN_MEMORY_PTR DTWAIN_LockMemory(HANDLE h);
         DTWAIN_MEMORY_PTR DTWAIN_LockMemoryEx(HANDLE h);
@@ -3732,6 +3746,10 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetThresholdStringA(DTWAIN_SOURCE Source, LPCSTR Threshold, DTWAIN_BOOL bSetBitDepthReduction);
         DTWAIN_BOOL DTWAIN_SetThresholdStringW(DTWAIN_SOURCE Source, LPCWSTR Threshold, DTWAIN_BOOL bSetBitDepthReduction);
         DTWAIN_BOOL DTWAIN_SetTwainDSM(LONG DSMType);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFont(void * font);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontEx(DTWAIN_CCHARPTRTYPE lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontExA(LPCSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontExW(LPCWSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
         DTWAIN_BOOL DTWAIN_SetTwainLog(DWORD LogFlags, DTWAIN_CCHARPTRTYPE lpszLogFile);
         DTWAIN_BOOL DTWAIN_SetTwainLogA(DWORD LogFlags, LPCSTR lpszLogFile);
         DTWAIN_BOOL DTWAIN_SetTwainLogW(DWORD LogFlags, LPCWSTR lpszLogFile);
@@ -3757,6 +3775,9 @@ function load64bitAnsi(DLLToLoad)
         DTWAIN_HANDLE DTWAIN_SysInitializeNoBlocking();
         DTWAIN_HANDLE DTWAIN_SysInitializeNoBlockingEx(DTWAIN_BOOL bCreateLogFile);
         DTWAIN_ARRAY DTWAIN_TestGetCap(DTWAIN_SOURCE Source, LONG lCapability);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResourcesA(LPCSTR sLanguage);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResourcesW(LPCWSTR sLanguage);
         DTWAIN_BOOL DTWAIN_UnlockMemory(HANDLE h);
         DTWAIN_BOOL DTWAIN_UnlockMemoryEx(HANDLE h);
         DTWAIN_BOOL DTWAIN_UpdateCurrentAcquiredImage(DTWAIN_SOURCE Source, HANDLE hNewDib);
@@ -4660,12 +4681,12 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_IsUIEnabled(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsUIOnlySupported(DTWAIN_SOURCE Source);
         DTWAIN_BOOL DTWAIN_IsWindowMsgNotifyEnabled();
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLangDLL);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLangDLL);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLangDLL, DTWAIN_BOOL bClear);
-        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLangDLL);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesA(LPCSTR sLanguage);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesEx(DTWAIN_CCHARPTRTYPE sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExA(LPCSTR sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesExW(LPCWSTR sLanguage, DTWAIN_BOOL bClear);
+        DTWAIN_BOOL DTWAIN_LoadCustomStringResourcesW(LPCWSTR sLanguage);
         DTWAIN_BOOL DTWAIN_LoadLanguageResource(LONG nLanguage);
         DTWAIN_MEMORY_PTR DTWAIN_LockMemory(HANDLE h);
         DTWAIN_MEMORY_PTR DTWAIN_LockMemoryEx(HANDLE h);
@@ -4980,6 +5001,10 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_BOOL DTWAIN_SetThresholdStringA(DTWAIN_SOURCE Source, LPCSTR Threshold, DTWAIN_BOOL bSetBitDepthReduction);
         DTWAIN_BOOL DTWAIN_SetThresholdStringW(DTWAIN_SOURCE Source, LPCWSTR Threshold, DTWAIN_BOOL bSetBitDepthReduction);
         DTWAIN_BOOL DTWAIN_SetTwainDSM(LONG DSMType);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFont(void * font);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontEx(DTWAIN_CCHARPTRTYPE lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontExA(LPCSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
+        DTWAIN_BOOL DTWAIN_SetTwainDialogFontExW(LPCWSTR lpszFontName, LONG nPointSize, LONG nWeight, BOOL bItalic);
         DTWAIN_BOOL DTWAIN_SetTwainLog(DWORD LogFlags, DTWAIN_CCHARPTRTYPE lpszLogFile);
         DTWAIN_BOOL DTWAIN_SetTwainLogA(DWORD LogFlags, LPCSTR lpszLogFile);
         DTWAIN_BOOL DTWAIN_SetTwainLogW(DWORD LogFlags, LPCWSTR lpszLogFile);
@@ -5005,6 +5030,9 @@ function load64bitUnicode(DLLToLoad)
         DTWAIN_HANDLE DTWAIN_SysInitializeNoBlocking();
         DTWAIN_HANDLE DTWAIN_SysInitializeNoBlockingEx(DTWAIN_BOOL bCreateLogFile);
         DTWAIN_ARRAY DTWAIN_TestGetCap(DTWAIN_SOURCE Source, LONG lCapability);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResources(DTWAIN_CCHARPTRTYPE sLanguage);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResourcesA(LPCSTR sLanguage);
+        DTWAIN_BOOL DTWAIN_UnloadCustomStringResourcesW(LPCWSTR sLanguage);
         DTWAIN_BOOL DTWAIN_UnlockMemory(HANDLE h);
         DTWAIN_BOOL DTWAIN_UnlockMemoryEx(HANDLE h);
         DTWAIN_BOOL DTWAIN_UpdateCurrentAcquiredImage(DTWAIN_SOURCE Source, HANDLE hNewDib);

@@ -72,6 +72,10 @@ Public Class VB_FullDemo
     Friend WithEvents TEXTOCR As MenuItem
     Friend WithEvents MenuItem12 As MenuItem
     Friend WithEvents GeneralOptions As MenuItem
+    Friend WithEvents BigTIFF_CCITTRLE As MenuItem
+    Friend WithEvents BigTIFF_CCITTRLEW As MenuItem
+    Friend WithEvents Tiff_CCITTRLE As MenuItem
+    Friend WithEvents Tiff_CCITTRLEW As MenuItem
     Public Shared stamp_pdf As Boolean = True
     
     Public Sub New()
@@ -273,8 +277,12 @@ Public Class VB_FullDemo
         Me.menuTraditionalChinese = New System.Windows.Forms.MenuItem()
         Me.menuCustomLanguage = New System.Windows.Forms.MenuItem()
         Me.MenuItem2 = New System.Windows.Forms.MenuItem()
-        Me.DTWAINVersion = New System.Windows.Forms.MenuItem()
         Me.GeneralOptions = New System.Windows.Forms.MenuItem()
+        Me.DTWAINVersion = New System.Windows.Forms.MenuItem()
+        Me.BigTIFF_CCITTRLE = New System.Windows.Forms.MenuItem()
+        Me.BigTIFF_CCITTRLEW = New System.Windows.Forms.MenuItem()
+        Me.Tiff_CCITTRLE = New System.Windows.Forms.MenuItem()
+        Me.Tiff_CCITTRLEW = New System.Windows.Forms.MenuItem()
         Me.SuspendLayout
         '
         'MainMenu1
@@ -357,7 +365,7 @@ Public Class VB_FullDemo
         'MenuItem4
         '
         Me.MenuItem4.Index = 0
-        Me.MenuItem4.MenuItems.AddRange(New System.Windows.Forms.MenuItem() {Me.BigTiff_NoCompression, Me.BigTiff_Group3, Me.BigTiff_Group4, Me.BigTIFF_Flate, Me.BigTIFF_JPEG, Me.BigTIFF_LZW, Me.BigTIFF_Packbits})
+        Me.MenuItem4.MenuItems.AddRange(New System.Windows.Forms.MenuItem() {Me.BigTiff_NoCompression, Me.BigTiff_Group3, Me.BigTiff_Group4, Me.BigTIFF_Flate, Me.BigTIFF_JPEG, Me.BigTIFF_LZW, Me.BigTIFF_Packbits, Me.BigTIFF_CCITTRLE, Me.BigTIFF_CCITTRLEW})
         Me.MenuItem4.Text = "BigTIFF"
         '
         'BigTiff_NoCompression
@@ -544,7 +552,7 @@ Public Class VB_FullDemo
         'MenuItem8
         '
         Me.MenuItem8.Index = 24
-        Me.MenuItem8.MenuItems.AddRange(New System.Windows.Forms.MenuItem() {Me.Tiff_NoCompression, Me.Tiff_Group3, Me.Tiff_Group4, Me.Tiff_Flate, Me.Tiff_JPEG, Me.Tiff_LZW, Me.Tiff_Packbits})
+        Me.MenuItem8.MenuItems.AddRange(New System.Windows.Forms.MenuItem() {Me.Tiff_NoCompression, Me.Tiff_Group3, Me.Tiff_Group4, Me.Tiff_Flate, Me.Tiff_JPEG, Me.Tiff_LZW, Me.Tiff_Packbits, Me.Tiff_CCITTRLE, Me.Tiff_CCITTRLEW})
         Me.MenuItem8.Text = "TIFF"
         '
         'Tiff_NoCompression
@@ -833,15 +841,25 @@ Public Class VB_FullDemo
         Me.MenuItem2.MenuItems.AddRange(New System.Windows.Forms.MenuItem() {Me.GeneralOptions, Me.DTWAINVersion})
         Me.MenuItem2.Text = "Help"
         '
+        Me.GeneralOptions.Index = 0
+        Me.GeneralOptions.Text = "Options..."
         'DTWAINVersion
         '
         Me.DTWAINVersion.Index = 1
         Me.DTWAINVersion.Text = "DTWAIN Version..."
         '
         'GeneralOptions
+        Me.BigTIFF_CCITTRLE.Index = 7
+        Me.BigTIFF_CCITTRLE.Text = "CCITT RLE"
         '
-        Me.GeneralOptions.Index = 0
-        Me.GeneralOptions.Text = "Options..."
+        'BigTIFF_CCITTRLEW
+        '
+        Me.BigTIFF_CCITTRLEW.Index = 8
+        Me.BigTIFF_CCITTRLEW.Text = "CCITT RLE W"
+        Me.Tiff_CCITTRLE.Index = 7
+        Me.Tiff_CCITTRLE.Text = "CCITT RLE"
+        Me.Tiff_CCITTRLEW.Index = 8
+        Me.Tiff_CCITTRLEW.Text = "CCITT RLE W"
         '
         'VB_FullDemo
         '
@@ -1288,13 +1306,19 @@ End Sub
     End Sub
 
     Private Sub LoadLanguage(lang As String)
+        Dim szBuf As StringBuilder = New StringBuilder(256)
+        Dim szBuf2 As StringBuilder = New StringBuilder(256)
         Dim retVal As Integer
         retVal = DTWAINAPI.DTWAIN_LoadCustomStringResources(lang)
         If retVal = 0 Then
-            MessageBox.Show("Error loading custom resource " + lang)
+            Dim last_error As Integer = DTWAINAPI.DTWAIN_GetLastError()
+            DTWAINAPI.DTWAIN_GetErrorString(last_error,szBuf,256)
+            DTWAINAPI.DTWAIN_GetResourceString(DTWAINAPI.DTWAIN_RESOURCE_ERROR_TEXT,szBuf2,256)
         Else
-            MessageBox.Show("Language " + " loaded successfully.  Select a Source or choose Logging/Log To Console to see the results")
+            DTWAINAPI.DTWAIN_GetResourceString(DTWAINAPI.DTWAIN_RESOURCE_LANGRESOURCELOADED_TEXT,szBuf,256)
+            DTWAINAPI.DTWAIN_GetResourceString(DTWAINAPI.DTWAIN_RESOURCE_INFORMATION_TEXT,szBuf2,256)
         End If
+            MessageBox.Show(szBuf.ToString(), szBuf2.ToString())
     End Sub
     Private Sub menuCantonese_Click(sender As Object, e As EventArgs) Handles menuCantonese.Click
         LoadLanguage("cantonese")
@@ -1710,5 +1734,17 @@ End Sub
             Dim jxlPath As string = dlg.GetGeneraoOptionsData().sJXLPath
             DTWAINAPI.DTWAIN_SetComponentPath(DTWAINAPI.DTWAIN_COMPONENT_JPEGXL, jxlPath)
         End If
+    End Sub
+    Private Sub BigTIFF_CCITTRLE_Click(sender As Object, e As EventArgs) Handles BigTIFF_CCITTRLE.Click
+        AcquireToFile(0, DTWAINAPI.DTWAIN_BIGTIFFCCITTRLEMULTI)
+    End Sub
+    Private Sub BigTIFF_CCITTRLEW_Click(sender As Object, e As EventArgs) Handles BigTIFF_CCITTRLEW.Click
+        AcquireToFile(0, DTWAINAPI.DTWAIN_BIGTIFFCCITTRLEWMULTI)
+    End Sub
+    Private Sub Tiff_CCITTRLE_Click(sender As Object, e As EventArgs) Handles Tiff_CCITTRLE.Click
+        AcquireToFile(0, DTWAINAPI.DTWAIN_TIFFCCITTRLEMULTI)
+    End Sub
+    Private Sub Tiff_CCITTRLEW_Click(sender As Object, e As EventArgs) Handles Tiff_CCITTRLEW.Click
+        AcquireToFile(0, DTWAINAPI.DTWAIN_TIFFCCITTRLEWMULTI)
     End Sub
 End Class

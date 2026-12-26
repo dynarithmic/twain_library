@@ -155,6 +155,10 @@ namespace TWAINDemo
         private MenuItem idlang_cantonese;
         private MenuItem idlang_turkish;
         private MenuItem GeneralOptions;
+        private MenuItem BigTIFF_CCITTRLE;
+        private MenuItem BigTiff_CCITTRLEW;
+        private MenuItem Tiff_CCITTRLE;
+        private MenuItem Tiff_CCITTRLEW;
         private Dictionary<int, MenuItem> fileDriverMap = new Dictionary<int, MenuItem>();
 
 #if _X64
@@ -369,8 +373,12 @@ namespace TWAINDemo
             this.idlang_turkish = new System.Windows.Forms.MenuItem();
             this.idlang_custom = new System.Windows.Forms.MenuItem();
             this.menuItem2 = new System.Windows.Forms.MenuItem();
-            this.About = new System.Windows.Forms.MenuItem();
             this.GeneralOptions = new System.Windows.Forms.MenuItem();
+            this.About = new System.Windows.Forms.MenuItem();
+            this.BigTIFF_CCITTRLE = new System.Windows.Forms.MenuItem();
+            this.BigTiff_CCITTRLEW = new System.Windows.Forms.MenuItem();
+            this.Tiff_CCITTRLE = new System.Windows.Forms.MenuItem();
+            this.Tiff_CCITTRLEW = new System.Windows.Forms.MenuItem();
             this.SuspendLayout();
             // 
             // mainMenu
@@ -528,7 +536,9 @@ namespace TWAINDemo
             this.BigTiff_Flate,
             this.BigTiff_JPEG,
             this.BigTiff_LZW,
-            this.BigTiff_Packbits});
+            this.BigTiff_Packbits,
+            this.BigTIFF_CCITTRLE,
+            this.BigTiff_CCITTRLEW});
             this.menuItem8.Text = "Big TIFF";
             // 
             // BigTiff_NoCompression
@@ -763,7 +773,9 @@ namespace TWAINDemo
             this.Tiff_Flate,
             this.Tiff_JPEG,
             this.Tiff_LZW,
-            this.Tiff_Packbits});
+            this.Tiff_Packbits,
+            this.Tiff_CCITTRLE,
+            this.Tiff_CCITTRLEW});
             this.menuItem9.Text = "TIFF";
             // 
             // Tiff_NoCompression
@@ -1140,22 +1152,47 @@ namespace TWAINDemo
             this.About});
             this.menuItem2.Text = "Help";
             // 
-            // About
-            // 
-            this.About.Index = 1;
-            this.About.Text = "About...";
-            this.About.Click += new System.EventHandler(this.About_Click);
-            // 
             // GeneralOptions
             // 
             this.GeneralOptions.Index = 0;
             this.GeneralOptions.Text = "Options...";
             this.GeneralOptions.Click += new System.EventHandler(this.GeneralOptions_Click);
             // 
+            // About
+            // 
+            this.About.Index = 1;
+            this.About.Text = "About...";
+            this.About.Click += new System.EventHandler(this.About_Click);
+            // 
+            // BigTIFF_CCITTRLE
+            // 
+            this.BigTIFF_CCITTRLE.Index = 7;
+            this.BigTIFF_CCITTRLE.Text = "CCITT RLE";
+            this.BigTIFF_CCITTRLE.Click += new System.EventHandler(this.BigTIFF_CCITTRLE_Click);
+            // 
+            // BigTiff_CCITTRLEW
+            // 
+            this.BigTiff_CCITTRLEW.Index = 8;
+            this.BigTiff_CCITTRLEW.Text = "CCITT RLE W";
+            this.BigTiff_CCITTRLEW.Click += new System.EventHandler(this.BigTiff_CCITTRLEW_Click);
+            // 
+            // Tiff_CCITTRLE
+            // 
+            this.Tiff_CCITTRLE.Index = 7;
+            this.Tiff_CCITTRLE.Text = "CCITT RLE";
+            this.Tiff_CCITTRLE.Click += new System.EventHandler(this.Tiff_CCITTRLE_Click);
+            // 
+            // Tiff_CCITTRLEW
+            // 
+            this.Tiff_CCITTRLEW.Index = 8;
+            this.Tiff_CCITTRLEW.Text = "CCITT RLE W";
+            this.Tiff_CCITTRLEW.Click += new System.EventHandler(this.Tiff_CCITTRLEW_Click);
+            // 
             // DTwainDemo
             // 
-            this.AutoScaleBaseSize = new System.Drawing.Size(5, 13);
+            this.AutoScaleBaseSize = new System.Drawing.Size(5, 15);
             this.ClientSize = new System.Drawing.Size(577, 421);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.Menu = this.mainMenu;
             this.Name = "DTwainDemo";
             this.Text = "DTWAIN C# Demo Program";
@@ -1648,10 +1685,21 @@ namespace TWAINDemo
         private void load_language(string language)
         {
             int retVal = TwainAPI.DTWAIN_LoadCustomStringResources(language);
+            StringBuilder szBuf = new StringBuilder(256);
+            StringBuilder szBuf2 = new StringBuilder(256);
             if (retVal == 0)
-                MessageBox.Show("Could not load language resource " + language, "Error", MessageBoxButtons.OK);
+            {
+                int last_error = TwainAPI.DTWAIN_GetLastError();
+                TwainAPI.DTWAIN_GetResourceString(TwainAPI.DTWAIN_RESOURCE_ERROR_TEXT, szBuf2, 256);
+                TwainAPI.DTWAIN_GetErrorString(last_error, szBuf, 256);
+                MessageBox.Show(szBuf.ToString(), szBuf2.ToString(), MessageBoxButtons.OK);
+            }
             else
-                MessageBox.Show("Language " + " loaded successfully.  Select a Source or choose Logging/Log To Console to see the results");
+            {
+                TwainAPI.DTWAIN_GetResourceString(TwainAPI.DTWAIN_RESOURCE_LANGRESOURCELOADED_TEXT, szBuf, 256);
+                TwainAPI.DTWAIN_GetResourceString(TwainAPI.DTWAIN_RESOURCE_INFORMATION_TEXT, szBuf2, 256);
+                MessageBox.Show(szBuf.ToString(), szBuf2.ToString());
+            }
         }
 
         private void idlang_greek_Click(object sender, EventArgs e)
@@ -2098,6 +2146,26 @@ namespace TWAINDemo
                 string jxlPath = dlg.GetGeneraoOptionsData().sJXLPath;
                 TwainAPI.DTWAIN_SetComponentPath(TwainAPI.DTWAIN_COMPONENT_JPEGXL, jxlPath);
             }
+        }
+
+        private void BigTIFF_CCITTRLE_Click(object sender, EventArgs e)
+        {
+            AcquireToFile(0, TwainAPI.DTWAIN_BIGTIFFCCITTRLEMULTI);
+        }
+
+        private void BigTiff_CCITTRLEW_Click(object sender, EventArgs e)
+        {
+            AcquireToFile(0, TwainAPI.DTWAIN_BIGTIFFCCITTRLEWMULTI);
+        }
+
+        private void Tiff_CCITTRLE_Click(object sender, EventArgs e)
+        {
+            AcquireToFile(0, TwainAPI.DTWAIN_TIFFCCITTRLEMULTI);
+        }
+
+        private void Tiff_CCITTRLEW_Click(object sender, EventArgs e)
+        {
+            AcquireToFile(0, TwainAPI.DTWAIN_TIFFCCITTRLEWMULTI);
         }
     }
 }

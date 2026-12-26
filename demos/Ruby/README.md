@@ -1,6 +1,11 @@
 Here is a Ruby example using the [Fiddle Foreign Function Interface wrapper](https://github.com/ruby/fiddle), and the  [dtwainapi.rb](https://github.com/dynarithmic/twain_library/tree/master/programming_language_bindings/Ruby) interface file that defines the DTWAIN constants and functions.  
 
-The program gives an example of selecting a TWAIN device installed on your system, displaying a list of the capabilities available to the device, and acquiring a BMP image.
+The program gives an example of:
+
+- Selecting a TWAIN device installed on your system 
+- Setting up a callback to process DTWAIN notifications when acquiring images
+- Displaying a list of all the capabilities available to the device
+- Acquiring from the TWAIN device and saved as a BMP image.
 
 ```ruby
 #!/usr/bin/env ruby
@@ -21,14 +26,42 @@ if __FILE__ == $0
   #dll found and loaded, so start the initialization
   dtwain_dll.DTWAIN_SysInitialize.call
 
+  # Create a native notification callback.
+  notification_callback = Fiddle::Closure::BlockCaller.new(
+    Fiddle::TYPE_INTPTR_T,
+    [Fiddle::TYPE_UINTPTR_T, Fiddle::TYPE_INTPTR_T, Fiddle::TYPE_INTPTR_T]
+  ) do |wParam, lParam, userData|
+    notification_buffer = Fiddle::Pointer.malloc(256, Fiddle::RUBY_FREE)
+    notification_buffer[0, 256] = "\0" * 256
+
+    dtwain_dll.DTWAIN_GetTwainNameFromConstantA.call(
+      DTWAINAPI::DTWAIN_CONSTANT_DTWAIN_TN,
+      wParam, notification_buffer, 256)
+
+    notification_name = notification_buffer.to_s
+    if notification_name.empty?
+      notification_name = "DTWAIN internal notification"
+    end
+
+    puts "#{notification_name} (#{wParam})"
+    1
+  end
+
+  # Keep the closure alive until the callback is unregistered.
+  dtwain_dll.DTWAIN_SetCallback.call(notification_callback, 0)
+  dtwain_dll.DTWAIN_EnableMsgNotify.call(1)
+
   # Select a TWAIN source
-  twainSource = dtwain_dll.DTWAIN_SelectSource2A.call(nil, "Test From Ruby", 0, 0,
+  twainSource = dtwain_dll.DTWAIN_SelectSource2A.call(nil, nil, 0, 0,
                                                       DTWAINAPI::DTWAIN_DLG_CENTER_SCREEN |
                                                       DTWAINAPI::DTWAIN_DLG_SORTNAMES |
                                                       DTWAINAPI::DTWAIN_DLG_HIGHLIGHTFIRST)
 
   if twainSource.null?
       puts "No TWAIN source was selected"
+      # Disable notifications and unregister the callback.
+      dtwain_dll.DTWAIN_EnableMsgNotify.call(0)
+      dtwain_dll.DTWAIN_SetCallback.call(nil, 0)
       dtwain_dll.DTWAIN_SysDestroy.call
       return
   end
@@ -82,6 +115,9 @@ if __FILE__ == $0
   dtwain_dll.DTWAIN_AcquireFileA.call(twainSource, "ruby.BMP", DTWAINAPI::DTWAIN_BMP, DTWAINAPI::DTWAIN_USELONGNAME,
                              DTWAINAPI::DTWAIN_PT_DEFAULT, 1, 1, 1, Fiddle::Pointer.new(0))
 
+  # Disable notifications and unregister the callback.
+  dtwain_dll.DTWAIN_EnableMsgNotify.call(0)
+  dtwain_dll.DTWAIN_SetCallback.call(nil, 0)
   dtwain_dll.DTWAIN_SysDestroy.call
 end
 ```

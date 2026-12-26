@@ -40,9 +40,12 @@ DTWAIN supports acquiring images to the following single-page file formats. **Al
   - LZW compression
   - Flate (Deflate/ZIP) compression
   - JPEG compression
-  - CCITT Group 3 compression
   - PackBits compression
   - CCITT Group 4 compression
+  - CCITT Group 3 compression
+  - CCITT RLE compression
+  - CCITT RLEW compression
+
 - **BigTIFF (Large TIFF Format)** — Supports the same compression methods as standard TIFF.
 - **WebP (Google WebP Image Format)** — `DTWAIN_WEBP`
 - **WBMP (Wireless Bitmap)** — `DTWAIN_WBMP`
@@ -71,15 +74,18 @@ The following multipage formats are supported for all TWAIN devices, regardless 
 - **TIFF (Multipage Tagged Image File Format)**
   - Supports storing multiple acquired images in a single TIFF file.
   - Supports the following compression methods:
-    - No compression
-    - LZW compression
-    - Flate (Deflate/ZIP) compression
-    - JPEG compression
-    - CCITT Group 3 compression
-    - PackBits compression
-    - CCITT Group 4 compression
-  - **Each page in a multipage TIFF file can use a different compression method**, allowing applications to select the most appropriate compression for each acquired image.
-  - Multipage TIFF uses DTWAIN file-type constants corresponding to the single-page TIFF formats.
+      - No compression
+      - LZW compression
+      - Flate (Deflate/ZIP) compression
+      - JPEG compression
+      - PackBits compression
+      - CCITT Group 4 compression
+      - CCITT Group 3 compression
+      - CCITT RLE compression
+      - CCITT RLEW compression   
+  
+  **Each page in a multipage TIFF file can use a different compression method**, allowing applications to select the most appropriate compression for each acquired image.
+  Multipage TIFF uses DTWAIN file-type constants corresponding to the single-page TIFF formats.
 
 - **PDF (Multipage Portable Document Format)**
   - Supports storing multiple acquired images as pages within a single PDF document.

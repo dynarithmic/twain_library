@@ -99,6 +99,10 @@
 #define IDM_ACQUIREFILE_PDF_AES_256BIT      459
 #define IDM_ACQUIREFILE_PDF_ASCII85         460
 #define IDM_ACQUIREFILE_JPEGXL              461
+#define IDM_ACQUIREFILE_TIFF_CCITTRLE       462
+#define IDM_ACQUIREFILE_TIFF_CCITTRLEW      463
+#define IDM_ACQUIREFILE_BIGTIFF_CCITTRLE    464 
+#define IDM_ACQUIREFILE_BIGTIFF_CCITTRLEW   465
 
 #define IDD_dlgEnterSourceName              1000
 #define IDC_edSourceName                    1001
@@ -209,6 +213,7 @@
 #define ID_LANGUAGE_GREEK               32785
 #define ID_LANGUAGE_TURKISH             32786
 #define ID_LANGUAGE_CANTONESE           32787  
+#define ID_LANGUAGE_ENGLISH_UK          32788
 
 
 #endif

@@ -48,7 +48,7 @@ namespace TWAINDemo
             // 
             this.txtJXLPath.Location = new System.Drawing.Point(132, 13);
             this.txtJXLPath.Name = "txtJXLPath";
-            this.txtJXLPath.Size = new System.Drawing.Size(325, 20);
+            this.txtJXLPath.Size = new System.Drawing.Size(325, 22);
             this.txtJXLPath.TabIndex = 1;
             this.txtJXLPath.TextChanged += new System.EventHandler(this.txtJXLPath_TextChanged);
             // 
@@ -82,6 +82,8 @@ namespace TWAINDemo
             this.Controls.Add(this.btnOk);
             this.Controls.Add(this.txtJXLPath);
             this.Controls.Add(this.label1);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Name = "GeneralOptionsDlg";
             this.Text = "Options";
             this.Load += new System.EventHandler(this.GeneralOptionsDlg_Load);

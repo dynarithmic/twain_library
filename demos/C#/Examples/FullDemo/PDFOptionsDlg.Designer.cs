@@ -55,7 +55,7 @@ namespace TWAINDemo
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(31, 23);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(30, 13);
+            this.label1.Size = new System.Drawing.Size(31, 13);
             this.label1.TabIndex = 0;
             this.label1.Text = "Title:";
             // 
@@ -64,7 +64,7 @@ namespace TWAINDemo
             this.label2.AutoSize = true;
             this.label2.Location = new System.Drawing.Point(31, 47);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(46, 13);
+            this.label2.Size = new System.Drawing.Size(48, 13);
             this.label2.TabIndex = 0;
             this.label2.Text = "Subject:";
             // 
@@ -73,7 +73,7 @@ namespace TWAINDemo
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(31, 73);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(41, 13);
+            this.label3.Size = new System.Drawing.Size(46, 13);
             this.label3.TabIndex = 0;
             this.label3.Text = "Author:";
             // 
@@ -82,7 +82,7 @@ namespace TWAINDemo
             this.label4.AutoSize = true;
             this.label4.Location = new System.Drawing.Point(31, 100);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(44, 13);
+            this.label4.Size = new System.Drawing.Size(48, 13);
             this.label4.TabIndex = 0;
             this.label4.Text = "Creator:";
             // 
@@ -92,7 +92,7 @@ namespace TWAINDemo
             this.label5.Enabled = false;
             this.label5.Location = new System.Drawing.Point(31, 128);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(53, 13);
+            this.label5.Size = new System.Drawing.Size(56, 13);
             this.label5.TabIndex = 0;
             this.label5.Text = "Producer:";
             // 
@@ -101,7 +101,7 @@ namespace TWAINDemo
             this.label6.AutoSize = true;
             this.label6.Location = new System.Drawing.Point(31, 155);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(56, 13);
+            this.label6.Size = new System.Drawing.Size(59, 13);
             this.label6.TabIndex = 0;
             this.label6.Text = "Keywords:";
             // 
@@ -110,7 +110,7 @@ namespace TWAINDemo
             this.staticUserPassword.AutoSize = true;
             this.staticUserPassword.Location = new System.Drawing.Point(31, 185);
             this.staticUserPassword.Name = "staticUserPassword";
-            this.staticUserPassword.Size = new System.Drawing.Size(81, 13);
+            this.staticUserPassword.Size = new System.Drawing.Size(85, 13);
             this.staticUserPassword.TabIndex = 0;
             this.staticUserPassword.Text = "User Password:";
             // 
@@ -119,7 +119,7 @@ namespace TWAINDemo
             this.staticOwnerPassword.AutoSize = true;
             this.staticOwnerPassword.Location = new System.Drawing.Point(31, 214);
             this.staticOwnerPassword.Name = "staticOwnerPassword";
-            this.staticOwnerPassword.Size = new System.Drawing.Size(90, 13);
+            this.staticOwnerPassword.Size = new System.Drawing.Size(97, 13);
             this.staticOwnerPassword.TabIndex = 0;
             this.staticOwnerPassword.Text = "Owner Password:";
             // 
@@ -127,28 +127,28 @@ namespace TWAINDemo
             // 
             this.txtPDFTitle.Location = new System.Drawing.Point(137, 23);
             this.txtPDFTitle.Name = "txtPDFTitle";
-            this.txtPDFTitle.Size = new System.Drawing.Size(395, 20);
+            this.txtPDFTitle.Size = new System.Drawing.Size(395, 22);
             this.txtPDFTitle.TabIndex = 1;
             // 
             // txtPDFSubject
             // 
             this.txtPDFSubject.Location = new System.Drawing.Point(137, 49);
             this.txtPDFSubject.Name = "txtPDFSubject";
-            this.txtPDFSubject.Size = new System.Drawing.Size(395, 20);
+            this.txtPDFSubject.Size = new System.Drawing.Size(395, 22);
             this.txtPDFSubject.TabIndex = 2;
             // 
             // txtPDFAuthor
             // 
             this.txtPDFAuthor.Location = new System.Drawing.Point(137, 75);
             this.txtPDFAuthor.Name = "txtPDFAuthor";
-            this.txtPDFAuthor.Size = new System.Drawing.Size(395, 20);
+            this.txtPDFAuthor.Size = new System.Drawing.Size(395, 22);
             this.txtPDFAuthor.TabIndex = 3;
             // 
             // txtPDFCreator
             // 
             this.txtPDFCreator.Location = new System.Drawing.Point(137, 101);
             this.txtPDFCreator.Name = "txtPDFCreator";
-            this.txtPDFCreator.Size = new System.Drawing.Size(395, 20);
+            this.txtPDFCreator.Size = new System.Drawing.Size(395, 22);
             this.txtPDFCreator.TabIndex = 4;
             // 
             // txtPDFProducer
@@ -157,28 +157,28 @@ namespace TWAINDemo
             this.txtPDFProducer.Location = new System.Drawing.Point(137, 127);
             this.txtPDFProducer.Name = "txtPDFProducer";
             this.txtPDFProducer.ReadOnly = true;
-            this.txtPDFProducer.Size = new System.Drawing.Size(395, 20);
+            this.txtPDFProducer.Size = new System.Drawing.Size(395, 22);
             this.txtPDFProducer.TabIndex = 1;
             // 
             // txtPDFKeywords
             // 
             this.txtPDFKeywords.Location = new System.Drawing.Point(137, 153);
             this.txtPDFKeywords.Name = "txtPDFKeywords";
-            this.txtPDFKeywords.Size = new System.Drawing.Size(395, 20);
+            this.txtPDFKeywords.Size = new System.Drawing.Size(395, 22);
             this.txtPDFKeywords.TabIndex = 5;
             // 
             // txtUserPassword
             // 
             this.txtUserPassword.Location = new System.Drawing.Point(137, 179);
             this.txtUserPassword.Name = "txtUserPassword";
-            this.txtUserPassword.Size = new System.Drawing.Size(395, 20);
+            this.txtUserPassword.Size = new System.Drawing.Size(395, 22);
             this.txtUserPassword.TabIndex = 6;
             // 
             // txtOwnerPassword
             // 
             this.txtOwnerPassword.Location = new System.Drawing.Point(137, 205);
             this.txtOwnerPassword.Name = "txtOwnerPassword";
-            this.txtOwnerPassword.Size = new System.Drawing.Size(395, 20);
+            this.txtOwnerPassword.Size = new System.Drawing.Size(395, 22);
             this.txtOwnerPassword.TabIndex = 7;
             // 
             // chkPDFStampPages
@@ -186,7 +186,7 @@ namespace TWAINDemo
             this.chkPDFStampPages.AutoSize = true;
             this.chkPDFStampPages.Location = new System.Drawing.Point(41, 261);
             this.chkPDFStampPages.Name = "chkPDFStampPages";
-            this.chkPDFStampPages.Size = new System.Drawing.Size(113, 17);
+            this.chkPDFStampPages.Size = new System.Drawing.Size(114, 17);
             this.chkPDFStampPages.TabIndex = 8;
             this.chkPDFStampPages.Text = "Stamp PDF Pages";
             this.chkPDFStampPages.UseVisualStyleBackColor = true;
@@ -236,6 +236,7 @@ namespace TWAINDemo
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.Name = "PDFOptionsDlg";
             this.Text = "PDF Options";

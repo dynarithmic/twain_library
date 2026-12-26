@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY bevat geen waarden
 1018 Ongeldig afbeeldingsbestandsformaat opgegeven
 1019 Ongeldige DIB-pagina
-1020 De bron is momenteel bezig met het verwerven van een afbeelding
+1020 Kan de TWAIN-sessie niet beëindigen. De TWAIN-bron is momenteel bezig met het verwerven van afbeeldingen of de gebruikersinterface is actief.
 1021 Ongeldige parameter doorgegeven
 1022 Ongeldig bereik opgegeven: controleer de boven- en ondergrens of de stapgrootte
 1023 Kan de TWAIN-gebruikersinterface niet starten. Apparaatfout of de acquisitie vereist een gebruikersinterface.
@@ -83,7 +83,7 @@
 1066 Dubbele resource-ID gevonden
 1067 Waarde van uitgebreide afbeeldingsinformatie niet beschikbaar
 1068 Ongeldige bitmap geretourneerd door de TWAIN-bron (TWAINDSM 2.x)
-1069 Geen afbeeldingen verworven.
+1069 Geen afbeeldingen verworven.  De beeldverwerving is geannuleerd.
 1070 Fout bij het resamplen van de afbeelding
 1071 Onbekende TWAIN-retourcode
 1072 Onbekende TWAIN-conditiecode
@@ -112,6 +112,8 @@
 1095 De JPEG XL-bibliotheek is al geladen in de procesruimte van de DTWAIN-DLL.
 1096 Er is een ongeldig bestandspad opgegeven.
 1097 DTWAIN kon het interne Windows-meldingsbericht niet registreren. De TWAIN-sessie kon niet worden gestart.
+1098 De aangepaste taalbron is momenteel in gebruik
+1099 De aangepaste taalbron is niet geladen
 
 1100 TWAIN-conditiecode: Kan de bewerking niet voltooien. Onvoldoende geheugen.
 1101 TWAIN-conditiecode: Geen fout
@@ -248,6 +250,11 @@
 2505 Ongeldig PDF-tekstelement
 2506 De capaciteit is niet ingesteld. Er zijn ongeldige waarden gebruikt.
 2507 De capaciteit kan in de huidige toestand niet worden onderhandeld.
+2508 De waarden van de capaciteit konden niet worden opgehaald.
+2509 Fout bij het openen van het aangepaste taalresourcebestand.
+2510 Fout bij het opslaan van een afbeeldingspagina
+2511 Fout bij het opslaan van het afbeeldingsbestand
+2512 Geen barcodes gevonden
 3000 Bron selecteren
 3001 &Selecteren
 3002 &Annuleren
@@ -288,6 +295,12 @@
 10005 Kan de subclassing van het gebruikersvenster niet ongedaan maken
 10006 Het apparaattype komt niet overeen met het door TWAIN vereiste type.
 10007 Waarschuwing: het bestandscompressietype is onbekend of komt niet overeen met het gekozen afbeeldingstype.
+10008 Geslaagd
+10009 Taalresource is succesvol geladen
+10010 Informatie
+10011 Afbeeldingen verworven
+10012 Een lege pagina is verwijderd
+10013 Mislukt
 9500 TWAIN-conditiecode: Geen fout
 9501 TWAIN-conditiecode: Onbekende oorzaak van de fout
 9502 TWAIN-conditiecode: Kan de bewerking niet voltooien. Onvoldoende geheugen.

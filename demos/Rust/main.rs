@@ -3,6 +3,36 @@ use std::mem;
 use std::ffi::{c_char, CStr, CString, c_void};
 
 use libloading::{Library};
+use std::cell::Cell;
+use dtwainapi::{Dtwaincallbacktype, Dtwaincallbackreturntype};
+
+type NameLookup = unsafe extern "system" fn(i32, i32, *mut c_char, i32) -> i32;
+
+thread_local! {
+    static NAME_LOOKUP: Cell<Option<NameLookup>> = Cell::new(None);
+}
+
+extern "system" fn notification_callback(
+    w_param: Dtwaincallbacktype,
+    _l_param: Dtwaincallbacktype,
+    _user_data: Dtwaincallbacktype,
+) -> Dtwaincallbackreturntype {
+    // Do not allow a Rust panic to cross the native callback boundary.
+    let _ = std::panic::catch_unwind(|| {
+        let mut buffer = [0u8; 256];
+        NAME_LOOKUP.with(|lookup| {
+            if let Some(func) = lookup.get() {
+                unsafe { func(DTwainAPI::DTWAIN_CONSTANT_DTWAIN_TN,
+                              w_param as i32, buffer.as_mut_ptr() as *mut c_char, 256); }
+            }
+        });
+        let end = buffer.iter().position(|&b| b == 0).unwrap_or(buffer.len());
+        let name = String::from_utf8_lossy(&buffer[..end]);
+        let name = if name.is_empty() { "DTWAIN internal notification" } else { name.as_ref() };
+        println!("{} ({})", name, w_param);
+    });
+    1
+}
 use crate::dtwainapi::DTwainAPI;
 
 mod dtwainapi;
@@ -24,13 +54,15 @@ pub fn main() -> Result<(), Box<dyn std::error::Error>>{
     let api_func = dtwainapi::DTwainAPI::new(&library).unwrap();
 
     // Initialize DTWAIN
+    let lookup: NameLookup = unsafe { *library.get::<NameLookup>(b"DTWAIN_GetTwainNameFromConstantA\0")? };
     api_func.DTWAIN_SysInitialize();
+    NAME_LOOKUP.with(|slot| slot.set(Some(lookup)));
+    api_func.DTWAIN_SetCallback(Some(notification_callback), 0);
+    api_func.DTWAIN_EnableMsgNotify(1);
 
     // Select a TWAIN source.  Note that instead of the usual Select Source dialog,
-    // we use the specialized "Select Source" dialog that center's itself on the screen,
-    // plus allows us to title the dialog as "Rust demo"
-    let mut c_string = CString:: new("Rust demo").unwrap();
-    let twain_source = api_func.DTWAIN_SelectSource2A(ptr::null(), c_string.as_ptr(),
+    // we use the specialized "Select Source" dialog that center's itself on the screen
+    let twain_source = api_func.DTWAIN_SelectSource2(ptr::null(), ptr::null(),
                                                       0, 0, DTwainAPI::DTWAIN_DLG_CENTER_CURRENT_MONITOR
                                                           | DTwainAPI::DTWAIN_DLG_SORTNAMES | DTwainAPI::DTWAIN_DLG_HIGHLIGHTFIRST);
 
@@ -99,8 +131,12 @@ pub fn main() -> Result<(), Box<dyn std::error::Error>>{
             api_func.DTWAIN_AcquireFileA(twain_source, c_string.as_ptr(), DTwainAPI::DTWAIN_BMP, DTwainAPI::DTWAIN_USELONGNAME,
                                          DTwainAPI::DTWAIN_PT_DEFAULT, 1, 1, 1, ptr::null_mut());
         }
-        // Close down DTWAIN
-        api_func.DTWAIN_SysDestroy();
     }
+
+    // Disable and unregister notifications before shutting down DTWAIN.
+    api_func.DTWAIN_EnableMsgNotify(0);
+    api_func.DTWAIN_SetCallback(None, 0);
+    NAME_LOOKUP.with(|slot| slot.set(None));
+    api_func.DTWAIN_SysDestroy();
     Ok(())
 }

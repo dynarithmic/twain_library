@@ -34,7 +34,7 @@
 1017 DTWAIN_ARRAY não contém valores
 1018 Formato de ficheiro de imagem inválido especificado
 1019 Página DIB inválida
-1020 A fonte de dados está a adquirir uma imagem
+1020 Não é possível terminar a sessão TWAIN. A fonte de dados TWAIN está a adquirir imagens ou a interface de utilizador está ativa.
 1021 Foi passado um parâmetro inválido
 1022 Intervalo inválido especificado: verifique os limites superior e inferior ou o incremento
 1023 Não foi possível iniciar a interface do utilizador TWAIN. Ocorreu um erro no dispositivo ou a aquisição exige uma interface do utilizador.
@@ -83,7 +83,7 @@
 1066 ID de recurso duplicado encontrado
 1067 Valor de informação de imagem estendida indisponível
 1068 Bitmap inválido devolvido pela Fonte de dados TWAIN (TWAINDSM 2.x)
-1069 Nenhuma imagem adquirida.
+1069 Nenhuma imagem adquirida.  A aquisição foi cancelada.
 1070 Erro de reamostragem da imagem
 1071 Código de retorno TWAIN desconhecido
 1072 Código de condição TWAIN desconhecido
@@ -112,6 +112,8 @@
 1095 A biblioteca JPEG XL já está carregada no espaço de endereçamento do processo da DLL do DTWAIN.
 1096 Um caminho de ficheiro inválido foi especificado.
 1097 O DTWAIN não conseguiu registar a sua mensagem de notificação interna do Windows. Não foi possível iniciar a sessão TWAIN.
+1098 O recurso de idioma personalizado está atualmente em utilização
+1099 O recurso de idioma personalizado não está carregado
 
 1100 Código de condição TWAIN: Não foi possível completar a operação. Memória insuficiente.
 1101 Código de condição TWAIN: Sem Erro
@@ -248,6 +250,11 @@
 2505 Elemento de texto PDF inválido
 2506 A capacidade não foi definida. Foram usados valores inválidos.
 2507 A capacidade não pode ser negociada no estado atual
+2508 Não foi possível obter os valores da capacidade.
+2509 Erro ao abrir o ficheiro de recursos de idioma personalizado.
+2510 Erro ao guardar a página de imagem
+2511 Erro ao guardar o ficheiro de imagem
+2512 Não foram encontrados códigos de barras
 3000 Selecionar fonte de dados
 3001 &Selecionar
 3002 &Cancelar
@@ -288,6 +295,12 @@
 10005 Não foi possível remover o subclassing da janela do utilizador
 10006 O tipo de dispositivo e o tipo exigido pelo TWAIN não correspondem.
 10007 Aviso: O tipo de compressão de ficheiro é desconhecido ou não corresponde ao tipo de imagem escolhido.
+10008 Sucesso
+10009 Recurso de idioma carregado com sucesso
+10010 Informação
+10011 Imagens adquiridas
+10012 Uma página em branco foi descartada
+10013 Falha
 9500 Código de condição TWAIN: Sem Erro
 9501 Código de condição TWAIN: Causa desconhecida da falha
 9502 Código de condição TWAIN: Não foi possível completar a operação. Memória insuficiente.

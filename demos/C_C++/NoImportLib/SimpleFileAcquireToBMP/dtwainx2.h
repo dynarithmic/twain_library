@@ -1,6 +1,6 @@
 /*
     This file is part of the Dynarithmic TWAIN Library (DTWAIN).
-    Copyright (c) 2002-2026 Dynarithmic Software.
+    Copyright (c) 2002-2027 Dynarithmic Software.
 
     Licensed under the Apache License, Version 2.0 (the "License");
     you may not use this file except in compliance with the License.
@@ -1210,7 +1210,10 @@ typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTHRESHOLDSTRINGFUNC)                   
 typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTHRESHOLDSTRINGAFUNC)                  (DTWAIN_SOURCE, LPCSTR, DTWAIN_BOOL);
 typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTHRESHOLDSTRINGWFUNC)                  (DTWAIN_SOURCE, LPCWSTR, DTWAIN_BOOL);
 typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTWAINDSMFUNC)                          (LONG);
-typedef LONG (DLLENTRY_DEF * D_SETTWAINDIALOGFONTFUNC)                          (HFONT);
+typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTWAINDIALOGFONTFUNC)                   (HFONT);
+typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTWAINDIALOGFONTEXFUNC)                 (LPCTSTR, LONG, LONG, BOOL);
+typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTWAINDIALOGFONTEXAFUNC)                (LPCSTR, LONG, LONG, BOOL);
+typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTWAINDIALOGFONTEXWFUNC)                (LPCWSTR, LONG, LONG, BOOL);
 typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTWAINLOGFUNC)                          (DWORD, LPCTSTR);
 typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTWAINLOGAFUNC)                         (DWORD, LPCSTR);
 typedef DTWAIN_BOOL (DLLENTRY_DEF * D_SETTWAINLOGWFUNC)                         (DWORD, LPCWSTR);
@@ -1236,6 +1239,9 @@ typedef DTWAIN_HANDLE (DLLENTRY_DEF * D_SYSINITIALIZEFUNC)                      
 typedef DTWAIN_HANDLE (DLLENTRY_DEF * D_SYSINITIALIZENOBLOCKINGFUNC)            (VOID_PROTOTYPE);
 typedef DTWAIN_HANDLE (DLLENTRY_DEF * D_SYSINITIALIZENOBLOCKINGEXFUNC)          (DTWAIN_BOOL);
 typedef DTWAIN_ARRAY (DLLENTRY_DEF * D_TESTGETCAPFUNC)                          (DTWAIN_SOURCE, LONG);
+typedef DTWAIN_BOOL (DLLENTRY_DEF * D_UNLOADCUSTOMSTRINGRESOURCESFUNC)          (LPCTSTR);
+typedef DTWAIN_BOOL (DLLENTRY_DEF * D_UNLOADCUSTOMSTRINGRESOURCESAFUNC)         (LPCSTR);
+typedef DTWAIN_BOOL (DLLENTRY_DEF * D_UNLOADCUSTOMSTRINGRESOURCESWFUNC)         (LPCWSTR);
 typedef DTWAIN_BOOL (DLLENTRY_DEF * D_UNLOCKMEMORYFUNC)                         (HANDLE);
 typedef DTWAIN_BOOL (DLLENTRY_DEF * D_UNLOCKMEMORYEXFUNC)                       (HANDLE);
 typedef DTWAIN_BOOL (DLLENTRY_DEF * D_UPDATECURRENTACQUIREDIMAGEFUNC)           (DTWAIN_SOURCE, HANDLE);
@@ -2419,6 +2425,9 @@ typedef DTWAIN_BOOL (DLLENTRY_DEF * D_USEMULTIPLETHREADSFUNC)                   
     STATIC D_SETTHRESHOLDSTRINGWFUNC                        DTWAIN_SetThresholdStringW;
     STATIC D_SETTWAINDSMFUNC                                DTWAIN_SetTwainDSM;
     STATIC D_SETTWAINDIALOGFONTFUNC                         DTWAIN_SetTwainDialogFont;
+    STATIC D_SETTWAINDIALOGFONTEXFUNC                       DTWAIN_SetTwainDialogFontEx;
+    STATIC D_SETTWAINDIALOGFONTEXAFUNC                      DTWAIN_SetTwainDialogFontExA;
+    STATIC D_SETTWAINDIALOGFONTEXWFUNC                      DTWAIN_SetTwainDialogFontExW;
     STATIC D_SETTWAINLOGFUNC                                DTWAIN_SetTwainLog;
     STATIC D_SETTWAINLOGAFUNC                               DTWAIN_SetTwainLogA;
     STATIC D_SETTWAINLOGWFUNC                               DTWAIN_SetTwainLogW;
@@ -2444,6 +2453,9 @@ typedef DTWAIN_BOOL (DLLENTRY_DEF * D_USEMULTIPLETHREADSFUNC)                   
     STATIC D_SYSINITIALIZENOBLOCKINGFUNC                    DTWAIN_SysInitializeNoBlocking;
     STATIC D_SYSINITIALIZENOBLOCKINGEXFUNC                  DTWAIN_SysInitializeNoBlockingEx;
     STATIC D_TESTGETCAPFUNC                                 DTWAIN_TestGetCap;
+    STATIC D_UNLOADCUSTOMSTRINGRESOURCESFUNC                DTWAIN_UnloadCustomStringResources;
+    STATIC D_UNLOADCUSTOMSTRINGRESOURCESAFUNC               DTWAIN_UnloadCustomStringResourcesA;
+    STATIC D_UNLOADCUSTOMSTRINGRESOURCESWFUNC               DTWAIN_UnloadCustomStringResourcesW;
     STATIC D_UNLOCKMEMORYFUNC                               DTWAIN_UnlockMemory;
     STATIC D_UNLOCKMEMORYEXFUNC                             DTWAIN_UnlockMemoryEx;
     STATIC D_UPDATECURRENTACQUIREDIMAGEFUNC                 DTWAIN_UpdateCurrentAcquiredImage;
